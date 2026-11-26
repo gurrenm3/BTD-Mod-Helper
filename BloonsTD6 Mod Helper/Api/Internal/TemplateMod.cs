@@ -69,37 +69,7 @@ internal static class TemplateMod
     {
         try
         {
-            using var zipArchive = await GetTemplateZip();
-
-            if (zipArchive == null) throw new FileNotFoundException();
-
-            if (Directory.Exists(path))
-            {
-                Directory.Delete(path);
-            }
-
-            Directory.CreateDirectory(path);
-            var destinationRoot = Path.GetFullPath(path + Path.DirectorySeparatorChar);
-
-            foreach (var entry in zipArchive.Entries)
-            {
-                if (!entry.FullName.StartsWith(ZipArchivePrefix) || string.IsNullOrEmpty(entry.Name))
-                {
-                    continue;
-                }
-
-                var relativePath = entry.FullName[ZipArchivePrefix.Length..];
-                var destination = Path.GetFullPath(Path.Combine(path, relativePath));
-                if (!destination.StartsWith(destinationRoot, StringComparison.OrdinalIgnoreCase))
-                {
-                    throw new IOException($"Zip entry would extract outside the target directory: {entry.FullName}");
-                }
-
-                Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-                entry.ExtractToFile(destination, true);
-            }
-
-            await ReplaceInAllFiles(path, name);
+            await ExtractTemplate(path, name);
         }
         catch (Exception e)
         {
@@ -109,6 +79,50 @@ internal static class TemplateMod
         }
 
         SuccessPopup(path, name, "Created");
+    }
+
+    /// <summary>
+    /// Extracts the template mod into <paramref name="path"/> with every occurrence of TemplateMod renamed to
+    /// <paramref name="name"/>. Throws instead of showing popups, so it can also be used from commands.
+    /// </summary>
+    internal static async Task ExtractTemplate(string path, string name)
+    {
+        if (Directory.Exists(path) && Directory.EnumerateFileSystemEntries(path).Any())
+        {
+            throw new IOException($"Directory \"{path}\" already exists and is not empty");
+        }
+
+        using var zipArchive = await GetTemplateZip();
+
+        if (zipArchive == null) throw new FileNotFoundException();
+
+        if (Directory.Exists(path))
+        {
+            Directory.Delete(path);
+        }
+
+        Directory.CreateDirectory(path);
+        var destinationRoot = Path.GetFullPath(path + Path.DirectorySeparatorChar);
+
+        foreach (var entry in zipArchive.Entries)
+        {
+            if (!entry.FullName.StartsWith(ZipArchivePrefix) || string.IsNullOrEmpty(entry.Name))
+            {
+                continue;
+            }
+
+            var relativePath = entry.FullName[ZipArchivePrefix.Length..];
+            var destination = Path.GetFullPath(Path.Combine(path, relativePath));
+            if (!destination.StartsWith(destinationRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new IOException($"Zip entry would extract outside the target directory: {entry.FullName}");
+            }
+
+            Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+            entry.ExtractToFile(destination, true);
+        }
+
+        await ReplaceInAllFiles(path, name);
     }
 
     private static async Task UpgradeProject(string path, string name, string csProjPath)
@@ -224,7 +238,7 @@ internal static class TemplateMod
         );
     }
 
-    private static void OpenProject(string path, string name)
+    internal static void OpenProject(string path, string name)
     {
         var slnPath = Path.Combine(path, $"{name}.sln");
         if (File.Exists(slnPath))
