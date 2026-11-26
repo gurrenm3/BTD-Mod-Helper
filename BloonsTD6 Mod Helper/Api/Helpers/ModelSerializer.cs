@@ -322,7 +322,7 @@ public static class ModelSerializer
 
         if (jObject != null)
         {
-            foreach (var property in type.GetProperties().Where(p => p.CanWrite))
+            foreach (var property in type.GetProperties(Instance | Public).Where(p => p.CanWrite))
             {
                 var jValue = jObject[property.Name] ?? jObject[property.Name.ToTitleCase()];
                 var value = Generate(jValue, property.PropertyType, property.Name);
