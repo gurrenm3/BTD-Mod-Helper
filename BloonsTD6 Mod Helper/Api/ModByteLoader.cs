@@ -233,6 +233,9 @@ public abstract class ModByteLoader : ModContent
         loader = loader.Replace("stunMutatorsField.SetValue(v,(Il2CppStringArray) m[br.ReadInt32()]);",
             "v.stunMutators = (Il2CppStringArray) m[br.ReadInt32()];");
 
+        loader = Regex.Replace(loader, @"^[ \t]*private int nodeCount;\r?\n", "", RegexOptions.Multiline);
+        loader = Regex.Replace(loader, @"^[ \t]*model\._nodeNumber = \+\+nodeCount;\r?\n", "", RegexOptions.Multiline);
+
         using var writer = new StreamWriter(convertedLoader);
         writer.Write(loader);
     }

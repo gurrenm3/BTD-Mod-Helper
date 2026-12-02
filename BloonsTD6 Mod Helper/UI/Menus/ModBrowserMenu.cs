@@ -115,20 +115,44 @@ internal class ModBrowserMenu : ModGameMenu<ContentBrowser>
 
     public void ModifyExistingElements()
     {
-        var title = GameMenu.GetComponentFromChildrenByName<NK_TextMeshProUGUI>("Title");
+        var browserTab = GameMenu.GetComponentFromChildrenByName<RectTransform>("ContentBrowserTab");
+        browserTab.GetComponent<Toggle>().enabled = false;
+        var title = browserTab.GetComponentFromChildrenByName<NK_TextMeshProUGUI>("Title");
         title.localizeKey = ModBrowser;
         title.UpdateText(ModBrowser.Localize());
 
-        GameMenu.GetComponentFromChildrenByName<RectTransform>("TopBar").gameObject.active = false;
-        GameMenu.GetComponentFromChildrenByName<RectTransform>("Tabs").gameObject.active = false;
+        foreach (var name in new[]
+                 {
+                     "LibraryTab", "FiltersBar", "SearchBar", "AdvancedSearchPanel", "FlavorDropdown", "ButtonsGroup",
+                     "AccoladeNexusBtnGroup"
+                 })
+        {
+            GameMenu.GetComponentFromChildrenByName<RectTransform>(name)?.gameObject.SetActive(false);
+        }
 
-        var verticalLayoutGroup = GameMenu.scrollRect.content.GetComponent<VerticalLayoutGroup>();
+        // v58 no longer assigns a vertical content object to the ScrollRect; its views fill a grid at runtime
+        var viewport = GameMenu.scrollRect.transform.Find("Viewport").Cast<RectTransform>();
+        for (var i = 0; i < viewport.childCount; i++)
+        {
+            viewport.GetChild(i).gameObject.SetActive(false);
+        }
+        var content = new GameObject("ModBrowserContent").AddComponent<RectTransform>();
+        content.SetParent(viewport, false);
+        content.anchorMin = new Vector2(0, 1);
+        content.anchorMax = new Vector2(1, 1);
+        content.pivot = new Vector2(0.5f, 1);
+        content.sizeDelta = Vector2.zero;
+        var verticalLayoutGroup = content.gameObject.AddComponent<VerticalLayoutGroup>();
         verticalLayoutGroup.SetPadding(50);
         verticalLayoutGroup.spacing = 50;
         verticalLayoutGroup.childControlWidth = true;
         verticalLayoutGroup.childControlHeight = true;
-        GameMenu.scrollRect.rectTransform.sizeDelta += new Vector2(0, 200);
-        GameMenu.scrollRect.rectTransform.localPosition += new Vector3(0, 100, 0);
+        verticalLayoutGroup.childForceExpandHeight = false;
+        content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        GameMenu.scrollRect.viewport = viewport;
+        GameMenu.scrollRect.content = content;
+        GameMenu.scrollRect.horizontal = false;
+        GameMenu.scrollRect.vertical = true;
 
         GameMenu.searchingImg.gameObject.SetActive(true);
         GameMenu.requiresInternetObj.SetActive(ModHelperGithub.VerifiedModders.Count == 0);
@@ -140,12 +164,42 @@ internal class ModBrowserMenu : ModGameMenu<ContentBrowser>
 
     public void AddNewElements()
     {
-        var topArea = GameMenu.GetComponentFromChildrenByName<RectTransform>("Container").gameObject
-            .AddModHelperPanel(new Info("TopArea")
-            {
-                Y = -325, Height = 200, Pivot = new Vector2(0.5f, 1),
-                AnchorMin = new Vector2(0, 1), AnchorMax = new Vector2(1, 1)
-            }, layoutAxis: RectTransform.Axis.Horizontal, padding: 50);
+        const float panelTopInset = 227;
+        const float topAreaHeight = 150;
+        const float topAreaGap = 25;
+
+        var container = GameMenu.GetComponentFromChildrenByName<RectTransform>("Container");
+        var background = container.Find("Bg").Cast<RectTransform>();
+        var topTabs = container.Find("TopTabs").Cast<RectTransform>();
+        var scrollArea = GameMenu.scrollRect.rectTransform;
+        var column = scrollArea.parent.Cast<RectTransform>();
+
+        var columnBounds = column.parent.Cast<RectTransform>();
+
+        background.offsetMax -= new Vector2(0, panelTopInset);
+        var panelTop = YIn(container, background, background.rect.yMax);
+        var panelBottom = YIn(container, background, background.rect.yMin);
+        var columnTop = YIn(container, columnBounds, columnBounds.rect.yMax);
+        var columnBottom = YIn(container, columnBounds, columnBounds.rect.yMin);
+
+        var bottom = scrollArea.localPosition.y + scrollArea.rect.yMin - column.rect.yMin;
+
+        var controlsTop = panelTop - (columnBottom + bottom - panelBottom);
+        var controlsOffset = controlsTop - columnTop;
+
+        var tabBottom = YIn(container, topTabs, topTabs.rect.yMin);
+        topTabs.localPosition += new Vector3(0, controlsTop + topAreaGap - tabBottom);
+
+        var topArea = column.gameObject.AddModHelperPanel(new Info("TopArea")
+        {
+            Y = controlsOffset, Height = topAreaHeight, Pivot = new Vector2(0.5f, 1),
+            AnchorMin = new Vector2(0, 1), AnchorMax = new Vector2(1, 1)
+        }, layoutAxis: RectTransform.Axis.Horizontal);
+
+        scrollArea.anchorMin = Vector2.zero;
+        scrollArea.anchorMax = Vector2.one;
+        scrollArea.offsetMin = new Vector2(0, bottom);
+        scrollArea.offsetMax = new Vector2(0, controlsOffset - (topAreaHeight + topAreaGap));
 
         sortingDropdown = topArea.AddDropdown(new Info("Sorting", 1000, 150), SortingMethodNames.ToIl2CppList(), 600,
             new Action<int>(i =>
@@ -155,9 +209,7 @@ internal class ModBrowserMenu : ModGameMenu<ContentBrowser>
                 RecalculateCurrentMods();
             }), VanillaSprites.BlueInsertPanelRound, 80f);
 
-        topArea.AddPanel(new Info("Filler 1", InfoPreset.Flex));
-
-        topArea.AddInputField(new Info("Searching", 1500, 150), currentSearch,
+        topArea.AddInputField(new Info("Searching") { Height = 150, FlexWidth = 1 }, currentSearch,
             VanillaSprites.BlueInsertPanelRound, new Action<string>(s =>
             {
                 currentSearch = s;
@@ -166,8 +218,6 @@ internal class ModBrowserMenu : ModGameMenu<ContentBrowser>
             }), 80f, TMP_InputField.CharacterValidation.None, TextAlignmentOptions.CaplineLeft,
             LocalizationHelper.SearchText.Localize(),
             50);
-
-        topArea.AddPanel(new Info("Filler 2", InfoPreset.Flex));
 
         topArea.AddDropdown(new Info("Filter", 1000, 150), topicLabels.ToIl2CppList(), 600,
             new Action<int>(i =>
@@ -178,6 +228,9 @@ internal class ModBrowserMenu : ModGameMenu<ContentBrowser>
                 RecalculateCurrentMods();
             }), VanillaSprites.BlueInsertPanelRound, 80f);
     }
+
+    private static float YIn(Transform space, RectTransform rect, float localY) =>
+        space.InverseTransformPoint(rect.TransformPoint(new Vector3(0, localY))).y;
 
     public override void OnMenuUpdate()
     {

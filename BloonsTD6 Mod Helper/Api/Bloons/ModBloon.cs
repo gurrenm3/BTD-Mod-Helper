@@ -40,8 +40,10 @@ public abstract class ModBloon : NamedModContent, IHasDefaultTest
     protected virtual ModBloon BaseModBloon => null;
 
 
+    // Not BloonType.Construct: it falls back to an existing bloon id when this variant hasn't been registered yet
     private protected override string ID => KeepBaseId
-        ? BloonModelUtils.ConstructBloonId(BaseBloon, Camo, Regrow, Fortified)
+        ? BaseBloon.Replace("Camo", "").Replace("Regrow", "").Replace("Fortified", "") +
+          (Regrow ? "Regrow" : "") + (Fortified ? "Fortified" : "") + (Camo ? "Camo" : "")
         : base.ID;
 
     /// <summary>

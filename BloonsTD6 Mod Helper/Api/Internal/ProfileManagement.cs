@@ -215,7 +215,7 @@ internal class ProfileManagement
 
         var towers = Game.instance.model.towerSet.Select(model => model.towerId).ToList();
         var upgrades = Game.instance.model.upgrades.Select(model => model.name).ToList();
-        var heroes = Game.instance.model.heroSet.Select(model => model.towerId).ToList();
+        var heroes = Game.instance.model.heroSet.Select(model => model.towerId).Concat(towers).ToList();
         var artifacts = GameData.Instance.artifactsData.artifactDatas.Keys().ToList();
 
         CleanProfile(profile, towers, upgrades, heroes, artifacts, false);

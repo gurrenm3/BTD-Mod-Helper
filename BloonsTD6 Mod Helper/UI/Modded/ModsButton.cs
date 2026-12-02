@@ -8,6 +8,7 @@ using BTD_Mod_Helper.UI.Menus;
 using Il2CppAssets.Scripts.Unity.Display;
 using Il2CppAssets.Scripts.Unity.UI_New.Main;
 using Il2CppAssets.Scripts.Unity.UI_New.Main.Home;
+using Il2CppAssets.Scripts.Unity.UI_New.Main.MonkeySelect;
 using Il2CppNinjaKiwi.Common;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,6 +36,10 @@ internal static class ModsButton
         modsButton.name = "Mods";
         modsButton.transform.localPosition = new Vector3(1600, 0, 0);
         modsButton.RemoveComponent<PipEventChecker>();
+        foreach (var newTowerPip in modsButton.GetComponentsInChildren<NewTowerUnlockPip>(true))
+        {
+            newTowerPip.DestroyImmediate();
+        }
         modsButton.GetComponentInChildrenByName<RectTransform>("NewRibbon").gameObject.SetActive(false);
         modsButton.GetComponentInChildrenByName<Image>("Button").SetSprite(ModHelperSprites.ModsBtn);
         modsButton.GetComponentInChildren<NK_TextMeshProUGUI>().localizeKey = $"   [{Mods}] ({ModHelper.Melons.Count()})";

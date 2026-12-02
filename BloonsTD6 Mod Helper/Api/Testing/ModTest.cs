@@ -93,6 +93,7 @@ public abstract class ModTest : ModContent
         else
         {
             ModHelper.Error($"{Id} failed");
+            ModHelper.Error(Exception);
         }
     }
 
@@ -309,18 +310,29 @@ public abstract class ModTest : ModContent
         if (InGame.instance != null)
         {
             InGame.instance.ReturnToMainMenu().StartCoroutine();
+            var waitStart = Time.realtimeSinceStartup;
             while (InGame.instance != null)
             {
                 yield return null;
+                Assert(Time.realtimeSinceStartup - waitStart < 30f,
+                    "Timed out waiting to return from the game to the main menu");
             }
         }
 
         if (MenuManager.instance != null && !string.IsNullOrEmpty(MenuManager.instance.CurrentScene))
         {
+            if (!MenuManager.instance.GetCurrentMenu().Is<MainMenu>())
+            {
+                yield return new WaitForSecondsRealtime(1f);
+            }
+
             MenuManager.instance.GoToMainMenu();
-            while (!MenuManager.instance.GetCurrentMenu().Is<MainMenu>())
+            var waitStart = Time.realtimeSinceStartup;
+            while (MenuManager.instance == null || !MenuManager.instance.GetCurrentMenu().Is<MainMenu>())
             {
                 yield return null;
+                Assert(Time.realtimeSinceStartup - waitStart < 30f,
+                    $"Timed out waiting for the main menu after GoToMainMenu (scene: {MenuManager.instance?.CurrentScene})");
             }
         }
         else
@@ -335,6 +347,7 @@ public abstract class ModTest : ModContent
                     if (titleScreen != null)
                     {
                         titleScreen.playButtonClicked = true;
+                        var waitStart = Time.realtimeSinceStartup;
                         while (true)
                         {
                             yield return null;
@@ -345,6 +358,9 @@ public abstract class ModTest : ModContent
                             {
                                 break;
                             }
+
+                            Assert(Time.realtimeSinceStartup - waitStart < 30f,
+                                "Timed out waiting for the title screen to open the main menu");
                         }
                     }
                 }
