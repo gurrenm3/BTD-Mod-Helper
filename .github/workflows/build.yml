@@ -42,6 +42,11 @@ jobs:
     
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+
     steps:
       - name: Clone Repo
         uses: actions/checkout@master
@@ -107,10 +112,17 @@ jobs:
           name: ${{ env.UPDATER_PLUGIN_NAME }}.dll
           path: ${{ env.BLOONSTD6 }}/Plugins/${{ env.UPDATER_PLUGIN_NAME }}.dll
 
+      - name: NuGet Login
+        id: nuget_login
+        if: env.IS_RELEASE == 'true' && env.ACT != 'true'
+        uses: NuGet/login@v1
+        with:
+          user: doombubbles
+
       - name: Publish Nuget Packages
         if: env.IS_RELEASE == 'true' && env.ACT != 'true'
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
         run: dotnet nuget push "./*/bin/Release/*.nupkg" --api-key "$NUGET_API_KEY" --source nuget.org --skip-duplicate
 
 
