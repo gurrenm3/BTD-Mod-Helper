@@ -26,7 +26,7 @@ namespace BTD_Mod_Helper.Patches;
 
 [HarmonyPatch(typeof(GameModel), nameof(GameModel.CreateModded), typeof(List<string>), typeof(ModModel),
     typeof(ActiveRelicKnowledge), typeof(MapModel), typeof(RoundSetModel), typeof(List<ArtifactLoot>),
-    typeof(HashSet<SeasonPerkItem>))]
+    typeof(HashSet<SeasonPerkItem>), typeof(Action<GameModel>))]
 internal static class GameModel_CreateModded2
 {
     [HarmonyPostfix]

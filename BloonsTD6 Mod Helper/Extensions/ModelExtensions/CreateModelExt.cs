@@ -379,6 +379,29 @@ public static partial class CreateAbilityRefreshOnTriggerModelExt
     }
 }
 
+public static partial class CreateAbilityShareCooldownWithAbilityModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityShareCooldownWithAbilityModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityShareCooldownWithAbilityModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityShareCooldownWithAbilityModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityShareCooldownWithAbilityModel>
+    {
+        public string abilityIds { get; set; } = "";
+        public string[] abilityIdsArray { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityShareCooldownWithAbilityModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityShareCooldownWithAbilityModel(args.name, args.abilityIds);
+            if (args.abilityIdsArray != default) result.abilityIdsArray = args.abilityIdsArray;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateAbilityTriggerEclipseModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.AbilityTriggerEclipseModel)
@@ -931,6 +954,7 @@ public static partial class CreateActivateDamageModifierSupportZoneModelExt
         public string mutatorId { get; set; } = "";
         public bool isUnique { get; set; } = default;
         public float range { get; set; } = 0;
+        public bool useTowerRange { get; set; } = default;
         public float maxNumTowersModified { get; set; } = 0;
         public bool canAffectThisTower { get; set; } = default;
         public bool oneShotInRange { get; set; } = default;
@@ -945,7 +969,7 @@ public static partial class CreateActivateDamageModifierSupportZoneModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateDamageModifierSupportZoneModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateDamageModifierSupportZoneModel(args.name, args.mutatorId, args.isUnique, args.range, args.maxNumTowersModified, args.canAffectThisTower, args.lifespan, args.oneShotInRange, args.damageModifierModel, args.filters);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateDamageModifierSupportZoneModel(args.name, args.mutatorId, args.isUnique, args.range, args.useTowerRange, args.maxNumTowersModified, args.canAffectThisTower, args.lifespan, args.oneShotInRange, args.damageModifierModel, args.filters);
             if (args.lifespanFrames != default) result.lifespanFrames = args.lifespanFrames;
             if (args.showBuffIcon != default) result.showBuffIcon = args.showBuffIcon;
             if (args.isGlobal != default) result.isGlobal = args.isGlobal;
@@ -1058,10 +1082,11 @@ public static partial class CreateActivateNearbyOnLeakAbilitiesOnAbilityModelExt
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateNearbyOnLeakAbilitiesOnAbilityModel>
     {
         public float range { get; set; } = 0;
+        public bool useTowerRange { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateNearbyOnLeakAbilitiesOnAbilityModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateNearbyOnLeakAbilitiesOnAbilityModel(args.name, args.range);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ActivateNearbyOnLeakAbilitiesOnAbilityModel(args.name, args.range, args.useTowerRange);
 
             args.OnCreate(result);
             return result;
@@ -1703,12 +1728,11 @@ public static partial class CreateAddBehaviorToBloonInZoneModelExt
         public Il2CppAssets.Scripts.Models.Towers.Filters.FilterModel[] filters { get; set; } = default;
         public bool bindRadiusToTowerRange { get; set; } = false;
         public float radiusOffset { get; set; } = 0f;
-        public Il2CppAssets.Scripts.Simulation.Objects.BehaviorMutator _mutator { get; set; } = default;
         public string overlayType { get; set; } = "";
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.AddBehaviorToBloonInZoneModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.AddBehaviorToBloonInZoneModel(args.name, args.zoneRadius, args.mutationId, args.isUnique, args.behaviors, args.filters, args.overlayType, args.bindRadiusToTowerRange, args.radiusOffset, args._mutator);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.AddBehaviorToBloonInZoneModel(args.name, args.zoneRadius, args.mutationId, args.isUnique, args.behaviors, args.filters, args.overlayType, args.bindRadiusToTowerRange, args.radiusOffset);
 
             args.OnCreate(result);
             return result;
@@ -1860,10 +1884,9 @@ public static partial class CreateAddBehaviorToTowerSupportModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.AddBehaviorToTowerSupportModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.AddBehaviorToTowerSupportModel(args.name, args.behaviors, args.mutationId, args.filters, args.buffLocsName, args.buffIconName, args.isGlobal);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.AddBehaviorToTowerSupportModel(args.name, args.behaviors, args.mutationId, args.filters, args.buffLocsName, args.buffIconName, args.isGlobal, args.appliesToOwningTower);
             if (args.isCustomRadius != default) result.isCustomRadius = args.isCustomRadius;
             if (args.customRadius != default) result.customRadius = args.customRadius;
-            if (args.appliesToOwningTower != default) result.appliesToOwningTower = args.appliesToOwningTower;
             if (args.showBuffIcon != default) result.showBuffIcon = args.showBuffIcon;
             if (args.maxStackSize != default) result.maxStackSize = args.maxStackSize;
             if (args.onlyShowBuffIfMutated != default) result.onlyShowBuffIfMutated = args.onlyShowBuffIfMutated;
@@ -1910,6 +1933,38 @@ public static partial class CreateAddBehaviorToTowerTypeSupportModelExt
             if (args.maxStackSize != default) result.maxStackSize = args.maxStackSize;
             if (args.onlyShowBuffIfMutated != default) result.onlyShowBuffIfMutated = args.onlyShowBuffIfMutated;
             if (args.onlyAffectParagon != default) result.onlyAffectParagon = args.onlyAffectParagon;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateAddBehaviorToTowerWithFiltersModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.SimulationBehaviors.AddBehaviorToTowerWithFiltersModel)
+    {
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.AddBehaviorToTowerWithFiltersModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.AddBehaviorToTowerWithFiltersModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.SimulationBehaviors.AddBehaviorToTowerWithFiltersModel>
+    {
+        public Il2CppAssets.Scripts.Models.Towers.TowerFilters.TowerFilterModel[] towerFilters { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.TowerBehaviorModel[] towerBehaviors { get; set; } = default;
+        public bool checkOnCreated { get; set; } = default;
+        public bool checkOnUpgraded { get; set; } = default;
+        public bool checkOnTowerSetChanged { get; set; } = default;
+        public bool checkOnTowerRepositioned { get; set; } = default;
+        public bool checkOnTowerMutated { get; set; } = default;
+        public bool checkOnTowerDestroyed { get; set; } = default;
+        public bool isParagonMutator { get; set; } = default;
+        public bool checkAllTowers { get; set; } = default;
+        public string mutatorId { get; set; } = "";
+
+        public static implicit operator Il2CppAssets.Scripts.Models.SimulationBehaviors.AddBehaviorToTowerWithFiltersModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.AddBehaviorToTowerWithFiltersModel(args.name, args.towerFilters, args.towerBehaviors, args.checkOnCreated, args.checkOnUpgraded, args.checkOnTowerSetChanged, args.checkOnTowerRepositioned, args.checkOnTowerMutated, args.checkOnTowerDestroyed, args.checkAllTowers, args.isParagonMutator, args.mutatorId);
+
             args.OnCreate(result);
             return result;
         }
@@ -2117,6 +2172,29 @@ public static partial class CreateAddBonusDegreeToPlacedParagonModelExt
         {
             var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.AddBonusDegreeToPlacedParagonModel(args.name, args.bonusDegrees, args.firstPlaced, args.perPlayer, args.towerTypes, args.inverseTowerTypes, args.towerSets, args.inverseTowerSets);
             if (args.towerSet != default) result.towerSet = args.towerSet;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateAddBuffIconModModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Perks.Mods.AddBuffIconModModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Perks.Mods.AddBuffIconModModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Perks.Mods.AddBuffIconModModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Perks.Mods.AddBuffIconModModel>
+    {
+        public string buffLocsName { get; set; } = "";
+        public string buffIconName { get; set; } = "";
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Perks.Mods.AddBuffIconModModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Perks.Mods.AddBuffIconModModel(args.name, args.buffLocsName, args.buffIconName);
+
             args.OnCreate(result);
             return result;
         }
@@ -2420,6 +2498,39 @@ public static partial class CreateAddOverlayToBloonModModelExt
     }
 }
 
+public static partial class CreateAddProjectileBehaviorToTowerWithFiltersModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.SimulationBehaviors.AddProjectileBehaviorToTowerWithFiltersModel)
+    {
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.AddProjectileBehaviorToTowerWithFiltersModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.AddProjectileBehaviorToTowerWithFiltersModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.SimulationBehaviors.AddProjectileBehaviorToTowerWithFiltersModel>
+    {
+        public Il2CppAssets.Scripts.Models.Towers.TowerFilters.TowerFilterModel[] towerFilters { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileBehaviorModel[] projectileBehaviorModels { get; set; } = default;
+        public string modelNameToAddTo { get; set; } = "";
+        public bool checkOnCreated { get; set; } = default;
+        public bool checkOnUpgraded { get; set; } = default;
+        public bool checkOnTowerSetChanged { get; set; } = default;
+        public bool checkOnTowerRepositioned { get; set; } = default;
+        public bool checkOnTowerMutated { get; set; } = default;
+        public bool checkOnTowerDestroyed { get; set; } = default;
+        public bool checkAllTowers { get; set; } = default;
+        public bool mutatesBeastHandlerPet { get; set; } = default;
+        public string mutatorId { get; set; } = "";
+
+        public static implicit operator Il2CppAssets.Scripts.Models.SimulationBehaviors.AddProjectileBehaviorToTowerWithFiltersModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.AddProjectileBehaviorToTowerWithFiltersModel(args.name, args.towerFilters, args.projectileBehaviorModels, args.checkOnCreated, args.checkOnUpgraded, args.checkOnTowerSetChanged, args.checkOnTowerRepositioned, args.checkOnTowerMutated, args.checkOnTowerDestroyed, args.checkAllTowers, args.mutatorId, args.modelNameToAddTo, args.mutatesBeastHandlerPet);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateAddProjectileBehaviorsPerkModModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Perks.Mods.AddProjectileBehaviorsPerkModModel)
@@ -2553,6 +2664,34 @@ public static partial class CreateAddTagToBloonModelExt
             var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddTagToBloonModel(args.name, args.bloonTag, args.lifespan, args.mutationId, args.layers, args.isUnique, args.overlayType, args._mutator);
             if (args.lifespanFrames != default) result.lifespanFrames = args.lifespanFrames;
             if (args.Lifespan != default) result.Lifespan = args.Lifespan;
+            if (args.collisionPass != default) result.collisionPass = args.collisionPass;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateAddToScrapperModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddToScrapperModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddToScrapperModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddToScrapperModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddToScrapperModel>
+    {
+        public string ignoreTags { get; set; } = "";
+        public string[] ignoreTagsArray { get; set; } = default;
+        public bool isScrapMode { get; set; } = default;
+        public int scrapPerLayer { get; set; } = 0;
+        public bool giveScrapOnDamage { get; set; } = default;
+        public int collisionPass { get; set; } = 0;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddToScrapperModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.AddToScrapperModel(args.name, args.ignoreTags, args.isScrapMode, args.scrapPerLayer, args.giveScrapOnDamage);
+            if (args.ignoreTagsArray != default) result.ignoreTagsArray = args.ignoreTagsArray;
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
             args.OnCreate(result);
             return result;
@@ -5688,6 +5827,131 @@ public static partial class CreateBloonsRegrowRegenRateModModelExt
     }
 }
 
+public static partial class CreateBloonscrapperAbilityBehaviorModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BloonscrapperAbilityBehaviorModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BloonscrapperAbilityBehaviorModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BloonscrapperAbilityBehaviorModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BloonscrapperAbilityBehaviorModel>
+    {
+        public float percentThreshold { get; set; } = 0;
+        public float percentCooldownPerThreshold { get; set; } = 0;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BloonscrapperAbilityBehaviorModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.BloonscrapperAbilityBehaviorModel(args.name, args.percentThreshold, args.percentCooldownPerThreshold);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateBloonscrapperAttackFilterModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Filters.BloonscrapperAttackFilterModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Filters.BloonscrapperAttackFilterModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Filters.BloonscrapperAttackFilterModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Filters.BloonscrapperAttackFilterModel>
+    {
+        public string suctionIgnoreTags { get; set; } = "";
+        public string[] suctionIgnoreTagsArray { get; set; } = default;
+        public string closeDamageIgnoreTags { get; set; } = "";
+        public string[] closeDamageIgnoreTagsArray { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Filters.BloonscrapperAttackFilterModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Filters.BloonscrapperAttackFilterModel(args.name, args.suctionIgnoreTags, args.closeDamageIgnoreTags);
+            if (args.suctionIgnoreTagsArray != default) result.suctionIgnoreTagsArray = args.suctionIgnoreTagsArray;
+            if (args.closeDamageIgnoreTagsArray != default) result.closeDamageIgnoreTagsArray = args.closeDamageIgnoreTagsArray;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateBloonscrapperDisplayBehaviorModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperDisplayBehaviorModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperDisplayBehaviorModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperDisplayBehaviorModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperDisplayBehaviorModel>
+    {
+        public float scrapParticleDuration { get; set; } = 0;
+        public float scrapMoveSpeed { get; set; } = 0;
+        public float randomSpread { get; set; } = 0;
+        public Il2CppAssets.Scripts.Simulation.SMath.Vector3 bloonSuctionOffset { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel scrapParticleDisplayModel { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperDisplayBehaviorModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperDisplayBehaviorModel(args.name, args.scrapParticleDuration, args.randomSpread, args.bloonSuctionOffset, args.scrapParticleDisplayModel);
+            if (args.scrapMoveSpeed != default) result.scrapMoveSpeed = args.scrapMoveSpeed;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateBloonscrapperModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel>
+    {
+        public int maxCapacity { get; set; } = 0;
+        public float suctionSpeed { get; set; } = 0;
+        public int shredBloonHits { get; set; } = 0;
+        public float moabDamageIncrease { get; set; } = 0;
+        public float maxMoabDamage { get; set; } = 0;
+        public bool isScrapMode { get; set; } = default;
+        public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference cashTextAssetId { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
+        public float moabDistanceMultiplier { get; set; } = 0;
+        public float depositAmount { get; set; } = 0;
+        public float scrapPerDeposit { get; set; } = 0;
+        public float overfillPercentage { get; set; } = 0;
+        public Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.WindModel ejectWindModel { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Effects.EffectModel effectWhileFullModel { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel shredHitProjectileModel { get; set; } = default;
+        public bool isCharging { get; set; } = false;
+        public int moabLimit { get; set; } = 0;
+        public bool moabsBlockBloons { get; set; } = default;
+        public int maxShredTimeFrames { get; set; } = 0;
+        public float maxShredTime { get; set; } = 0;
+        public int shredRateFrames { get; set; } = 0;
+        public float shredRate { get; set; } = 0;
+        public float overfillDecayPerFrame { get; set; } = 0;
+        public float overfillDecayPerSecond { get; set; } = 0;
+        public float cashTextLifespan { get; set; } = 0;
+        public float cashMultiplier { get; set; } = 1f;
+        public Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel.SuctionMutator mutator { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel(args.name, args.maxCapacity, args.suctionSpeed, args.shredRate, args.shredBloonHits, args.maxMoabDamage, args.moabDamageIncrease, args.maxShredTime, args.isScrapMode, args.cashTextAssetId, args.cashTextLifespan, args.moabDistanceMultiplier, args.depositAmount, args.scrapPerDeposit, args.overfillPercentage, args.overfillDecayPerSecond, args.moabLimit, args.moabsBlockBloons, args.ejectWindModel, args.effectWhileFullModel, args.shredHitProjectileModel, args.isCharging, args.cashMultiplier);
+            if (args.maxShredTimeFrames != default) result.maxShredTimeFrames = args.maxShredTimeFrames;
+            if (args.shredRateFrames != default) result.shredRateFrames = args.shredRateFrames;
+            if (args.overfillDecayPerFrame != default) result.overfillDecayPerFrame = args.overfillDecayPerFrame;
+            if (args.mutator != default) result.mutator = args.mutator;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateBonusCashPerRoundModModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Gameplay.Mods.BonusCashPerRoundModModel)
@@ -6309,6 +6573,37 @@ public static partial class CreateBuffIndicatorModelExt
     }
 }
 
+public static partial class CreateBuffTowerSellValueInRadiusModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.BuffTowerSellValueInRadiusModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.BuffTowerSellValueInRadiusModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.BuffTowerSellValueInRadiusModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.BuffTowerSellValueInRadiusModel>
+    {
+        public float threshold { get; set; } = 0;
+        public int maxStacks { get; set; } = 0;
+        public float attackSpeedBoostMult { get; set; } = 0;
+        public float moveSpeedBoostMult { get; set; } = 0;
+        public float t5DiscountPerStack { get; set; } = 0;
+        public string towerIds { get; set; } = "";
+        public string[] towerIdsArray { get; set; } = default;
+        public string buffLocsName { get; set; } = "";
+        public string buffIconName { get; set; } = "";
+        public Il2CppAssets.Scripts.Models.Towers.TowerFilters.TowerFilterModel[] filters { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.BuffTowerSellValueInRadiusModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.BuffTowerSellValueInRadiusModel(args.name, args.threshold, args.maxStacks, args.attackSpeedBoostMult, args.moveSpeedBoostMult, args.towerIds, args.t5DiscountPerStack, args.buffLocsName, args.buffIconName, args.filters);
+            if (args.towerIdsArray != default) result.towerIdsArray = args.towerIdsArray;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateBurstWeaponBehaviorModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.BurstWeaponBehaviorModel)
@@ -6763,10 +7058,12 @@ public static partial class CreateCashIncreaseModelExt
     {
         public float increase { get; set; } = 0;
         public float multiplier { get; set; } = 0;
+        public bool allowDoubleCash { get; set; } = default;
+        public Il2CppAssets.Scripts.ObjectId tower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.CashIncreaseModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.CashIncreaseModel(args.name, args.increase, args.multiplier);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.CashIncreaseModel(args.name, args.increase, args.multiplier, args.tower, args.allowDoubleCash);
 
             args.OnCreate(result);
             return result;
@@ -7938,11 +8235,13 @@ public static partial class CreateCollideExtraPierceReductionModelExt
         public string bloonTag { get; set; } = "";
         public int extraAmount { get; set; } = 0;
         public bool destroyProjectileIfPierceNotEnough { get; set; } = default;
+        public string[] bloonTags { get; set; } = default;
         public int collisionPass { get; set; } = 0;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CollideExtraPierceReductionModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.CollideExtraPierceReductionModel(args.name, args.bloonTag, args.extraAmount, args.destroyProjectileIfPierceNotEnough);
+            if (args.bloonTags != default) result.bloonTags = args.bloonTags;
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
             args.OnCreate(result);
             return result;
@@ -8127,6 +8426,73 @@ public static partial class CreateComeOnEverybodyModelExt
             var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.ComeOnEverybodyModel(args.name, args.discountMultiplier, args.rateMultiplier, args.buffLocsNameRate, args.buffIconNameRate, args.buffLocsNamePrice, args.buffIconNamePrice);
             if (args.rateMutator != default) result.rateMutator = args.rateMutator;
             if (args.priceMutator != default) result.priceMutator = args.priceMutator;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateComortaratedStrikeModModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Mods.ComortaratedStrikeModModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Mods.ComortaratedStrikeModModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Mods.ComortaratedStrikeModModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Mods.ComortaratedStrikeModModel>
+    {
+
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Mods.ComortaratedStrikeModModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Mods.ComortaratedStrikeModModel(args.name);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateComortaratedStrikeModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel>
+    {
+        public Il2CppAssets.Scripts.Models.Audio.SoundModel activateSound { get; set; } = default;
+        public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference targetReticle { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel(args.name, args.activateSound, args.targetReticle);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateComortaratedStrikeSimBehaviorModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.SimulationBehaviors.ComortaratedStrikeSimBehaviorModel)
+    {
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.ComortaratedStrikeSimBehaviorModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.ComortaratedStrikeSimBehaviorModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.SimulationBehaviors.ComortaratedStrikeSimBehaviorModel>
+    {
+
+
+        public static implicit operator Il2CppAssets.Scripts.Models.SimulationBehaviors.ComortaratedStrikeSimBehaviorModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.ComortaratedStrikeSimBehaviorModel(args.name);
+
             args.OnCreate(result);
             return result;
         }
@@ -9200,12 +9566,13 @@ public static partial class CreateCreateEffectWhileAttackingModelExt
 
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.CreateEffectWhileAttackingModel>
     {
+        public float delayUntilExitEffect { get; set; } = 0;
         public Il2CppAssets.Scripts.Models.Effects.EffectModel effectModel { get; set; } = default;
         public Il2CppAssets.Scripts.Models.Effects.EffectModel exitEffectModel { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.CreateEffectWhileAttackingModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.CreateEffectWhileAttackingModel(args.name, args.effectModel, args.exitEffectModel);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.CreateEffectWhileAttackingModel(args.name, args.delayUntilExitEffect, args.effectModel, args.exitEffectModel);
 
             args.OnCreate(result);
             return result;
@@ -10965,10 +11332,11 @@ public static partial class CreateCtAddDamageForBloonTagModModelExt
     {
         public string tag { get; set; } = "";
         public float extraDamage { get; set; } = 0;
+        public bool affectSubTowers { get; set; } = false;
 
         public static implicit operator Il2CppAssets.Scripts.Models.ContestedTerritory.CtAddDamageForBloonTagModModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.ContestedTerritory.CtAddDamageForBloonTagModModel(args.name, args.tag, args.extraDamage);
+            var result = new Il2CppAssets.Scripts.Models.ContestedTerritory.CtAddDamageForBloonTagModModel(args.name, args.tag, args.extraDamage, args.affectSubTowers);
 
             args.OnCreate(result);
             return result;
@@ -11403,6 +11771,8 @@ public static partial class CreateCustomMushroomGrottoRemoveableModelExt
         public string textKey { get; set; } = "";
         public string menuDescription { get; set; } = "";
         public int removealCost { get; set; } = 0;
+        public bool useRemovealCostIncreaseModifier { get; set; } = default;
+        public float removealCostIncreaseModifier { get; set; } = 0;
         public Il2CppAssets.Scripts.Simulation.SMath.Vector3 position { get; set; } = default;
         public bool denySellIfStackedTowers { get; set; } = default;
         public bool destroyArea { get; set; } = default;
@@ -11418,7 +11788,7 @@ public static partial class CreateCustomMushroomGrottoRemoveableModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Map.CustomMushroomGrottoRemoveableModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Map.CustomMushroomGrottoRemoveableModel(args.name, args.objecName, args.isActive, args.defaultType, args.removealCost, args.menuName, args.menuDescription, args.position, args.denySellIfStackedTowers, args.destroyArea, args.textKey, args.modPathId, Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonScale), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabScale), Il2CppSystem.Nullable<bool>.Unbox(args.modPathBloonInvulnerability), Il2CppSystem.Nullable<bool>.Unbox(args.modPathMoabInvulnerability), args.disableInGameTypes);
+            var result = new Il2CppAssets.Scripts.Models.Map.CustomMushroomGrottoRemoveableModel(args.name, args.objecName, args.isActive, args.defaultType, args.removealCost, args.useRemovealCostIncreaseModifier, args.removealCostIncreaseModifier, args.menuName, args.menuDescription, args.position, args.denySellIfStackedTowers, args.destroyArea, args.textKey, args.modPathId, Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonScale), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabScale), Il2CppSystem.Nullable<bool>.Unbox(args.modPathBloonInvulnerability), Il2CppSystem.Nullable<bool>.Unbox(args.modPathMoabInvulnerability), args.disableInGameTypes);
             if (args.ids != default) result.ids = args.ids;
             args.OnCreate(result);
             return result;
@@ -11445,6 +11815,8 @@ public static partial class CreateCustomRemoveableModelExt
         public string textKey { get; set; } = "";
         public string menuDescription { get; set; } = "";
         public int removealCost { get; set; } = 0;
+        public bool useRemovealCostIncreaseModifier { get; set; } = default;
+        public float removealCostIncreaseModifier { get; set; } = 0;
         public Il2CppAssets.Scripts.Simulation.SMath.Vector3 position { get; set; } = default;
         public bool denySellIfStackedTowers { get; set; } = default;
         public bool destroyArea { get; set; } = default;
@@ -11460,7 +11832,7 @@ public static partial class CreateCustomRemoveableModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Map.CustomRemoveableModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Map.CustomRemoveableModel(args.name, args.objecName, args.isActive, args.defaultType, args.removealCost, args.menuName, args.menuDescription, args.position, args.denySellIfStackedTowers, args.destroyArea, args.textKey, args.modPathId, Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonScale), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabScale), Il2CppSystem.Nullable<bool>.Unbox(args.modPathBloonInvulnerability), Il2CppSystem.Nullable<bool>.Unbox(args.modPathMoabInvulnerability), args.removeableAreaData, args.onTriggerFramesToWait);
+            var result = new Il2CppAssets.Scripts.Models.Map.CustomRemoveableModel(args.name, args.objecName, args.isActive, args.defaultType, args.removealCost, args.useRemovealCostIncreaseModifier, args.removealCostIncreaseModifier, args.menuName, args.menuDescription, args.position, args.denySellIfStackedTowers, args.destroyArea, args.textKey, args.modPathId, Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonScale), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabScale), Il2CppSystem.Nullable<bool>.Unbox(args.modPathBloonInvulnerability), Il2CppSystem.Nullable<bool>.Unbox(args.modPathMoabInvulnerability), args.removeableAreaData, args.onTriggerFramesToWait);
             if (args.disableInGameTypes != default) result.disableInGameTypes = args.disableInGameTypes;
             if (args.ids != default) result.ids = args.ids;
             args.OnCreate(result);
@@ -12446,10 +12818,11 @@ public static partial class CreateDamageOverTimeZoneModelExt
         public bool filterInvisible { get; set; } = default;
         public bool onlyAffectOnscreen { get; set; } = default;
         public string mutatorId { get; set; } = "";
+        public float restrictToConeAngle { get; set; } = 0;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.DamageOverTimeZoneModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.DamageOverTimeZoneModel(args.behaviorModel, args.name, args.range, args.isGlobal, args.filterInvisible, args.onlyAffectOnscreen, args.mutatorId);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.DamageOverTimeZoneModel(args.behaviorModel, args.name, args.range, args.isGlobal, args.filterInvisible, args.onlyAffectOnscreen, args.mutatorId, args.restrictToConeAngle);
 
             args.OnCreate(result);
             return result;
@@ -13247,12 +13620,11 @@ public static partial class CreateDesperadoMarkModelExt
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel>
     {
         public float desperadoDamageMultiplier { get; set; } = 0;
-        public float popCashMultiplier { get; set; } = 0;
         public Il2CppAssets.Scripts.ObjectId tower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel(args.name, args.tower, args.desperadoDamageMultiplier, args.popCashMultiplier);
+            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.DesperadoMarkModel(args.name, args.tower, args.desperadoDamageMultiplier);
 
             args.OnCreate(result);
             return result;
@@ -14011,6 +14383,7 @@ public static partial class CreateDiscountZoneModelExt
         public string upgradeId { get; set; } = "";
         public bool dontAffectOthersInCoop { get; set; } = default;
         public bool isGlobal { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.TowerFilters.TowerFilterModel[] filters { get; set; } = default;
         public string buffLocsName { get; set; } = "";
         public string buffIconName { get; set; } = "";
         public int maxStackSize { get; set; } = 0;
@@ -14018,7 +14391,7 @@ public static partial class CreateDiscountZoneModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.DiscountZoneModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.DiscountZoneModel(args.name, args.discountMultiplier, args.stackLimit, args.stackName, args.affectSelf, args.tierCap, args.tierMin, args.buffLocsName, args.buffIconName, args.towerBaseIds, args.upgradeId, args.dontAffectOthersInCoop, args.isGlobal, args.isBuffFromArea);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.DiscountZoneModel(args.name, args.discountMultiplier, args.stackLimit, args.stackName, args.affectSelf, args.tierCap, args.tierMin, args.buffLocsName, args.buffIconName, args.towerBaseIds, args.upgradeId, args.filters, args.dontAffectOthersInCoop, args.isGlobal, args.isBuffFromArea);
             if (args.towerBaseIdList != default) result.towerBaseIdList = args.towerBaseIdList;
             if (args.maxStackSize != default) result.maxStackSize = args.maxStackSize;
             if (args.isGlobalRange != default) result.isGlobalRange = args.isGlobalRange;
@@ -14981,14 +15354,18 @@ public static partial class CreateEmergencyUnlockModelExt
         public float duration { get; set; } = 0;
         public int durationFrames { get; set; } = 0;
         public Il2CppAssets.Scripts.Models.Audio.SoundModel activateSound { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Audio.SoundModel disableSound { get; set; } = default;
+        public Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference iconActive { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference { guidRef = "" };
+        public Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference iconNotActive { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference { guidRef = "" };
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference buffDisplayPath { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel buffDisplayModel { get; set; } = default;
         public Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.EmergencyUnlockModel.EmergencyUnlockMutator mutator { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.EmergencyUnlockModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.EmergencyUnlockModel(args.name, args.swivelSpeedMultiplier, args.duration, args.activateSound, args.buffDisplayPath);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.EmergencyUnlockModel(args.name, args.swivelSpeedMultiplier, args.duration, args.activateSound, args.buffDisplayPath, args.iconActive, args.iconNotActive);
             if (args.durationFrames != default) result.durationFrames = args.durationFrames;
+            if (args.disableSound != default) result.disableSound = args.disableSound;
             if (args.buffDisplayModel != default) result.buffDisplayModel = args.buffDisplayModel;
             if (args.mutator != default) result.mutator = args.mutator;
             args.OnCreate(result);
@@ -15013,6 +15390,32 @@ public static partial class CreateEmergencyUnlockSimBehaviorModelExt
         {
             var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.EmergencyUnlockSimBehaviorModel(args.name);
 
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateEmissionArcCountBuffModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.EmissionArcCountBuffModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.EmissionArcCountBuffModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.EmissionArcCountBuffModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.EmissionArcCountBuffModel>
+    {
+        public int additionalCount { get; set; } = 0;
+        public string buffLocsName { get; set; } = "";
+        public string buffIconName { get; set; } = "";
+        public bool isParagonMutator { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.Behaviors.EmissionArcCountBuffModel.EmissionMutator emissionMutator { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.EmissionArcCountBuffModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.EmissionArcCountBuffModel(args.name, args.additionalCount, args.buffLocsName, args.buffIconName, args.isParagonMutator);
+            if (args.emissionMutator != default) result.emissionMutator = args.emissionMutator;
             args.OnCreate(result);
             return result;
         }
@@ -15121,12 +15524,15 @@ public static partial class CreateEmissionAtLastPathSegmentModelExt
     {
         public bool sequentialPaths { get; set; } = default;
         public int startingAnimState { get; set; } = 0;
+        public bool delayEmissions { get; set; } = default;
+        public float delayBetweenEmissions { get; set; } = 0;
+        public int delayBetweenEmissionsFrames { get; set; } = 0;
         public Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.EmissionBehaviorModel[] behaviors { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.EmissionAtLastPathSegmentModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.EmissionAtLastPathSegmentModel(args.name, args.sequentialPaths, args.startingAnimState, args.behaviors);
-
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Emissions.EmissionAtLastPathSegmentModel(args.name, args.sequentialPaths, args.startingAnimState, args.delayEmissions, args.delayBetweenEmissions, args.behaviors);
+            if (args.delayBetweenEmissionsFrames != default) result.delayBetweenEmissionsFrames = args.delayBetweenEmissionsFrames;
             args.OnCreate(result);
             return result;
         }
@@ -15709,11 +16115,12 @@ public static partial class CreateEnablePathTargetZoneActionModelExt
         public Il2CppAssets.Scripts.Simulation.SMath.Vector2 position { get; set; } = default;
         public float range { get; set; } = 0;
         public bool enableOnInit { get; set; } = default;
+        public bool disablePath { get; set; } = default;
         public string saveId { get; set; } = "";
 
         public static implicit operator Il2CppAssets.Scripts.Models.Map.Actions.EnablePathTargetZoneActionModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Map.Actions.EnablePathTargetZoneActionModel(args.name, args.position, args.range, args.enableOnInit);
+            var result = new Il2CppAssets.Scripts.Models.Map.Actions.EnablePathTargetZoneActionModel(args.name, args.position, args.range, args.enableOnInit, args.disablePath);
             if (args.saveId != default) result.saveId = args.saveId;
             args.OnCreate(result);
             return result;
@@ -16607,6 +17014,29 @@ public static partial class CreateFilterCollisionWhileMovingModelExt
     }
 }
 
+public static partial class CreateFilterConeAngleModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel>
+    {
+        public float angle { get; set; } = 0;
+        public bool inclusive { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Filters.FilterConeAngleModel(args.name, args.angle, args.inclusive);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateFilterFractionOfBloonTypeModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.FilterFractionOfBloonTypeModel)
@@ -16688,11 +17118,14 @@ public static partial class CreateFilterHighestTowerTierModelExt
         public int minTier { get; set; } = 0;
         public int maxTier { get; set; } = 0;
         public bool applyFilterToHeroLevel { get; set; } = default;
+        public string forTowerIds { get; set; } = "";
+        public string[] towerIds { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterHighestTowerTierModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterHighestTowerTierModel(args.name, args.minTier, args.maxTier, default);
+            var result = new Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterHighestTowerTierModel(args.name, args.minTier, args.maxTier, default, args.forTowerIds);
             if (args.applyFilterToHeroLevel != default) result.applyFilterToHeroLevel = args.applyFilterToHeroLevel;
+            if (args.towerIds != default) result.towerIds = args.towerIds;
             args.OnCreate(result);
             return result;
         }
@@ -16765,6 +17198,28 @@ public static partial class CreateFilterInHeroSkinIdModelExt
     }
 }
 
+public static partial class CreateFilterInLoneTowerModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInLoneTowerModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInLoneTowerModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInLoneTowerModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInLoneTowerModel>
+    {
+        public bool excludeHeroes { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInLoneTowerModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInLoneTowerModel(args.name, args.excludeHeroes);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateFilterInOwnedByModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInOwnedByModel)
@@ -16810,6 +17265,52 @@ public static partial class CreateFilterInSetModelExt
     }
 }
 
+public static partial class CreateFilterInTowerByCountModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerByCountModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerByCountModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerByCountModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerByCountModel>
+    {
+        public int towerLimit { get; set; } = 0;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerByCountModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerByCountModel(args.name, args.towerLimit);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateFilterInTowerHighestTierFirstModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerHighestTierFirstModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerHighestTierFirstModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerHighestTierFirstModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerHighestTierFirstModel>
+    {
+        public int minTier { get; set; } = 0;
+        public int tierPath { get; set; } = 0;
+        public bool includeParagon { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerHighestTierFirstModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerHighestTierFirstModel(args.name, args.minTier, args.tierPath, args.includeParagon);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateFilterInTowerTiersModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerTiersModel)
@@ -16826,11 +17327,13 @@ public static partial class CreateFilterInTowerTiersModelExt
         public int path2MaxTier { get; set; } = 0;
         public int path3MinTier { get; set; } = 0;
         public int path3MaxTier { get; set; } = 0;
+        public string forTowerIds { get; set; } = "";
+        public string[] towerIds { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerTiersModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerTiersModel(args.name, args.path1MinTier, args.path1MaxTier, args.path2MinTier, args.path2MaxTier, args.path3MinTier, args.path3MaxTier);
-
+            var result = new Il2CppAssets.Scripts.Models.Towers.TowerFilters.FilterInTowerTiersModel(args.name, args.path1MinTier, args.path1MaxTier, args.path2MinTier, args.path2MaxTier, args.path3MinTier, args.path3MaxTier, args.forTowerIds);
+            if (args.towerIds != default) result.towerIds = args.towerIds;
             args.OnCreate(result);
             return result;
         }
@@ -17739,11 +18242,12 @@ public static partial class CreateFollowTouchSettingModelExt
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.FollowTouchSettingModel>
     {
         public bool isSelectable { get; set; } = default;
+        public bool stayInTowerRange { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.FollowTouchSettingModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.FollowTouchSettingModel(args.name, args.isSelectable, args.isOnSubTower);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.FollowTouchSettingModel(args.name, args.isSelectable, args.isOnSubTower, args.stayInTowerRange);
 
             args.OnCreate(result);
             return result;
@@ -18011,10 +18515,7 @@ public static partial class CreateFreezeDurationSupportModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.FreezeDurationSupportModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.FreezeDurationSupportModel(args.name, args.isUnique, args.multiplier, args.additive, args.mutatorId, args.filters, args.isGlobal, args.buffLocsName, args.buffIconName);
-            if (args.isCustomRadius != default) result.isCustomRadius = args.isCustomRadius;
-            if (args.customRadius != default) result.customRadius = args.customRadius;
-            if (args.appliesToOwningTower != default) result.appliesToOwningTower = args.appliesToOwningTower;
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.FreezeDurationSupportModel(args.name, args.isUnique, args.multiplier, args.additive, args.mutatorId, args.filters, args.isGlobal, args.buffLocsName, args.buffIconName, args.isCustomRadius, args.customRadius, args.appliesToOwningTower);
             if (args.showBuffIcon != default) result.showBuffIcon = args.showBuffIcon;
             if (args.maxStackSize != default) result.maxStackSize = args.maxStackSize;
             if (args.onlyShowBuffIfMutated != default) result.onlyShowBuffIfMutated = args.onlyShowBuffIfMutated;
@@ -18607,6 +19108,7 @@ public static partial class CreateGalvanizedBehaviorModelExt
         public float turnStrength { get; set; } = 0;
         public float maxAngle { get; set; } = 0;
         public int stage { get; set; } = 0;
+        public float emitCooldown { get; set; } = 0;
         public string[] magnetBloonPropertiesRaw { get; set; } = default;
         public Il2CppSystem.Collections.Generic.HashSet<Il2Cpp.BloonProperties> magnetBloonProperties { get; set; } = default;
         public string[] chainLightningDamageTypes { get; set; } = default;
@@ -18617,7 +19119,7 @@ public static partial class CreateGalvanizedBehaviorModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Bloons.Behaviors.GalvanizedBehaviorModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.GalvanizedBehaviorModel(args.name, args.tower, args.duration, args.radius, args.turnStrength, args.maxAngle, args.magnetBloonPropertiesRaw, args.chainLightningDamageTypes, args.emission, args.projectile, args.effect, args.stage);
+            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.GalvanizedBehaviorModel(args.name, args.tower, args.duration, args.radius, args.turnStrength, args.maxAngle, args.magnetBloonPropertiesRaw, args.chainLightningDamageTypes, args.emission, args.projectile, args.effect, args.stage, args.emitCooldown);
             if (args.magnetBloonProperties != default) result.magnetBloonProperties = args.magnetBloonProperties;
             args.OnCreate(result);
             return result;
@@ -18641,6 +19143,7 @@ public static partial class CreateGalvanizedModelExt
         public float maxAngle { get; set; } = 0;
         public string[] magnetBloonProperties { get; set; } = default;
         public string[] chainLightningDamageTypes { get; set; } = default;
+        public float emitCooldown { get; set; } = 0;
         public string overlayStageTwo { get; set; } = "";
         public string overlayStageThree { get; set; } = "";
         public float stunDuration { get; set; } = 0;
@@ -18656,7 +19159,7 @@ public static partial class CreateGalvanizedModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.GalvanizedModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.GalvanizedModel(args.name, args.duration, args.radius, args.turnStrength, args.maxAngle, args.magnetBloonProperties, args.chainLightningDamageTypes, args.overlayType, args.overlayStageTwo, args.overlayStageThree, args.stunDuration, args.stunSpeedMultiplier, args.stunDamage, args.projectile, args.emission, args.effect);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.GalvanizedModel(args.name, args.duration, args.radius, args.turnStrength, args.maxAngle, args.magnetBloonProperties, args.chainLightningDamageTypes, args.overlayType, args.overlayStageTwo, args.overlayStageThree, args.stunDuration, args.stunSpeedMultiplier, args.stunDamage, args.projectile, args.emission, args.effect, args.emitCooldown);
             if (args.lifespanFrames != default) result.lifespanFrames = args.lifespanFrames;
             if (args.Lifespan != default) result.Lifespan = args.Lifespan;
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
@@ -20442,6 +20945,55 @@ public static partial class CreateHookConditionModelExt
     }
 }
 
+public static partial class CreateHoverMovementModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.HoverMovementModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.HoverMovementModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.HoverMovementModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.HoverMovementModel>
+    {
+        public float minSpeed { get; set; } = 0;
+        public float maxSpeed { get; set; } = 0;
+        public float decelerateAngle { get; set; } = 0;
+        public float minTurnSpeed { get; set; } = 0;
+        public float maxTurnSpeed { get; set; } = 0;
+        public float acceleration { get; set; } = 0;
+        public float deceleration { get; set; } = 0;
+        public float maxTiltAngle { get; set; } = 0;
+        public bool stayInTowerRange { get; set; } = default;
+        public float chargeSpeedMultiplier { get; set; } = 0;
+        public float chargeSuctionRateMultiplier { get; set; } = 0;
+        public float chargeRadius { get; set; } = 0;
+        public float speedBoostPerRedPopped { get; set; } = 0;
+        public float speedBoostPerRainbowPopped { get; set; } = 0;
+        public float speedBoostPerBfbPopped { get; set; } = 0;
+        public float speedBoostMax { get; set; } = 0;
+        public float terrainSpeedModifier { get; set; } = 0;
+        public float chargeCooldown { get; set; } = 0;
+        public int chargeCooldownFrames { get; set; } = 0;
+        public float chargeRefreshAfterLeak { get; set; } = 0;
+        public int chargeRefreshAfterLeakFrames { get; set; } = 0;
+        public float maxChargeDuration { get; set; } = 0;
+        public int maxChargeDurationFrames { get; set; } = 0;
+        public float speedBoostDuration { get; set; } = 0;
+        public int speedBoostDurationFrames { get; set; } = 0;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.HoverMovementModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.HoverMovementModel(args.name, args.minSpeed, args.maxSpeed, args.decelerateAngle, args.minTurnSpeed, args.maxTurnSpeed, args.acceleration, args.deceleration, args.maxTiltAngle, args.stayInTowerRange, args.chargeSpeedMultiplier, args.chargeSuctionRateMultiplier, args.chargeCooldown, args.chargeRadius, args.chargeRefreshAfterLeak, args.maxChargeDuration, args.speedBoostPerRedPopped, args.speedBoostPerRainbowPopped, args.speedBoostPerBfbPopped, args.speedBoostMax, args.speedBoostDuration, args.terrainSpeedModifier);
+            if (args.chargeCooldownFrames != default) result.chargeCooldownFrames = args.chargeCooldownFrames;
+            if (args.chargeRefreshAfterLeakFrames != default) result.chargeRefreshAfterLeakFrames = args.chargeRefreshAfterLeakFrames;
+            if (args.maxChargeDurationFrames != default) result.maxChargeDurationFrames = args.maxChargeDurationFrames;
+            if (args.speedBoostDurationFrames != default) result.speedBoostDurationFrames = args.speedBoostDurationFrames;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateIgnoreAllMutatorsTowerModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.IgnoreAllMutatorsTowerModel)
@@ -21053,6 +21605,56 @@ public static partial class CreateIncreaseTowerWorthOverRoundsModelExt
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowerWorthOverRoundsModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowerWorthOverRoundsModel(args.name, args.bracket1PercentPerRound, args.bracket2PercentPerRound, args.bracket3PercentPerRound, args.bracket2Round, args.bracket3Round);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateIncreaseTowersFireRateBehaviorModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersFireRateBehaviorModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersFireRateBehaviorModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersFireRateBehaviorModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersFireRateBehaviorModel>
+    {
+        public float fireRateAdditive { get; set; } = 0;
+        public float fireRateMultiplier { get; set; } = 0;
+        public string mutatorId { get; set; } = "";
+        public string buffIndicatorLocs { get; set; } = default;
+        public string buffIndicatorId { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersFireRateBehaviorModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersFireRateBehaviorModel(args.name, args.fireRateAdditive, args.fireRateMultiplier, args.mutatorId, args.buffIndicatorLocs, args.buffIndicatorId);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateIncreaseTowersPierceBehaviorModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersPierceBehaviorModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersPierceBehaviorModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersPierceBehaviorModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersPierceBehaviorModel>
+    {
+        public int pierceAdditive { get; set; } = 0;
+        public float pierceMultiplier { get; set; } = 0;
+        public string mutatorId { get; set; } = "";
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersPierceBehaviorModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.IncreaseTowersPierceBehaviorModel(args.name, args.pierceAdditive, args.pierceMultiplier, args.mutatorId);
 
             args.OnCreate(result);
             return result;
@@ -22323,11 +22925,12 @@ public static partial class CreateLockInPlaceSettingModelExt
     {
         public bool isSelectable { get; set; } = default;
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference display { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
+        public bool lockToInsideTowerRange { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.LockInPlaceSettingModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.LockInPlaceSettingModel(args.name, args.isSelectable, args.isOnSubTower, args.display);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.LockInPlaceSettingModel(args.name, args.isSelectable, args.isOnSubTower, args.display, args.lockToInsideTowerRange);
 
             args.OnCreate(result);
             return result;
@@ -23204,12 +23807,10 @@ public static partial class CreateMapEditorPropDataModelExt
         public bool isAnimatorEnabled { get; set; } = default;
         public bool isSightAndPlacementBlockingDisabled { get; set; } = default;
         public int groupLayer { get; set; } = 0;
-        public bool isCustomProp { get; set; } = default;
-        public bool isGameEditorProp { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.MapEditorBehaviors.MapEditorPropDataModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.MapEditorBehaviors.MapEditorPropDataModel(args.name, args.propModel, args.positionalData, args.disablePlacementOnLoad, args.isAnimatorEnabled, args.isSightAndPlacementBlockingDisabled, args.groupLayer, args.isCustomProp, args.isGameEditorProp);
+            var result = new Il2CppAssets.Scripts.Models.MapEditorBehaviors.MapEditorPropDataModel(args.name, args.propModel, args.positionalData, args.disablePlacementOnLoad, args.isAnimatorEnabled, args.isSightAndPlacementBlockingDisabled, args.groupLayer);
 
             args.OnCreate(result);
             return result;
@@ -23816,20 +24417,14 @@ public static partial class CreateMoabTakedownModelExt
     {
         public float speed { get; set; } = 0;
         public float speedFrames { get; set; } = 0;
-        public bool increaseMoabBloonWorth { get; set; } = default;
-        public float multiplier { get; set; } = 0;
-        public float additive { get; set; } = 0;
-        public Il2CppAssets.Scripts.Models.Bloons.Behaviors.IncreaseWorthTextEffectModel increaseWorthTextEffectModel { get; set; } = default;
         public float destroyBloonRadius { get; set; } = 0;
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference displayAtEjectId { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
-        public Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel.BloonWorthMutator _bloonWorthMutator { get; set; } = default;
         public int collisionPass { get; set; } = 0;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel(args.name, args.speed, args.increaseMoabBloonWorth, args.multiplier, args.additive, args.increaseWorthTextEffectModel, args.destroyBloonRadius, args.displayAtEjectId);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.MoabTakedownModel(args.name, args.speed, args.destroyBloonRadius, args.displayAtEjectId);
             if (args.speedFrames != default) result.speedFrames = args.speedFrames;
-            if (args._bloonWorthMutator != default) result._bloonWorthMutator = args._bloonWorthMutator;
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
             args.OnCreate(result);
             return result;
@@ -24448,6 +25043,47 @@ public static partial class CreateMoveBackModelExt
     }
 }
 
+public static partial class CreateMoveSpeedSupportModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.MoveSpeedSupportModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.MoveSpeedSupportModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.MoveSpeedSupportModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.MoveSpeedSupportModel>
+    {
+        public bool isUnique { get; set; } = default;
+        public string mutatorId { get; set; } = "";
+        public float multiplier { get; set; } = 0;
+        public Il2CppAssets.Scripts.Models.Towers.TowerFilters.TowerFilterModel[] filters { get; set; } = default;
+        public bool isGlobal { get; set; } = default;
+        public bool isCustomRadius { get; set; } = default;
+        public float customRadius { get; set; } = 0;
+        public bool appliesToOwningTower { get; set; } = default;
+        public bool showBuffIcon { get; set; } = default;
+        public string buffLocsName { get; set; } = "";
+        public string buffIconName { get; set; } = "";
+        public int maxStackSize { get; set; } = 0;
+        public bool onlyShowBuffIfMutated { get; set; } = default;
+        public bool onlyAffectParagon { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.MoveSpeedSupportModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.MoveSpeedSupportModel(args.name, args.isUnique, args.multiplier, args.mutatorId, args.filters, args.isGlobal, args.buffLocsName, args.buffIconName);
+            if (args.isCustomRadius != default) result.isCustomRadius = args.isCustomRadius;
+            if (args.customRadius != default) result.customRadius = args.customRadius;
+            if (args.appliesToOwningTower != default) result.appliesToOwningTower = args.appliesToOwningTower;
+            if (args.showBuffIcon != default) result.showBuffIcon = args.showBuffIcon;
+            if (args.maxStackSize != default) result.maxStackSize = args.maxStackSize;
+            if (args.onlyShowBuffIfMutated != default) result.onlyShowBuffIfMutated = args.onlyShowBuffIfMutated;
+            if (args.onlyAffectParagon != default) result.onlyAffectParagon = args.onlyAffectParagon;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateMoveToBossModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Bloons.Behaviors.MoveToBossModel)
@@ -24536,10 +25172,11 @@ public static partial class CreateMoveWithWindModelExt
         public string distanceScaleForTagsTags { get; set; } = "";
         public string[] distanceScaleForTagsTagsList { get; set; } = default;
         public float speedMultiplier { get; set; } = 0;
+        public float constantSpeed { get; set; } = 0;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Bloons.Behaviors.MoveWithWindModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.MoveWithWindModel(args.name, args.distanceMin, args.distanceMax, args.distanceScaleForTags, args.distanceScaleForTagsTags, args.speedMultiplier);
+            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.MoveWithWindModel(args.name, args.distanceMin, args.distanceMax, args.distanceScaleForTags, args.distanceScaleForTagsTags, args.speedMultiplier, args.constantSpeed);
             if (args.distanceScaleForTagsTagsList != default) result.distanceScaleForTagsTagsList = args.distanceScaleForTagsTagsList;
             args.OnCreate(result);
             return result;
@@ -27002,7 +27639,9 @@ public static partial class CreatePatrolPointsSettingModelExt
         public float minimumPointDistanceSquared { get; set; } = 0;
         public float dotSpacing { get; set; } = 0;
         public float dotOffset { get; set; } = 0;
+        public bool lockToInsideTowerRange { get; set; } = default;
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference display { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
+        public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference displayInvalid { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference lineDisplay { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public float lineDelay { get; set; } = 0;
         public int lineDelayFrames { get; set; } = 0;
@@ -27010,7 +27649,7 @@ public static partial class CreatePatrolPointsSettingModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PatrolPointsSettingModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PatrolPointsSettingModel(args.name, args.isSelectable, args.display, args.lineDisplay, args.lineDelay, args.dotSpacing, args.dotOffset, args.pointSwitchDistance, args.minimumPointDistance, args.isOnSubTower);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PatrolPointsSettingModel(args.name, args.isSelectable, args.display, args.displayInvalid, args.lineDisplay, args.lineDelay, args.dotSpacing, args.dotOffset, args.pointSwitchDistance, args.minimumPointDistance, args.isOnSubTower, args.lockToInsideTowerRange);
             if (args.pointSwitchDistanceSquared != default) result.pointSwitchDistanceSquared = args.pointSwitchDistanceSquared;
             if (args.minimumPointDistanceSquared != default) result.minimumPointDistanceSquared = args.minimumPointDistanceSquared;
             if (args.lineDelayFrames != default) result.lineDelayFrames = args.lineDelayFrames;
@@ -27475,6 +28114,33 @@ public static partial class CreatePhayzeTimerActionModelExt
     }
 }
 
+public static partial class CreatePhilosoraptorSimulationBehaviorModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.SimulationBehaviors.PhilosoraptorSimulationBehaviorModel)
+    {
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.PhilosoraptorSimulationBehaviorModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.PhilosoraptorSimulationBehaviorModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.SimulationBehaviors.PhilosoraptorSimulationBehaviorModel>
+    {
+        public string mutatorId { get; set; } = "";
+        public float rateMultiplierPerCharge { get; set; } = 0;
+        public int maxRateCharges { get; set; } = 0;
+        public string petTowerIdToMutate { get; set; } = "";
+        public string buffIndicatorLocs { get; set; } = "";
+        public string buffIndicatorId { get; set; } = "";
+
+        public static implicit operator Il2CppAssets.Scripts.Models.SimulationBehaviors.PhilosoraptorSimulationBehaviorModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.PhilosoraptorSimulationBehaviorModel(args.name, args.mutatorId, args.rateMultiplierPerCharge, args.maxRateCharges, args.petTowerIdToMutate, args.buffIndicatorLocs, args.buffIndicatorId);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreatePhoenixRebirthModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.PhoenixRebirthModel)
@@ -27632,8 +28298,8 @@ public static partial class CreatePiercePercentageSupportModelExt
         public int priority { get; set; } = 0;
         public Il2CppAssets.Scripts.Models.Towers.TowerFilters.TowerFilterModel[] filters { get; set; } = default;
         public bool isGlobal { get; set; } = default;
-        public bool isCustomRadius { get; set; } = default;
-        public float customRadius { get; set; } = 0;
+        public bool isCustomRadius { get; set; } = false;
+        public float customRadius { get; set; } = 0f;
         public bool appliesToOwningTower { get; set; } = default;
         public bool showBuffIcon { get; set; } = default;
         public string buffLocsName { get; set; } = "";
@@ -27644,9 +28310,7 @@ public static partial class CreatePiercePercentageSupportModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.PiercePercentageSupportModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.PiercePercentageSupportModel(args.name, args.isUnique, args.percentIncrease, args.mutatorId, args.filters, args.isGlobal, args.buffLocsName, args.buffIconName, args.priority);
-            if (args.isCustomRadius != default) result.isCustomRadius = args.isCustomRadius;
-            if (args.customRadius != default) result.customRadius = args.customRadius;
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.PiercePercentageSupportModel(args.name, args.isUnique, args.percentIncrease, args.mutatorId, args.filters, args.isGlobal, args.buffLocsName, args.buffIconName, args.priority, args.isCustomRadius, args.customRadius, default);
             if (args.appliesToOwningTower != default) result.appliesToOwningTower = args.appliesToOwningTower;
             if (args.showBuffIcon != default) result.showBuffIcon = args.showBuffIcon;
             if (args.maxStackSize != default) result.maxStackSize = args.maxStackSize;
@@ -27848,6 +28512,28 @@ public static partial class CreatePlacementAreaTypeHeightSettingModelExt
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.PlacementBehaviors.PlacementAreaTypeHeightSettingModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.PlacementBehaviors.PlacementAreaTypeHeightSettingModel(args.name, args.landHeight, args.waterHeight);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreatePlacementAreaTypeRangeBuffModModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Mods.PlacementAreaTypeRangeBuffModModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Mods.PlacementAreaTypeRangeBuffModModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Mods.PlacementAreaTypeRangeBuffModModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Mods.PlacementAreaTypeRangeBuffModModel>
+    {
+        public float rangeBuff { get; set; } = 0;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Mods.PlacementAreaTypeRangeBuffModModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Mods.PlacementAreaTypeRangeBuffModModel(args.name, args.rangeBuff);
 
             args.OnCreate(result);
             return result;
@@ -29467,11 +30153,12 @@ public static partial class CreatePursuitSettingCustomModelExt
         public bool mustBeInRangeOfParent { get; set; } = default;
         public bool isSelectable { get; set; } = default;
         public float pursuitDistance { get; set; } = 0;
+        public bool stayInTowerRange { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingCustomModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingCustomModel(args.name, args.isSelectable, args.pursuitDistance, args.isOnSubTower, args.initialTargetType, args.useParentForClose, args.mustBeInRangeOfParent);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingCustomModel(args.name, args.isSelectable, args.pursuitDistance, args.stayInTowerRange, args.isOnSubTower, args.initialTargetType, args.useParentForClose, args.mustBeInRangeOfParent);
 
             args.OnCreate(result);
             return result;
@@ -29491,11 +30178,12 @@ public static partial class CreatePursuitSettingModelExt
     {
         public bool isSelectable { get; set; } = default;
         public float pursuitDistance { get; set; } = 0;
+        public bool stayInTowerRange { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingModel(args.name, args.isSelectable, args.pursuitDistance, args.isOnSubTower);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.PursuitSettingModel(args.name, args.isSelectable, args.pursuitDistance, args.isOnSubTower, args.stayInTowerRange);
 
             args.OnCreate(result);
             return result;
@@ -30287,6 +30975,36 @@ public static partial class CreateRateBasedAnimationOffsetModelExt
     }
 }
 
+public static partial class CreateRateMultiplierPerTowerModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.SimulationBehaviors.RateMultiplierPerTowerModel)
+    {
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.RateMultiplierPerTowerModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.RateMultiplierPerTowerModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.SimulationBehaviors.RateMultiplierPerTowerModel>
+    {
+        public bool countUnique { get; set; } = default;
+        public bool disableOnDuplicate { get; set; } = default;
+        public float rateMultiplierBonus { get; set; } = 0;
+        public int towerBonusCap { get; set; } = 0;
+        public bool showBuffIcon { get; set; } = default;
+        public string buffLocsName { get; set; } = "";
+        public string buffIconName { get; set; } = "";
+        public bool onlyShowBuffIfMutated { get; set; } = false;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.SimulationBehaviors.RateMultiplierPerTowerModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.RateMultiplierPerTowerModel(args.countUnique, args.disableOnDuplicate, args.rateMultiplierBonus, args.towerBonusCap, args.buffLocsName, args.buffIconName, args.onlyShowBuffIfMutated);
+            if (args.showBuffIcon != default) result.showBuffIcon = args.showBuffIcon;
+            if (args.name != default) result.name = args.name;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateRateSupportBombExpertModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.RateSupportBombExpertModel)
@@ -30388,8 +31106,8 @@ public static partial class CreateRateSupportModelExt
         public Il2CppAssets.Scripts.Models.GenericBehaviors.DisplayModel buffDisplayModel { get; set; } = default;
         public Il2CppAssets.Scripts.Models.Towers.TowerFilters.TowerFilterModel[] filters { get; set; } = default;
         public bool isGlobal { get; set; } = default;
-        public bool isCustomRadius { get; set; } = default;
-        public float customRadius { get; set; } = 0;
+        public bool isCustomRadius { get; set; } = false;
+        public float customRadius { get; set; } = 0f;
         public bool appliesToOwningTower { get; set; } = default;
         public bool showBuffIcon { get; set; } = default;
         public string buffLocsName { get; set; } = "";
@@ -30400,9 +31118,7 @@ public static partial class CreateRateSupportModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.RateSupportModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.RateSupportModel(args.name, args.multiplier, args.isUnique, args.mutatorId, args.isGlobal, args.priority, args.filters, args.buffLocsName, args.buffIconName, args.onlyAffectParagon, args.buffDisplayModel);
-            if (args.isCustomRadius != default) result.isCustomRadius = args.isCustomRadius;
-            if (args.customRadius != default) result.customRadius = args.customRadius;
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.RateSupportModel(args.name, args.multiplier, args.isUnique, args.mutatorId, args.isGlobal, args.priority, args.filters, args.buffLocsName, args.buffIconName, args.onlyAffectParagon, args.buffDisplayModel, args.isCustomRadius, args.customRadius, default);
             if (args.appliesToOwningTower != default) result.appliesToOwningTower = args.appliesToOwningTower;
             if (args.showBuffIcon != default) result.showBuffIcon = args.showBuffIcon;
             if (args.maxStackSize != default) result.maxStackSize = args.maxStackSize;
@@ -31374,6 +32090,8 @@ public static partial class CreateRemoveableModelExt
         public string textKey { get; set; } = "";
         public string menuDescription { get; set; } = "";
         public int removealCost { get; set; } = 0;
+        public bool useRemovealCostIncreaseModifier { get; set; } = default;
+        public float removealCostIncreaseModifier { get; set; } = 0;
         public Il2CppAssets.Scripts.Simulation.SMath.Vector3 position { get; set; } = default;
         public bool denySellIfStackedTowers { get; set; } = default;
         public bool destroyArea { get; set; } = default;
@@ -31389,7 +32107,7 @@ public static partial class CreateRemoveableModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Map.RemoveableModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Map.RemoveableModel(args.name, args.objecName, args.isActive, args.defaultType, args.removealCost, args.menuName, args.menuDescription, args.position, args.denySellIfStackedTowers, args.destroyArea, args.textKey, args.modPathId, Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonScale), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabScale), Il2CppSystem.Nullable<bool>.Unbox(args.modPathBloonInvulnerability), Il2CppSystem.Nullable<bool>.Unbox(args.modPathMoabInvulnerability), args.disableInGameTypes);
+            var result = new Il2CppAssets.Scripts.Models.Map.RemoveableModel(args.name, args.objecName, args.isActive, args.defaultType, args.removealCost, args.useRemovealCostIncreaseModifier, args.removealCostIncreaseModifier, args.menuName, args.menuDescription, args.position, args.denySellIfStackedTowers, args.destroyArea, args.textKey, args.modPathId, Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonScale), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabScale), Il2CppSystem.Nullable<bool>.Unbox(args.modPathBloonInvulnerability), Il2CppSystem.Nullable<bool>.Unbox(args.modPathMoabInvulnerability), args.disableInGameTypes);
             if (args.ids != default) result.ids = args.ids;
             args.OnCreate(result);
             return result;
@@ -31889,15 +32607,13 @@ public static partial class CreateRosaliaMovementModelExt
         public float jumpBlockerRadius { get; set; } = 0;
         public float jumpSpeedScale { get; set; } = 0;
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference idleLaserPrefab { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
-        public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference idleGrenadePrefab { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
-        public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference jumpingLaserPrefab { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
-        public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference jumpingGrenadePrefab { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference hoveringLaserPrefab { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference hoveringGrenadePrefab { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference flightBoostLaserPrefab { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference flightBoostGrenadePrefab { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public float noTargetSlowdownDistance { get; set; } = 0;
         public float noTargetVelocityScale { get; set; } = 0;
+        public bool isGlobal { get; set; } = default;
         public Il2CppAssets.Scripts.Models.Audio.SoundModel jumpSound1 { get; set; } = default;
         public Il2CppAssets.Scripts.Models.Audio.SoundModel jumpSound2 { get; set; } = default;
         public Il2CppAssets.Scripts.Models.Audio.SoundModel jumpVoice1 { get; set; } = default;
@@ -31906,7 +32622,7 @@ public static partial class CreateRosaliaMovementModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.RosaliaMovementModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.RosaliaMovementModel(args.name, args.maxSpeed, args.rotationSpeed, args.movementForceStart, args.movementForceEnd, args.brakeForce, args.slowdownRadiusMax, args.slowdownRadiusMin, args.minVelocityCapScale, args.destinationYOffset, args.tiltAngle, args.pursuitDistance, args.groupingOffset, args.jumpUpTime, args.jumpDownTime, args.jumpUpAnimationState, args.jumpRelocateAnimationState, args.jumpDownAnimationState, args.jumpBlockerRadius, args.jumpSpeedScale, args.idleLaserPrefab, args.idleGrenadePrefab, args.jumpingLaserPrefab, args.jumpingGrenadePrefab, args.hoveringLaserPrefab, args.hoveringGrenadePrefab, args.flightBoostLaserPrefab, args.flightBoostGrenadePrefab, args.noTargetSlowdownDistance, args.noTargetVelocityScale, args.jumpSound1, args.jumpSound2, args.jumpVoice1, args.jumpVoice2, args.jumpVoice3);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.RosaliaMovementModel(args.name, args.maxSpeed, args.rotationSpeed, args.movementForceStart, args.movementForceEnd, args.brakeForce, args.slowdownRadiusMax, args.slowdownRadiusMin, args.minVelocityCapScale, args.destinationYOffset, args.tiltAngle, args.pursuitDistance, args.groupingOffset, args.jumpUpTime, args.jumpDownTime, args.jumpUpAnimationState, args.jumpRelocateAnimationState, args.jumpDownAnimationState, args.jumpBlockerRadius, args.jumpSpeedScale, args.idleLaserPrefab, args.hoveringLaserPrefab, args.hoveringGrenadePrefab, args.flightBoostLaserPrefab, args.flightBoostGrenadePrefab, args.noTargetSlowdownDistance, args.noTargetVelocityScale, args.isGlobal, args.jumpSound1, args.jumpSound2, args.jumpVoice1, args.jumpVoice2, args.jumpVoice3);
             if (args.movementForceEndSquared != default) result.movementForceEndSquared = args.movementForceEndSquared;
             if (args.slowdownRadiusMaxSquared != default) result.slowdownRadiusMaxSquared = args.slowdownRadiusMaxSquared;
             if (args.slowdownRadiusMinSquared != default) result.slowdownRadiusMinSquared = args.slowdownRadiusMinSquared;
@@ -32123,6 +32839,7 @@ public static partial class CreateRotateToTargetAirUnitModelExt
         public int additionalRotation { get; set; } = 0;
         public bool rotateTower { get; set; } = default;
         public bool useMainAttackRotation { get; set; } = default;
+        public bool ignoreMainAttackIfPaused { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RotateToTargetAirUnitModel(Args args)
         {
@@ -32132,6 +32849,7 @@ public static partial class CreateRotateToTargetAirUnitModelExt
             if (args.additionalRotation != default) result.additionalRotation = args.additionalRotation;
             if (args.rotateTower != default) result.rotateTower = args.rotateTower;
             if (args.useMainAttackRotation != default) result.useMainAttackRotation = args.useMainAttackRotation;
+            if (args.ignoreMainAttackIfPaused != default) result.ignoreMainAttackIfPaused = args.ignoreMainAttackIfPaused;
             args.OnCreate(result);
             return result;
         }
@@ -32158,11 +32876,13 @@ public static partial class CreateRotateToTargetAttackOffsetModelExt
         public int additionalRotation { get; set; } = 0;
         public bool rotateTower { get; set; } = default;
         public bool useMainAttackRotation { get; set; } = default;
+        public bool ignoreMainAttackIfPaused { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RotateToTargetAttackOffsetModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RotateToTargetAttackOffsetModel(args.name, args.onlyRotateDuringThrow, args.useThrowMarkerHeight, args.rotateOnlyOnThrow, args.additionalRotation, args.rotateTower, args.useMainAttackRotation, args.ignoreParentRotationTime, args.startRotation, args.alwaysIgnoreParentRotation);
             if (args.ignoreParentRotationFrames != default) result.ignoreParentRotationFrames = args.ignoreParentRotationFrames;
+            if (args.ignoreMainAttackIfPaused != default) result.ignoreMainAttackIfPaused = args.ignoreMainAttackIfPaused;
             args.OnCreate(result);
             return result;
         }
@@ -32185,10 +32905,11 @@ public static partial class CreateRotateToTargetModelExt
         public int additionalRotation { get; set; } = 0;
         public bool rotateTower { get; set; } = default;
         public bool useMainAttackRotation { get; set; } = default;
+        public bool ignoreMainAttackIfPaused { get; set; } = false;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RotateToTargetModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RotateToTargetModel(args.name, args.onlyRotateDuringThrow, args.useThrowMarkerHeight, args.rotateOnlyOnThrow, args.additionalRotation, args.rotateTower, args.useMainAttackRotation);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.RotateToTargetModel(args.name, args.onlyRotateDuringThrow, args.useThrowMarkerHeight, args.rotateOnlyOnThrow, args.additionalRotation, args.rotateTower, args.useMainAttackRotation, args.ignoreMainAttackIfPaused);
 
             args.OnCreate(result);
             return result;
@@ -32265,6 +32986,8 @@ public static partial class CreateRoundRemoveableModelExt
         public string textKey { get; set; } = "";
         public string menuDescription { get; set; } = "";
         public int removealCost { get; set; } = 0;
+        public bool useRemovealCostIncreaseModifier { get; set; } = default;
+        public float removealCostIncreaseModifier { get; set; } = 0;
         public Il2CppAssets.Scripts.Simulation.SMath.Vector3 position { get; set; } = default;
         public bool denySellIfStackedTowers { get; set; } = default;
         public bool destroyArea { get; set; } = default;
@@ -32280,7 +33003,7 @@ public static partial class CreateRoundRemoveableModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Map.RoundRemoveableModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Map.RoundRemoveableModel(args.name, args.activateWhileRemovingName, args.durationRounds, args.cashReward, args.cashTextAssetId, args.cashTextLifespan, args.objecName, args.isActive, args.defaultType, args.removealCost, args.menuName, args.menuDescription, args.position, args.objectPosition, args.denySellIfStackedTowers, args.destroyArea, args.textKey, args.modPathId, Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonScale), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabScale), Il2CppSystem.Nullable<bool>.Unbox(args.modPathBloonInvulnerability), Il2CppSystem.Nullable<bool>.Unbox(args.modPathMoabInvulnerability), args.disableInGameTypes);
+            var result = new Il2CppAssets.Scripts.Models.Map.RoundRemoveableModel(args.name, args.activateWhileRemovingName, args.durationRounds, args.cashReward, args.cashTextAssetId, args.cashTextLifespan, args.objecName, args.isActive, args.defaultType, args.removealCost, args.useRemovealCostIncreaseModifier, args.removealCostIncreaseModifier, args.menuName, args.menuDescription, args.position, args.objectPosition, args.denySellIfStackedTowers, args.destroyArea, args.textKey, args.modPathId, Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabHeightOffset), Il2CppSystem.Nullable<float>.Unbox(args.modPathBloonScale), Il2CppSystem.Nullable<float>.Unbox(args.modPathMoabScale), Il2CppSystem.Nullable<bool>.Unbox(args.modPathBloonInvulnerability), Il2CppSystem.Nullable<bool>.Unbox(args.modPathMoabInvulnerability), args.disableInGameTypes);
             if (args.ids != default) result.ids = args.ids;
             args.OnCreate(result);
             return result;
@@ -32565,6 +33288,81 @@ public static partial class CreateScaleProjectileOverTimeModelExt
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ScaleProjectileOverTimeModel(args.name, args.baseScale, args.maxScale, args.scalePerSecond, args.effectModel, args.bonusProjectileModel, args.emission, args.effectOffset);
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateScrapProjectileModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ScrapProjectileModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ScrapProjectileModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ScrapProjectileModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ScrapProjectileModel>
+    {
+        public float rbeThreshold { get; set; } = 0;
+        public float radiusPerRBE { get; set; } = 0;
+        public float damagePerRBE { get; set; } = 0;
+        public float maxDisplayScale { get; set; } = 0;
+        public float instaKillHpThreshold { get; set; } = 0;
+        public string instaKillTagFilter { get; set; } = "";
+        public string[] instaKillTagFilterArray { get; set; } = default;
+        public float preLoadedScrap { get; set; } = -1f;
+        public int collisionPass { get; set; } = 0;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ScrapProjectileModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.ScrapProjectileModel(args.name, args.rbeThreshold, args.radiusPerRBE, args.damagePerRBE, args.maxDisplayScale, args.instaKillHpThreshold, args.instaKillTagFilter, args.preLoadedScrap);
+            if (args.instaKillTagFilterArray != default) result.instaKillTagFilterArray = args.instaKillTagFilterArray;
+            if (args.collisionPass != default) result.collisionPass = args.collisionPass;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateScrapToCashModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel>
+    {
+        public float cashPerScrap { get; set; } = 0;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel(args.name, args.cashPerScrap);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateScrapperBloonBehaviorModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Bloons.Behaviors.ScrapperBloonBehaviorModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Bloons.Behaviors.ScrapperBloonBehaviorModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Bloons.Behaviors.ScrapperBloonBehaviorModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Bloons.Behaviors.ScrapperBloonBehaviorModel>
+    {
+
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Bloons.Behaviors.ScrapperBloonBehaviorModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.ScrapperBloonBehaviorModel(args.name);
+
             args.OnCreate(result);
             return result;
         }
@@ -33665,6 +34463,28 @@ public static partial class CreateShowGlowOnTowerButtonActionModelExt
     }
 }
 
+public static partial class CreateShowParagonDegreePredictionModModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowParagonDegreePredictionModModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowParagonDegreePredictionModModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowParagonDegreePredictionModModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowParagonDegreePredictionModModel>
+    {
+
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowParagonDegreePredictionModModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowParagonDegreePredictionModModel(args.name);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateShowPopupHintActionModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Entities.Events.Actions.ShowPopupHintActionModel)
@@ -33683,6 +34503,28 @@ public static partial class CreateShowPopupHintActionModelExt
         {
             var result = new Il2CppAssets.Scripts.Models.Entities.Events.Actions.ShowPopupHintActionModel(args.name, args.showOrDismissHint, args.hintIndex);
             if (args.entityEventIndex != default) result.entityEventIndex = args.entityEventIndex;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateShowSunTempleSacrificeStatsModModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowSunTempleSacrificeStatsModModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowSunTempleSacrificeStatsModModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowSunTempleSacrificeStatsModModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowSunTempleSacrificeStatsModModel>
+    {
+
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowSunTempleSacrificeStatsModModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Gameplay.Mods.ShowSunTempleSacrificeStatsModModel(args.name);
+
             args.OnCreate(result);
             return result;
         }
@@ -34242,11 +35084,13 @@ public static partial class CreateSlowBloonsZoneModelExt
         public string bloonTag { get; set; } = "";
         public string[] bloonTags { get; set; } = default;
         public bool inclusive { get; set; } = default;
+        public float restrictToConeAngle { get; set; } = 0;
+        public bool followAirUnit { get; set; } = default;
         public Il2CppAssets.Scripts.Simulation.Objects.BehaviorMutator _mutator { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.SlowBloonsZoneModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.SlowBloonsZoneModel(args.name, args.zoneRadius, args.mutationId, args.isUnique, args.filters, args.speedScale, args.speedChange, args.bindRadiusToTowerRange, args.radiusOffset, args.bloonTag, args.inclusive, args._mutator);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.SlowBloonsZoneModel(args.name, args.zoneRadius, args.mutationId, args.isUnique, args.filters, args.speedScale, args.speedChange, args.bindRadiusToTowerRange, args.radiusOffset, args.bloonTag, args.inclusive, args.restrictToConeAngle, args.followAirUnit, args._mutator);
             if (args.bloonTags != default) result.bloonTags = args.bloonTags;
             args.OnCreate(result);
             return result;
@@ -34283,6 +35127,7 @@ public static partial class CreateSlowForBloonModelExt
         public int lifespanFrames { get; set; } = 0;
         public float chance { get; set; } = 0;
         public bool dontRemoveOnBloonDegrade { get; set; } = default;
+        public bool checkFilterBeforeApplying { get; set; } = default;
         public float Lifespan { get; set; } = 0;
         public float Multiplier { get; set; } = 0;
         public string overlayType { get; set; } = "";
@@ -34298,6 +35143,7 @@ public static partial class CreateSlowForBloonModelExt
             if (args.lifespanFrames != default) result.lifespanFrames = args.lifespanFrames;
             if (args.chance != default) result.chance = args.chance;
             if (args.dontRemoveOnBloonDegrade != default) result.dontRemoveOnBloonDegrade = args.dontRemoveOnBloonDegrade;
+            if (args.checkFilterBeforeApplying != default) result.checkFilterBeforeApplying = args.checkFilterBeforeApplying;
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
             args.OnCreate(result);
             return result;
@@ -34381,6 +35227,7 @@ public static partial class CreateSlowMinusAbilityDurationModelExt
         public int lifespanFrames { get; set; } = 0;
         public float chance { get; set; } = 0;
         public bool dontRemoveOnBloonDegrade { get; set; } = default;
+        public bool checkFilterBeforeApplying { get; set; } = default;
         public float Lifespan { get; set; } = 0;
         public float Multiplier { get; set; } = 0;
         public string overlayType { get; set; } = "";
@@ -34396,6 +35243,7 @@ public static partial class CreateSlowMinusAbilityDurationModelExt
             if (args.lifespanFrames != default) result.lifespanFrames = args.lifespanFrames;
             if (args.chance != default) result.chance = args.chance;
             if (args.dontRemoveOnBloonDegrade != default) result.dontRemoveOnBloonDegrade = args.dontRemoveOnBloonDegrade;
+            if (args.checkFilterBeforeApplying != default) result.checkFilterBeforeApplying = args.checkFilterBeforeApplying;
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
             args.OnCreate(result);
             return result;
@@ -34430,6 +35278,7 @@ public static partial class CreateSlowModelExt
         public Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.SlowModel.SlowMutator mutator { get; set; } = default;
         public float chance { get; set; } = 0;
         public bool dontRemoveOnBloonDegrade { get; set; } = false;
+        public bool checkFilterBeforeApplying { get; set; } = false;
         public float Lifespan { get; set; } = 0;
         public float Multiplier { get; set; } = 0;
         public string overlayType { get; set; } = "";
@@ -34437,7 +35286,7 @@ public static partial class CreateSlowModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.SlowModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.SlowModel(args.name, args.multiplier, args.lifespan, args.mutationId, args.layers, args.overlayType, args.isUnique, args.dontRefreshDuration, args.effectModel, args.cascadeMutators, args.removeMutatorIfNotMatching, args.countGlueAchievement, args.chance, args.glueLevel, args.matchLayersWithDamage, args.dontRemoveOnBloonDegrade);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.SlowModel(args.name, args.multiplier, args.lifespan, args.mutationId, args.layers, args.overlayType, args.isUnique, args.dontRefreshDuration, args.effectModel, args.cascadeMutators, args.removeMutatorIfNotMatching, args.countGlueAchievement, args.chance, args.glueLevel, args.matchLayersWithDamage, args.dontRemoveOnBloonDegrade, args.checkFilterBeforeApplying, default);
             if (args.overlayLayer != default) result.overlayLayer = args.overlayLayer;
             if (args.lifespanFrames != default) result.lifespanFrames = args.lifespanFrames;
             if (args.mutator != default) result.mutator = args.mutator;
@@ -34572,6 +35421,7 @@ public static partial class CreateSlowOnPopModelExt
         public int lifespanFrames { get; set; } = 0;
         public float chance { get; set; } = 0;
         public bool dontRemoveOnBloonDegrade { get; set; } = default;
+        public bool checkFilterBeforeApplying { get; set; } = default;
         public float Lifespan { get; set; } = 0;
         public float Multiplier { get; set; } = 0;
         public string overlayType { get; set; } = "";
@@ -34586,6 +35436,7 @@ public static partial class CreateSlowOnPopModelExt
             if (args.lifespanFrames != default) result.lifespanFrames = args.lifespanFrames;
             if (args.chance != default) result.chance = args.chance;
             if (args.dontRemoveOnBloonDegrade != default) result.dontRemoveOnBloonDegrade = args.dontRemoveOnBloonDegrade;
+            if (args.checkFilterBeforeApplying != default) result.checkFilterBeforeApplying = args.checkFilterBeforeApplying;
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
             args.OnCreate(result);
             return result;
@@ -35193,13 +36044,14 @@ public static partial class CreateSpawnTowerOnRoundModelExt
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.SimulationBehaviors.SpawnTowerOnRoundModel>
     {
         public string triggerId { get; set; } = "";
+        public bool spawnOnTriggerOnly { get; set; } = false;
         public string[] prePlaceTowerIndexs { get; set; } = default;
         public int[] rounds { get; set; } = default;
         public bool AllAbilities { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.SimulationBehaviors.SpawnTowerOnRoundModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.SpawnTowerOnRoundModel(args.triggerId, args.prePlaceTowerIndexs, args.rounds);
+            var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.SpawnTowerOnRoundModel(args.triggerId, args.prePlaceTowerIndexs, args.rounds, args.spawnOnTriggerOnly);
             if (args.AllAbilities != default) result.AllAbilities = args.AllAbilities;
             if (args.name != default) result.name = args.name;
             args.OnCreate(result);
@@ -36450,6 +37302,35 @@ public static partial class CreateSupportStackCounterModelExt
     }
 }
 
+public static partial class CreateSupportStackingProjectileSizeModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.SupportStackingProjectileSizeModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.SupportStackingProjectileSizeModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.Behaviors.SupportStackingProjectileSizeModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.SupportStackingProjectileSizeModel>
+    {
+        public float sizeMultiplier { get; set; } = 0;
+        public int maxStacks { get; set; } = 0;
+        public string mutatorId { get; set; } = "";
+        public Il2CppAssets.Scripts.Models.Towers.TowerFilters.TowerFilterModel[] filters { get; set; } = default;
+        public string buffLocsName { get; set; } = "";
+        public string buffIconName { get; set; } = "";
+        public int maxStackSize { get; set; } = 0;
+        public bool isGlobalRange { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.SupportStackingProjectileSizeModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.SupportStackingProjectileSizeModel(args.name, args.mutatorId, args.maxStacks, args.sizeMultiplier, args.buffLocsName, args.buffIconName, args.filters, args.isGlobalRange);
+            if (args.maxStackSize != default) result.maxStackSize = args.maxStackSize;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
 public static partial class CreateSupportStackingRangeModelExt
 {
     extension(Il2CppAssets.Scripts.Models.Towers.Behaviors.SupportStackingRangeModel)
@@ -36970,11 +37851,12 @@ public static partial class CreateTargetCamoModelExt
 
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetCamoModel>
     {
+        public bool cantPrioritiseCamoOverride { get; set; } = false;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetCamoModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetCamoModel(args.name, args.isOnSubTower);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetCamoModel(args.name, args.isOnSubTower, args.cantPrioritiseCamoOverride);
 
             args.OnCreate(result);
             return result;
@@ -37039,11 +37921,12 @@ public static partial class CreateTargetClosePrioCamoModelExt
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel>
     {
         public bool isSelectable { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel(args.name, args.isSelectable, args.isOnSubTower);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetClosePrioCamoModel(args.name, args.isSelectable, args.isOnSubTower, args.cantPrioritiseCamoOverride);
 
             args.OnCreate(result);
             return result;
@@ -37092,12 +37975,13 @@ public static partial class CreateTargetDesperadoCloseModelExt
         public bool isSelectable { get; set; } = default;
         public bool canTargetMarked { get; set; } = default;
         public bool canPrioritiseCamo { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoCloseModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoCloseModel(args.name, args.isSelectable, args.isOnSubTower, args.canTargetMarked, args.canPrioritiseCamo);
-
+            if (args.cantPrioritiseCamoOverride != default) result.cantPrioritiseCamoOverride = args.cantPrioritiseCamoOverride;
             args.OnCreate(result);
             return result;
         }
@@ -37117,12 +38001,13 @@ public static partial class CreateTargetDesperadoFirstModelExt
         public bool isSelectable { get; set; } = default;
         public bool canTargetMarked { get; set; } = default;
         public bool canPrioritiseCamo { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoFirstModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoFirstModel(args.name, args.isSelectable, args.isOnSubTower, args.canTargetMarked, args.canPrioritiseCamo);
-
+            if (args.cantPrioritiseCamoOverride != default) result.cantPrioritiseCamoOverride = args.cantPrioritiseCamoOverride;
             args.OnCreate(result);
             return result;
         }
@@ -37142,12 +38027,13 @@ public static partial class CreateTargetDesperadoLastModelExt
         public bool isSelectable { get; set; } = default;
         public bool canTargetMarked { get; set; } = default;
         public bool canPrioritiseCamo { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoLastModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoLastModel(args.name, args.isSelectable, args.isOnSubTower, args.canTargetMarked, args.canPrioritiseCamo);
-
+            if (args.cantPrioritiseCamoOverride != default) result.cantPrioritiseCamoOverride = args.cantPrioritiseCamoOverride;
             args.OnCreate(result);
             return result;
         }
@@ -37167,12 +38053,13 @@ public static partial class CreateTargetDesperadoModelExt
         public bool isSelectable { get; set; } = default;
         public bool canTargetMarked { get; set; } = default;
         public bool canPrioritiseCamo { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoModel(args.name, args.isSelectable, args.isOnSubTower, args.canTargetMarked, args.canPrioritiseCamo);
-
+            if (args.cantPrioritiseCamoOverride != default) result.cantPrioritiseCamoOverride = args.cantPrioritiseCamoOverride;
             args.OnCreate(result);
             return result;
         }
@@ -37192,12 +38079,13 @@ public static partial class CreateTargetDesperadoStrongModelExt
         public bool isSelectable { get; set; } = default;
         public bool canTargetMarked { get; set; } = default;
         public bool canPrioritiseCamo { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoStrongModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetDesperadoStrongModel(args.name, args.isSelectable, args.isOnSubTower, args.canTargetMarked, args.canPrioritiseCamo);
-
+            if (args.cantPrioritiseCamoOverride != default) result.cantPrioritiseCamoOverride = args.cantPrioritiseCamoOverride;
             args.OnCreate(result);
             return result;
         }
@@ -37239,12 +38127,13 @@ public static partial class CreateTargetEliteTargettingModelExt
     {
         public bool isSelectable { get; set; } = default;
         public float percentageThroughMap { get; set; } = 0;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetEliteTargettingModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetEliteTargettingModel(args.name, args.isSelectable, args.isOnSubTower, args.percentageThroughMap);
-
+            if (args.cantPrioritiseCamoOverride != default) result.cantPrioritiseCamoOverride = args.cantPrioritiseCamoOverride;
             args.OnCreate(result);
             return result;
         }
@@ -37335,11 +38224,12 @@ public static partial class CreateTargetFirstPrioCamoModelExt
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel>
     {
         public bool isSelectable { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel(args.name, args.isSelectable, args.isOnSubTower);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetFirstPrioCamoModel(args.name, args.isSelectable, args.isOnSubTower, args.cantPrioritiseCamoOverride);
 
             args.OnCreate(result);
             return result;
@@ -37557,11 +38447,12 @@ public static partial class CreateTargetLastPrioCamoModelExt
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel>
     {
         public bool isSelectable { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel(args.name, args.isSelectable, args.isOnSubTower);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetLastPrioCamoModel(args.name, args.isSelectable, args.isOnSubTower, args.cantPrioritiseCamoOverride);
 
             args.OnCreate(result);
             return result;
@@ -37735,11 +38626,12 @@ public static partial class CreateTargetSelectedPointModelExt
         public bool alwaysShowTarget { get; set; } = default;
         public Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel projectileToExpireOnTargetChangeModel { get; set; } = default;
         public bool useTerrainHeight { get; set; } = default;
+        public bool hidePrevious { get; set; } = false;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetSelectedPointModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetSelectedPointModel(args.name, args.isSelectable, args.isOnSubTower, args.display, args.scale, args.customName, args.lockToInsideTowerRange, args.startWithClosestTrackPoint, args.displayInvalid, args.alwaysShowTarget, args.projectileToExpireOnTargetChangeModel, args.useTerrainHeight);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetSelectedPointModel(args.name, args.isSelectable, args.isOnSubTower, args.display, args.scale, args.customName, args.lockToInsideTowerRange, args.startWithClosestTrackPoint, args.displayInvalid, args.alwaysShowTarget, args.projectileToExpireOnTargetChangeModel, args.useTerrainHeight, args.hidePrevious);
 
             args.OnCreate(result);
             return result;
@@ -37793,12 +38685,13 @@ public static partial class CreateTargetSniperParagonTargetingModelExt
         public string targetTowerBaseId { get; set; } = "";
         public string targetTowerAttackName { get; set; } = "";
         public bool isTargetTowerParagon { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetSniperParagonTargetingModel(Args args)
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetSniperParagonTargetingModel(args.name, args.isOnSubTower, args.isSelectable, args.targetTowerBaseId, args.targetTowerAttackName, args.isTargetTowerParagon);
-
+            if (args.cantPrioritiseCamoOverride != default) result.cantPrioritiseCamoOverride = args.cantPrioritiseCamoOverride;
             args.OnCreate(result);
             return result;
         }
@@ -37862,11 +38755,12 @@ public static partial class CreateTargetStrongPrioCamoModelExt
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel>
     {
         public bool isSelectable { get; set; } = default;
+        public bool cantPrioritiseCamoOverride { get; set; } = default;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel(args.name, args.isSelectable, args.isOnSubTower);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetStrongPrioCamoModel(args.name, args.isSelectable, args.isOnSubTower, args.cantPrioritiseCamoOverride);
 
             args.OnCreate(result);
             return result;
@@ -38476,6 +39370,62 @@ public static partial class CreateTheBlazingSunModelExt
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.TheBlazingSunModel(args.name, args.maxStacks, args.stacksToBurn, args.burnBehaviorModel, args.attackSpeedPerStack, args.debuffExpiresAfterFrames, args.burnBehaviorArea, args.ejectEffectModel, args.ejectEffectOverheatModel);
             if (args.emission != default) result.emission = args.emission;
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateTheEarlyBirdModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.SimulationBehaviors.TheEarlyBirdModel)
+    {
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.TheEarlyBirdModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.SimulationBehaviors.TheEarlyBirdModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.SimulationBehaviors.TheEarlyBirdModel>
+    {
+        public int totalCharges { get; set; } = 0;
+        public string towerBaseId { get; set; } = "";
+        public int towerPath { get; set; } = 0;
+        public int pathTier { get; set; } = 0;
+        public float discountAdditive { get; set; } = 0;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.SimulationBehaviors.TheEarlyBirdModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.SimulationBehaviors.TheEarlyBirdModel(args.name, args.totalCharges, args.towerBaseId, args.towerPath, args.pathTier, args.discountAdditive);
+
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateTheOceansChosenBehaviorModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.Towers.TheOceansChosenBehaviorModel)
+    {
+        public static Il2CppAssets.Scripts.Models.Towers.TheOceansChosenBehaviorModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.Towers.TheOceansChosenBehaviorModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.TheOceansChosenBehaviorModel>
+    {
+        public float upgradeDiscountMultiplier { get; set; } = 0;
+        public string buffLocsName { get; set; } = "";
+        public string buffIconName { get; set; } = "";
+        public float freezeDurationAdditive { get; set; } = 0;
+        public float freezeDurationMultiplier { get; set; } = 0;
+        public Il2CppAssets.Scripts.Models.Towers.TheOceansChosenBehaviorModel.DiscountMutator priceMutator { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.TheOceansChosenBehaviorModel.FreezeDurationMutator freezeMutator { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.Towers.TheOceansChosenBehaviorModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.Towers.TheOceansChosenBehaviorModel(args.upgradeDiscountMultiplier, args.buffLocsName, args.buffIconName, args.freezeDurationAdditive, args.freezeDurationMultiplier);
+            if (args.priceMutator != default) result.priceMutator = args.priceMutator;
+            if (args.freezeMutator != default) result.freezeMutator = args.freezeMutator;
+            if (args.name != default) result.name = args.name;
             args.OnCreate(result);
             return result;
         }
@@ -39119,6 +40069,8 @@ public static partial class CreateTowerExpireModelExt
     {
         public bool expireOnRoundComplete { get; set; } = default;
         public bool expireOnDefeatScreen { get; set; } = default;
+        public string buffLocsName { get; set; } = "";
+        public string buffIconName { get; set; } = "";
         public float lifespan { get; set; } = 0;
         public int lifespanFrames { get; set; } = 0;
         public int rounds { get; set; } = 0;
@@ -39126,7 +40078,7 @@ public static partial class CreateTowerExpireModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel(args.name, args.lifespan, args.rounds, args.expireOnRoundComplete, args.expireOnDefeatScreen);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireModel(args.name, args.lifespan, args.rounds, args.expireOnRoundComplete, args.expireOnDefeatScreen, args.buffLocsName, args.buffIconName);
             if (args.lifespanFrames != default) result.lifespanFrames = args.lifespanFrames;
             if (args.Lifespan != default) result.Lifespan = args.Lifespan;
             args.OnCreate(result);
@@ -39173,6 +40125,32 @@ public static partial class CreateTowerExpireOnParentUpgradedModelExt
         {
             var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.TowerExpireOnParentUpgradedModel(args.name, args.parentTowerUpgradeTier);
 
+            args.OnCreate(result);
+            return result;
+        }
+    }
+}
+
+public static partial class CreateTowerFamilyModelExt
+{
+    extension(Il2CppAssets.Scripts.Models.TowerSets.TowerFamilyModel)
+    {
+        public static Il2CppAssets.Scripts.Models.TowerSets.TowerFamilyModel Create() => new Args();
+        public static Il2CppAssets.Scripts.Models.TowerSets.TowerFamilyModel Create(Args args) => args;
+    }
+
+    public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.TowerSets.TowerFamilyModel>
+    {
+        public string baseId { get; set; } = "";
+        public string displayName { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.TowerModel[] towers { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.Upgrades.UpgradeModel[] upgrades { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.TowerSets.TowerDetailsModel details { get; set; } = default;
+
+        public static implicit operator Il2CppAssets.Scripts.Models.TowerSets.TowerFamilyModel(Args args)
+        {
+            var result = new Il2CppAssets.Scripts.Models.TowerSets.TowerFamilyModel(args.baseId, args.towers, args.upgrades, args.details, args.displayName);
+            if (args.name != default) result.name = args.name;
             args.OnCreate(result);
             return result;
         }
@@ -39294,6 +40272,7 @@ public static partial class CreateTowerModelExt
         public bool useAirUnitHeight { get; set; } = false;
         public bool isTransformedTower { get; set; } = false;
         public bool cantBeStunned { get; set; } = false;
+        public bool cantBeFrozen { get; set; } = false;
         public Il2CppAssets.Scripts.Models.Towers.Behaviors.PowerProTowerModel _powerProTowerModel { get; set; } = default;
         public int frontierId { get; set; } = -1;
         public Il2CppAssets.Scripts.Models.Towers.TowerModel.TowerSize towerSize { get; set; } = default;
@@ -39306,7 +40285,7 @@ public static partial class CreateTowerModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.TowerModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.TowerModel(args.name, args.baseId, args.towerSet, args.towerTheme, args.display, args.cost, args.radius, args.range, args.ignoreBlockers, args.isGlobalRange, args.tier, args.tiers, args.appliedUpgrades, args.upgrades, args.paragonUpgrade, args.behaviors, args.areaTypes, Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.icon), Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference>.Unbox(args.icon3D), Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.portrait), Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.instaIcon), args.mods, args.ignoreTowerForSelection, args.isSubTower, args.isBakable, args.footprint, args.dontDisplayUpgrades, args.powerName, args.animationSpeed, Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.emoteSpriteSmall), Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.emoteSpriteLarge), args.doesntRotate, args.showPowerTowerBuffs, args.towerSelectionMenuThemeId, args.ignoreCoopAreas, args.canAlwaysBeSold, args.blockSelling, args.isParagon, args.sellbackModifierAdd, args.geraldoItemName, args.ignoreMaxSellPercent, args.isStunned, args.ignoreStun, args.dontAddMutatorsFromParent, args.displayScale, args.showBuffs, args.destroyTowerOnRedistribution, args.secondarySelectionMenu, args.useAirUnitHeight, args.skinName, args.frontierId, args.ignoreAreaChanges, args.hideInfoButton, args.isTransformedTower, default, args.cantBeStunned, args.isPrimedForRedeploy, args.bonusSelectionRadius);
+            var result = new Il2CppAssets.Scripts.Models.Towers.TowerModel(args.name, args.baseId, args.towerSet, args.towerTheme, args.display, args.cost, args.radius, args.range, args.ignoreBlockers, args.isGlobalRange, args.tier, args.tiers, args.appliedUpgrades, args.upgrades, args.paragonUpgrade, args.behaviors, args.areaTypes, Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.icon), Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference>.Unbox(args.icon3D), Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.portrait), Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.instaIcon), args.mods, args.ignoreTowerForSelection, args.isSubTower, args.isBakable, args.footprint, args.dontDisplayUpgrades, args.powerName, args.animationSpeed, Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.emoteSpriteSmall), Il2CppSystem.Nullable<Il2CppNinjaKiwi.Common.ResourceUtils.SpriteReference>.Unbox(args.emoteSpriteLarge), args.doesntRotate, args.showPowerTowerBuffs, args.towerSelectionMenuThemeId, args.ignoreCoopAreas, args.canAlwaysBeSold, args.blockSelling, args.isParagon, args.sellbackModifierAdd, args.geraldoItemName, args.ignoreMaxSellPercent, args.isStunned, args.ignoreStun, args.dontAddMutatorsFromParent, args.displayScale, args.showBuffs, args.destroyTowerOnRedistribution, args.secondarySelectionMenu, args.useAirUnitHeight, args.skinName, args.frontierId, args.ignoreAreaChanges, args.hideInfoButton, args.isTransformedTower, default, args.cantBeStunned, args.isPrimedForRedeploy, args.bonusSelectionRadius, args.cantBeFrozen);
             if (args.targetTypes != default) result.targetTypes = args.targetTypes;
             if (args.isBeastHandlerPet != default) result.isBeastHandlerPet = Il2CppSystem.Nullable<bool>.Unbox(args.isBeastHandlerPet!.Value);
             if (args.selectParentOnSelected != default) result.selectParentOnSelected = Il2CppSystem.Nullable<bool>.Unbox(args.selectParentOnSelected!.Value);
@@ -41530,13 +42509,14 @@ public static partial class CreateWindModelExt
         public float speedMultiplier { get; set; } = 1f;
         public string[] tagFilter { get; set; } = default;
         public bool tagInclusive { get; set; } = false;
+        public float constantSpeed { get; set; } = 0f;
         public Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.WindModel.AddBehaviorToBloonMutator _mutator { get; set; } = default;
         public string overlayType { get; set; } = "";
         public int collisionPass { get; set; } = 0;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.WindModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.WindModel(args.name, args.distanceMin, args.distanceMax, args.chance, args.affectMoab, args.overlayType, args.distanceScaleForTags, args.distanceScaleForTagsTags, args.speedMultiplier, args.tagFilter, args.tagInclusive);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.WindModel(args.name, args.distanceMin, args.distanceMax, args.chance, args.affectMoab, args.overlayType, args.distanceScaleForTags, args.distanceScaleForTagsTags, args.speedMultiplier, args.tagFilter, args.tagInclusive, args.constantSpeed);
             if (args.distanceScaleForTagsTagsList != default) result.distanceScaleForTagsTagsList = args.distanceScaleForTagsTagsList;
             if (args._mutator != default) result._mutator = args._mutator;
             if (args.collisionPass != default) result.collisionPass = args.collisionPass;
@@ -41564,11 +42544,12 @@ public static partial class CreateWindlashBehaviorModelExt
         public int stage { get; set; } = 0;
         public bool affectMoab { get; set; } = default;
         public bool applyWind { get; set; } = default;
+        public Il2CppAssets.Scripts.Models.Towers.Projectiles.Behaviors.WindModel.AddBehaviorToBloonMutator windMutator { get; set; } = default;
         public Il2CppAssets.Scripts.ObjectId tower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Bloons.Behaviors.WindlashBehaviorModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.WindlashBehaviorModel(args.name, args.tower, args.distanceMin, args.distanceMax, args.speedMultiplier, args.windInterval, args.comboDuration, args.affectMoab, args.applyWind, args.stage);
+            var result = new Il2CppAssets.Scripts.Models.Bloons.Behaviors.WindlashBehaviorModel(args.name, args.tower, args.distanceMin, args.distanceMax, args.speedMultiplier, args.windInterval, args.comboDuration, args.affectMoab, args.applyWind, args.stage, args.windMutator);
 
             args.OnCreate(result);
             return result;

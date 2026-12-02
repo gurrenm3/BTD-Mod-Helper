@@ -439,6 +439,10 @@ public static class Il2CppJsonConvert
             AllowedMemberType(member.GetUnderlyingType()) &&
             member.Name != nameof(Model.childDependants) &&
             member.Name != nameof(Model.ImplementationType) &&
+            member.Name != nameof(Model._name) &&
+            member.Name != nameof(Model.isTower) &&
+            member.Name != nameof(Model.runtimeTypeIndex) &&
+            member.Name != nameof(Model._nodeNumber) &&
             member.Name != nameof(ApplyModModel.TypeInfo);
 
         protected override List<MemberInfo> GetSerializableMembers(Type objectType) => base

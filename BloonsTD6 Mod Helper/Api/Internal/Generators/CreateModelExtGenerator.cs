@@ -22,6 +22,15 @@ internal sealed class CreateModelExtGenerator : ModSourceFileGenerator
 {
     private static readonly Il2CppJsonConvert.Il2CppContractResolver Resolver = new();
 
+    private static readonly HashSet<string> ExcludedProperties =
+    [
+        nameof(Model.childDependants),
+        nameof(Model.runtimeTypeIndex),
+        nameof(Model.isTower),
+        nameof(Model._name),
+        nameof(Model._nodeNumber)
+    ];
+
     private static readonly Dictionary<(Type, string), string> ConstructorParameterOverrides = new()
     {
         [(typeof(Il2CppAssets.Scripts.Models.Towers.Weapons.Behaviors.BurstWeaponIncreasingArcBehaviorModel),
@@ -109,7 +118,7 @@ internal sealed class CreateModelExtGenerator : ModSourceFileGenerator
 
         var properties = Resolver.GetAllSerializableMembers(type)
             .OfType<PropertyInfo>()
-            .Where(p => p.CanWrite && p.Name != nameof(Model.childDependants))
+            .Where(p => p.CanWrite && !ExcludedProperties.Contains(p.Name))
             .ToArray();
         var remainingProperties = properties.ToList();
         var paramsByProp = properties.ToDictionary(p => p, _ => null as ParameterInfo);
