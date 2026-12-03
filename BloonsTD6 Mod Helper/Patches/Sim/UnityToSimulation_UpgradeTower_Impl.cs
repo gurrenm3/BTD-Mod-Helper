@@ -20,9 +20,13 @@ internal static class UnityToSimulation_UpgradeTower_Impl
     [HarmonyPrefix]
     private static void Prefix(UnityToSimulation __instance, ObjectId id, int pathIndex)
     {
-        var towerManager = __instance.simulation.towerManager;
-        var tower = towerManager.GetTowerById(id)?.towerModel;
-        var upgrade = tower?.upgrades.FirstOrDefault(model => model.GetUpgrade()?.path == pathIndex);
+        var simulation = __instance.simulation;
+        var upgradesByName = simulation.model?.upgradesByName;
+        var tower = simulation.towerManager.GetTowerById(id)?.towerModel;
+        if (tower == null || upgradesByName == null) return;
+
+        var upgrade = tower.upgrades.FirstOrDefault(model =>
+            upgradesByName.TryGetValue(model.upgrade, out var upgradeModel) && upgradeModel.path == pathIndex);
         if (upgrade != null)
         {
             GameModel_GetTower.overrideTower = upgrade.tower;

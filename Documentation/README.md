@@ -90,6 +90,7 @@
 
 | Classes | |
 | :--- | :--- |
+| [CreateCommand](BTD_Mod_Helper.Api.Commands.CreateCommand.md 'BTD_Mod_Helper.Api.Commands.CreateCommand') | Root command for creating new things for mod development |
 | [ExportCommand](BTD_Mod_Helper.Api.Commands.ExportCommand.md 'BTD_Mod_Helper.Api.Commands.ExportCommand') | Root command for exporting information to files |
 | [GenerateCommand](BTD_Mod_Helper.Api.Commands.GenerateCommand.md 'BTD_Mod_Helper.Api.Commands.GenerateCommand') | Root command for generating source code files for mods |
 | [ModCommand](BTD_Mod_Helper.Api.Commands.ModCommand.md 'BTD_Mod_Helper.Api.Commands.ModCommand') | Defines a command that can be run from within the Mod Helper developer console |

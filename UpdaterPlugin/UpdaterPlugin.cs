@@ -50,7 +50,7 @@ public class UpdaterPlugin : MelonPlugin
                     ModHelperGithub.RawUserContent = settings.TryGetValue("ProxyGitHubContentURL", out var s) &&
                                                      s.Value<string>() is { } proxyGitHubContentURL
                         ? proxyGitHubContentURL
-                        : "https://rawgithubusercontent.deno.dev";
+                        : "https://raw.githack.com";
                     ModHelper.Msg($"Using proxy {ModHelperGithub.RawUserContent}");
                 }
             }
