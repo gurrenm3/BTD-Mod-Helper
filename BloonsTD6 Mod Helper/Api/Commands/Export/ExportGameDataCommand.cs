@@ -6,7 +6,7 @@ namespace BTD_Mod_Helper.Api.Commands.Export;
 internal class ExportGameDataCommand : ModCommand<ExportCommand>
 {
     public override string Command => "gamedata";
-    public override string Help => "Exports most static game data to the sandbox root folder";
+    public override string Help => "Exports most static game data to the Export Folder from Mod Helper's settings";
 
     [Option("clean", Default = false, HelpText = "remove any existing data from the folders")]
     public bool Clean { get; set; } = false;

@@ -61,7 +61,7 @@ internal class ExportDisplayCommand : ModCommand<ExportCommand>
                 var i = 0;
                 foreach (var frame in customSpriteFrameAnimator.frames)
                 {
-                    var path = Path.Combine(FileIOHelper.sandboxRoot, $"{frame.name}_{i}.png");
+                    var path = Path.Combine(FileIOHelper.ExportRoot, $"{frame.name}_{i}.png");
                     if (frame.TrySaveToPNG(path))
                     {
                         ModHelper.Msg($"Saved {path}");
@@ -71,7 +71,7 @@ internal class ExportDisplayCommand : ModCommand<ExportCommand>
             }
             else
             {
-                var path = Path.Combine(FileIOHelper.sandboxRoot, $"{renderer.name}.png");
+                var path = Path.Combine(FileIOHelper.ExportRoot, $"{renderer.name}.png");
                 if (renderer.Is(out SpriteRenderer spriteRenderer))
                 {
                     spriteRenderer.sprite.texture?.TrySaveToPNG(path);
@@ -90,7 +90,7 @@ internal class ExportDisplayCommand : ModCommand<ExportCommand>
 
         if (Open)
         {
-            ProcessHelper.OpenFolder(FileIOHelper.sandboxRoot);
+            ProcessHelper.OpenFolder(FileIOHelper.ExportRoot);
         }
     }
 }

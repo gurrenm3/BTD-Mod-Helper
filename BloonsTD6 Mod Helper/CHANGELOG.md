@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed an issue when purchasing upgrades for custom Mod Editor made towers in game
 - Updated the default Proxy GitHub Content URL to a new working one (https://raw.githack.com/)
+- Added an Export Folder setting in Mod Making to choose where Export Game Data, the export commands, and texture dumps
+  save files (defaults to the Local Files Directory as before)
 
 ## [3.6.12] - 2026-12-01
 

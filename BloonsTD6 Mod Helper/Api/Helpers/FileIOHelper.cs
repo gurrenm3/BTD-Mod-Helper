@@ -34,6 +34,12 @@ public static class FileIOHelper
     public static string GetSandboxPath() => sandboxRoot;
 
     /// <summary>
+    /// Folder that Mod Helper's export features save to, as chosen by the "Export Folder" Mod Helper setting.
+    /// Defaults to the same folder as <see cref="sandboxRoot"/>. Does NOT include a slash at the end
+    /// </summary>
+    public static string ExportRoot => MelonMain.ExportFolder;
+
+    /// <summary>
     /// Saves an il2cpp object directly to the sandbox path like the original FileIOUtil.SaveObject
     /// <br />
     /// Will also create subdirectories as needed to save the file
@@ -65,9 +71,16 @@ public static class FileIOHelper
     /// </summary>
     /// <param name="fileName">File name within the sandbox directory</param>
     /// <param name="text">Text file contents to save</param>
-    public static void SaveFile(string fileName, string text)
+    public static void SaveFile(string fileName, string text) => SaveFile(sandboxRoot, fileName, text);
+
+    internal static void SaveExportObject(string fileName, Object data) =>
+        SaveExportFile(fileName, Il2CppJsonConvert.SerializeObject(data));
+
+    internal static void SaveExportFile(string fileName, string text) => SaveFile(ExportRoot, fileName, text);
+
+    private static void SaveFile(string root, string fileName, string text)
     {
-        var path = Path.Combine(sandboxRoot, fileName);
+        var path = Path.Combine(root, fileName);
         var directory = Path.GetDirectoryName(path)!;
         if (!Directory.Exists(directory)) Directory.CreateDirectory(directory);
 

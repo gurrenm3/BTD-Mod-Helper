@@ -12,20 +12,17 @@ public static partial class DumpNodeExt
 {
     /// <summary>
     /// Only runs when tower placed.
-    /// Dumps any textures inside of a display node into Ninja Kiwi directory
+    /// Dumps any textures inside of a display node into the DumpedTextures folder within <see cref="FileIOHelper.ExportRoot"/>
     /// </summary>
     public static void Dump(this UnityDisplayNode node)
     {
-        if (!Directory.Exists($"{FileIOHelper.sandboxRoot}DumpedTextures/"))
-        {
-            Directory.CreateDirectory($"{FileIOHelper.sandboxRoot}DumpedTextures/");
-        }
+        var folder = Path.Combine(FileIOHelper.ExportRoot, "DumpedTextures");
+        Directory.CreateDirectory(folder);
         foreach (var item in node.genericRenderers)
         {
             if (item.materials.Length > 0 && item.material.mainTexture)
             {
-                item.material.mainTexture.TrySaveToPNG(
-                    $"{FileIOHelper.sandboxRoot}DumpedTextures/{item.material.mainTexture.name}.png");
+                item.material.mainTexture.TrySaveToPNG(Path.Combine(folder, $"{item.material.mainTexture.name}.png"));
             }
         }
 
@@ -34,7 +31,7 @@ public static partial class DumpNodeExt
             foreach (var texture in node.gameObject.GetComponentsInChildren<SpriteRenderer>()
                          .Select(spriteRenderer => spriteRenderer.sprite.texture))
             {
-                texture.TrySaveToPNG($"{FileIOHelper.sandboxRoot}DumpedTextures/{texture.name}.png");
+                texture.TrySaveToPNG(Path.Combine(folder, $"{texture.name}.png"));
             }
         }
     }

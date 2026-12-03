@@ -287,18 +287,27 @@ internal partial class MelonMain
         category = ModMaking
     };
 
+    public static readonly ModSettingFolder ExportFolder = new(Application.persistentDataPath)
+    {
+        description = "The folder where Export Game Data, the export console commands, and texture dumps save their " +
+                      "files. Defaults to the game's default persistent data folder.",
+        category = ModMaking,
+        customValidation = Directory.Exists
+    };
+
     private static readonly ModSettingButton OpenLocalDirectory = new()
     {
-        displayName = "Open Local Files Directory",
+        displayName = "Open Export Folder",
         action = () => Process.Start(new ProcessStartInfo
         {
-            FileName = FileIOHelper.sandboxRoot,
+            FileName = FileIOHelper.ExportRoot,
             UseShellExecute = true,
             Verb = "open"
         }),
         buttonText = "Open",
         description =
-            "This is the 'Sandbox Root' directory that many vanilla and modded services use to dump files into.",
+            "Opens the Export Folder chosen above. The game's own Local Files Directory can still be opened with " +
+            "the 'open local' console command.",
         category = ModMaking
     };
 

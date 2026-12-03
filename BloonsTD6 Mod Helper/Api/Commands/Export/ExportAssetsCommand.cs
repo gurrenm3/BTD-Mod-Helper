@@ -34,7 +34,7 @@ internal class ExportAssetsCommand : ModCommand<ExportCommand>
 
             yield return sprite;
 
-            var path = Path.Combine(FileIOHelper.sandboxRoot, spriteLocation.InternalId);
+            var path = Path.Combine(FileIOHelper.ExportRoot, spriteLocation.InternalId);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
             try
@@ -70,7 +70,7 @@ internal class ExportAssetsCommand : ModCommand<ExportCommand>
             foreach (var sprite in dummyArray)
             {
                 var name = sprite.name.Replace("(Clone)", "");
-                var path = Path.Combine(FileIOHelper.sandboxRoot,
+                var path = Path.Combine(FileIOHelper.ExportRoot,
                     atlasPath[..atlasPath.LastIndexOf(".", StringComparison.Ordinal)], name + ".png");
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 

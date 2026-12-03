@@ -26,7 +26,7 @@ internal class BlocklyTests
         var success = 0;
         var fail = 0;
 
-        var testFolder = Path.Combine(FileIOHelper.sandboxRoot, "Test");
+        var testFolder = Path.Combine(FileIOHelper.ExportRoot, "Test");
         if (Directory.Exists(testFolder))
         {
             Directory.Delete(testFolder, true);
@@ -74,8 +74,8 @@ internal class BlocklyTests
 
             if (!success)
             {
-                FileIOHelper.SaveFile($"Test/{actualModel.baseId}/{actualModel.name}.actual.json", actual);
-                FileIOHelper.SaveFile($"Test/{expectedModel.baseId}/{expectedModel.name}.expected.json", expected);
+                FileIOHelper.SaveExportFile($"Test/{actualModel.baseId}/{actualModel.name}.actual.json", actual);
+                FileIOHelper.SaveExportFile($"Test/{expectedModel.baseId}/{expectedModel.name}.expected.json", expected);
             }
 
             return success;

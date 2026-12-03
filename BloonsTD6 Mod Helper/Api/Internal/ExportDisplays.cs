@@ -24,7 +24,7 @@ internal static class ExportDisplays
                         {
                             if (node == null) return;
 
-                            var displays = Path.Combine(FileIOHelper.sandboxRoot, "Displays");
+                            var displays = Path.Combine(FileIOHelper.ExportRoot, "Displays");
                             Directory.CreateDirectory(displays);
                             var folder = Path.Combine(displays, node.name.Replace("(Clone)", ""));
                             Directory.CreateDirectory(folder);

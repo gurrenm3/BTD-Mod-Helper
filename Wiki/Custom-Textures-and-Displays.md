@@ -98,7 +98,7 @@ or
 
 ```SetMeshTexture(node, Name)``` to set the main texture of the Node's `SkinnedMeshRenderer` to be a .png with the same name as your `ModDisplay` class.
 
-To get the .png files to edit for custom mesh textures, you can either use something like [AssetStudio](https://github.com/Perfare/AssetStudio/releases/latest) to get them from the game files yourself or just use the Mod Helpers extension method to do `node.SaveMeshTexture()`. You can specify the file path you want for the image, or if you leave it blank it will save to your local Bloons files at C:\Users\[name]\AppData\LocalLow\Ninja Kiwi\BloonsTD6
+To get the .png files to edit for custom mesh textures, you can either use something like [AssetStudio](https://github.com/Perfare/AssetStudio/releases/latest) to get them from the game files yourself or just use the Mod Helpers extension method to do `node.SaveMeshTexture()`. You can specify the file path you want for the image, or if you leave it blank it will save to the Export Folder from Mod Helper's Mod Making settings, which defaults to your local Bloons files at C:\Users\[name]\AppData\LocalLow\Ninja Kiwi\BloonsTD6
 
 ## Applying ModDisplays
 

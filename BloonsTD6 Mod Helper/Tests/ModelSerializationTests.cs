@@ -18,13 +18,13 @@ internal static class ModelSerializationTests
         var model = tower.rootModel;
 
         var text = ModelSerializer.SerializeModel(model);
-        FileIOHelper.SaveFile("text.json", text);
+        FileIOHelper.SaveExportFile("text.json", text);
 
         var result = ModelSerializer.DeserializeModel<TowerModel>(text);
 
         if (result != null)
         {
-            FileIOHelper.SaveFile("result.json", ModelSerializer.SerializeModel(result));
+            FileIOHelper.SaveExportFile("result.json", ModelSerializer.SerializeModel(result));
             tower.UpdateRootModel(result);
         }
     }
@@ -41,8 +41,8 @@ internal static class ModelSerializationTests
 
             if (!success)
             {
-                FileIOHelper.SaveFile($"Test/{towerModel.baseId}/{towerModel.name}.expected.json", expected);
-                FileIOHelper.SaveFile($"Test/{towerModel.baseId}/{towerModel.name}.actual.json", actual);
+                FileIOHelper.SaveExportFile($"Test/{towerModel.baseId}/{towerModel.name}.expected.json", expected);
+                FileIOHelper.SaveExportFile($"Test/{towerModel.baseId}/{towerModel.name}.actual.json", actual);
             }
 
             return success;
@@ -105,13 +105,13 @@ internal static class ModelSerializationTests
 
         var entireGameModelText = ModelSerializer.SerializeModel(model);
 
-        FileIOHelper.SaveFile("Tests/game_model.json", entireGameModelText);
+        FileIOHelper.SaveExportFile("Tests/game_model.json", entireGameModelText);
 
         var recreatedGameModel = ModelSerializer.DeserializeModel<GameModel>(entireGameModelText);
 
         var recreatedGameModelText = ModelSerializer.SerializeModel(recreatedGameModel);
 
-        FileIOHelper.SaveFile("Tests/recreated_game_model.json", recreatedGameModelText);
+        FileIOHelper.SaveExportFile("Tests/recreated_game_model.json", recreatedGameModelText);
 
         ModHelper.Msg(entireGameModelText == recreatedGameModelText ? "matched" : "not matched");
 

@@ -35,7 +35,7 @@ internal class ExportTowerCommand : ModCommand<ExportCommand>
 
         var model = Root ? tower.rootModel.Cast<TowerModel>() : tower.towerModel;
 
-        var path = Path.IsPathRooted(FilePath) ? FilePath : Path.Combine(FileIOHelper.sandboxRoot, FilePath ?? Default);
+        var path = Path.IsPathRooted(FilePath) ? FilePath : Path.Combine(FileIOHelper.ExportRoot, FilePath ?? Default);
         if (!Path.HasExtension(path))
         {
             path = Path.ChangeExtension(path, ".json");

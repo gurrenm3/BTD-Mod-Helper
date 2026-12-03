@@ -23,7 +23,7 @@ internal class ExportImageCommand : ModCommand<ExportCommand>
                 position = Input.mousePosition
             }, raycastResults);
 
-            var imagesFolder = Path.Combine(FileIOHelper.sandboxRoot, "Images");
+            var imagesFolder = Path.Combine(FileIOHelper.ExportRoot, "Images");
             Directory.CreateDirectory(imagesFolder);
 
             foreach (var result in raycastResults)

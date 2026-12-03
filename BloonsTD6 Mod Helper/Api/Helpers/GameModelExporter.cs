@@ -102,7 +102,7 @@ public static class GameModelExporter
         });
 
 #if DEBUG
-        FileIOHelper.SaveFile(".gitignore", gitIgnore);
+        FileIOHelper.SaveExportFile(".gitignore", gitIgnore);
 #endif
 
         /*foreach (var map in gameData.mapSet.Maps.items)
@@ -118,7 +118,7 @@ public static class GameModelExporter
             var env = loadEnv.Result;
             jobject["model"] = JObject.FromObject(env.gameModel.map, Serializer);
             env.Dispose();
-            FileIOHelper.SaveFile(path, jobject.ToString(Formatting.Indented));
+            FileIOHelper.SaveExportFile(path, jobject.ToString(Formatting.Indented));
         }*/
 
 
@@ -211,7 +211,7 @@ public static class GameModelExporter
     {
         AddFolderToGitIgnore(folder);
 
-        var path = Path.Combine(FileIOHelper.sandboxRoot, folder);
+        var path = Path.Combine(FileIOHelper.ExportRoot, folder);
 
         if (clean && Directory.Exists(path)) Directory.Delete(path, true);
 
@@ -233,7 +233,7 @@ public static class GameModelExporter
                 else
                 {
                     HadErrors = true;
-                    ModHelper.Error("Failed to export " + Path.Combine(FileIOHelper.sandboxRoot, exportPath));
+                    ModHelper.Error("Failed to export " + Path.Combine(FileIOHelper.ExportRoot, exportPath));
                     ModHelper.Warning(exception);
                 }
                 total++;
@@ -256,13 +256,13 @@ public static class GameModelExporter
 
         try
         {
-            FileIOHelper.SaveFile(path, jobject.ToString(Formatting.Indented));
-            ModHelper.Log("Exported " + Path.Combine(FileIOHelper.sandboxRoot, path));
+            FileIOHelper.SaveExportFile(path, jobject.ToString(Formatting.Indented));
+            ModHelper.Log("Exported " + Path.Combine(FileIOHelper.ExportRoot, path));
         }
         catch (Exception e)
         {
             HadErrors = true;
-            ModHelper.Error("Failed to save " + Path.Combine(FileIOHelper.sandboxRoot, path));
+            ModHelper.Error("Failed to save " + Path.Combine(FileIOHelper.ExportRoot, path));
             ModHelper.Warning(e);
         }
     }
@@ -276,13 +276,13 @@ public static class GameModelExporter
 
         try
         {
-            FileIOHelper.SaveObject(path, data);
-            ModHelper.Log("Exported " + Path.Combine(FileIOHelper.sandboxRoot, path));
+            FileIOHelper.SaveExportObject(path, data);
+            ModHelper.Log("Exported " + Path.Combine(FileIOHelper.ExportRoot, path));
         }
         catch (Exception e)
         {
             HadErrors = true;
-            ModHelper.Error("Failed to save " + Path.Combine(FileIOHelper.sandboxRoot, path));
+            ModHelper.Error("Failed to save " + Path.Combine(FileIOHelper.ExportRoot, path));
             ModHelper.Warning(e);
         }
     }
@@ -296,13 +296,13 @@ public static class GameModelExporter
             var jobject = JObject.FromObject(data, Serializer);
             modify?.Invoke(jobject);
 
-            FileIOHelper.SaveFile(path, jobject.ToString(Formatting.Indented));
-            ModHelper.Log("Exported " + Path.Combine(FileIOHelper.sandboxRoot, path));
+            FileIOHelper.SaveExportFile(path, jobject.ToString(Formatting.Indented));
+            ModHelper.Log("Exported " + Path.Combine(FileIOHelper.ExportRoot, path));
         }
         catch (Exception e)
         {
             HadErrors = true;
-            ModHelper.Error("Failed to save " + Path.Combine(FileIOHelper.sandboxRoot, path));
+            ModHelper.Error("Failed to save " + Path.Combine(FileIOHelper.ExportRoot, path));
             ModHelper.Warning(e);
         }
     }
@@ -332,13 +332,13 @@ public static class GameModelExporter
 
             if (modify == null)
             {
-                FileIOHelper.SaveObject(path, data);
+                FileIOHelper.SaveExportObject(path, data);
             }
             else
             {
                 var jobject = JObject.FromObject(data, Serializer);
                 modify(jobject);
-                FileIOHelper.SaveFile(path, jobject.ToString(Formatting.Indented));
+                FileIOHelper.SaveExportFile(path, jobject.ToString(Formatting.Indented));
             }
             return true;
         }

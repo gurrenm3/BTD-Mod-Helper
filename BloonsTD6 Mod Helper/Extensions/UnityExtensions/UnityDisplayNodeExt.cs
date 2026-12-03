@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using BTD_Mod_Helper.Api.Components;
 using BTD_Mod_Helper.Api.Helpers;
@@ -199,14 +200,15 @@ public static partial class UnityDisplayNodeExt
     /// <summary>
     /// Saves the texture used for this node's mesh renderer
     /// <br />
-    /// By default, this saves to local files, aka "C:\Users\...\AppData\LocalLow\Ninja Kiwi\BloonsTD6"
+    /// By default, this saves to <see cref="FileIOHelper.ExportRoot"/>, which unless changed in Mod Helper's settings is
+    /// the local files folder, aka "C:\Users\...\AppData\LocalLow\Ninja Kiwi\BloonsTD6"
     /// </summary>
     /// <param name="node">The UnityDisplayNode</param>
     /// <param name="index"></param>
     /// <param name="path">Optional path to save to instead</param>
     public static void SaveMeshTexture(this UnityDisplayNode node, int index = 0, string path = null)
     {
-        path ??= FileIOHelper.GetSandboxPath() + node.name + index + ".png";
+        path ??= Path.Combine(FileIOHelper.ExportRoot, node.name + index + ".png");
 
         var meshRenderers = node.GetMeshRenderers();
         if (meshRenderers.Count == 0)
