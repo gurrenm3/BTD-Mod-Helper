@@ -251,7 +251,7 @@ internal partial class MelonMain
         category = ModBrowserSettings,
     };
 
-    public static readonly ModSettingString ProxyGitHubContentURL = new("https://rawgithubusercontent.deno.dev")
+    public static readonly ModSettingString ProxyGitHubContentURL = new("https://raw.githack.com")
     {
         displayName = "Proxy GitHub Content URL",
         description =

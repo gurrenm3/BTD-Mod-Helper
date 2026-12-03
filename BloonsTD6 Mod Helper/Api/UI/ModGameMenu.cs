@@ -127,6 +127,7 @@ public abstract class ModGameMenu : ModContent
 
             modGameMenu.GameMenu = gameMenu;
             modGameMenu.Closing = false;
+            modGameMenu.IsOpen = true;
             return gameMenu.enabled = modGameMenu.OnMenuOpened(menuData.modData);
         }
 

@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - Fixed an issue when purchasing upgrades for custom Mod Editor made towers in game
+- Updated the default Proxy GitHub Content URL to a new working one (https://raw.githack.com/)
 
 ## [3.6.12] - 2026-12-01
 
