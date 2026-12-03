@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Fixed an issue when purchasing upgrades for custom Mod Editor made towers in game
+
 ## [3.6.12] - 2026-12-01
 
 - Fixed the Mod Browser UI for v58

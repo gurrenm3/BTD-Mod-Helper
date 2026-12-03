@@ -12,6 +12,7 @@ public abstract class ModCommand : BTD_Mod_Helper.Api.ModContent
 Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModContent](BTD_Mod_Helper.Api.ModContent.md 'BTD_Mod_Helper.Api.ModContent') &#129106; ModCommand
 
 Derived  
+&#8627; [CreateCommand](BTD_Mod_Helper.Api.Commands.CreateCommand.md 'BTD_Mod_Helper.Api.Commands.CreateCommand')  
 &#8627; [ExportCommand](BTD_Mod_Helper.Api.Commands.ExportCommand.md 'BTD_Mod_Helper.Api.Commands.ExportCommand')  
 &#8627; [GenerateCommand](BTD_Mod_Helper.Api.Commands.GenerateCommand.md 'BTD_Mod_Helper.Api.Commands.GenerateCommand')  
 &#8627; [ModCommand&lt;T&gt;](BTD_Mod_Helper.Api.Commands.ModCommand_T_.md 'BTD_Mod_Helper.Api.Commands.ModCommand<T>')  
