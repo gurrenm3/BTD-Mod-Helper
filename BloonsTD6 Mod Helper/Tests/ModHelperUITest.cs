@@ -1,3 +1,4 @@
+#if !RELEASELITE
 using System.Collections;
 using BTD_Mod_Helper.Api.Testing;
 using BTD_Mod_Helper.UI.Menus;
@@ -42,3 +43,4 @@ internal class ModHelperUITest : ModTest
         Assert(GetInstance<ModsMenu>().IsOpen, "Didn't go back to the mods menu");
     }
 }
+#endif
