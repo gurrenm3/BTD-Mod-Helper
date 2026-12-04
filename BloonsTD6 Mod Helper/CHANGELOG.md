@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.13] - 2026-12-03
+
+- Updated for BTD6 v58.1
 - Fixed an issue when purchasing upgrades for custom Mod Editor made towers in game
 - Updated the default Proxy GitHub Content URL to a new working one (https://raw.githack.com/)
 - Added an Export Folder setting in Mod Making to choose where Export Game Data, the export commands, and texture dumps
@@ -1158,7 +1161,8 @@ This release comes with a Task Scheduler! You can use it to schedule code to run
 
 Initial release of the new Mod Helper
 
-[unreleased]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.12...HEAD
+[unreleased]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.13...HEAD
+[3.6.13]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.12...3.6.13
 [3.6.12]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.11...3.6.12
 [3.6.11]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.10...3.6.11
 [3.6.10]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.9...3.6.10

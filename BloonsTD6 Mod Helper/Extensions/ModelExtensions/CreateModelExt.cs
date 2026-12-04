@@ -5918,6 +5918,8 @@ public static partial class CreateBloonscrapperModelExt
         public float moabDamageIncrease { get; set; } = 0;
         public float maxMoabDamage { get; set; } = 0;
         public bool isScrapMode { get; set; } = default;
+        public bool scrapToCashOnRoundEnd { get; set; } = default;
+        public float scrapToCashValue { get; set; } = 0;
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference cashTextAssetId { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
         public float moabDistanceMultiplier { get; set; } = 0;
         public float depositAmount { get; set; } = 0;
@@ -5941,7 +5943,7 @@ public static partial class CreateBloonscrapperModelExt
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel(args.name, args.maxCapacity, args.suctionSpeed, args.shredRate, args.shredBloonHits, args.maxMoabDamage, args.moabDamageIncrease, args.maxShredTime, args.isScrapMode, args.cashTextAssetId, args.cashTextLifespan, args.moabDistanceMultiplier, args.depositAmount, args.scrapPerDeposit, args.overfillPercentage, args.overfillDecayPerSecond, args.moabLimit, args.moabsBlockBloons, args.ejectWindModel, args.effectWhileFullModel, args.shredHitProjectileModel, args.isCharging, args.cashMultiplier);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.BloonscrapperModel(args.name, args.maxCapacity, args.suctionSpeed, args.shredRate, args.shredBloonHits, args.maxMoabDamage, args.moabDamageIncrease, args.maxShredTime, args.isScrapMode, args.scrapToCashOnRoundEnd, args.scrapToCashValue, args.cashTextAssetId, args.cashTextLifespan, args.moabDistanceMultiplier, args.depositAmount, args.scrapPerDeposit, args.overfillPercentage, args.overfillDecayPerSecond, args.moabLimit, args.moabsBlockBloons, args.ejectWindModel, args.effectWhileFullModel, args.shredHitProjectileModel, args.isCharging, args.cashMultiplier);
             if (args.maxShredTimeFrames != default) result.maxShredTimeFrames = args.maxShredTimeFrames;
             if (args.shredRateFrames != default) result.shredRateFrames = args.shredRateFrames;
             if (args.overfillDecayPerFrame != default) result.overfillDecayPerFrame = args.overfillDecayPerFrame;
@@ -8466,10 +8468,11 @@ public static partial class CreateComortaratedStrikeModelExt
     {
         public Il2CppAssets.Scripts.Models.Audio.SoundModel activateSound { get; set; } = default;
         public Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference targetReticle { get; set; } = new Il2CppNinjaKiwi.Common.ResourceUtils.PrefabReference { guidRef = "" };
+        public float animationLength { get; set; } = 0;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel(args.name, args.activateSound, args.targetReticle);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ComortaratedStrikeModel(args.name, args.activateSound, args.targetReticle, args.animationLength);
 
             args.OnCreate(result);
             return result;
@@ -33335,11 +33338,11 @@ public static partial class CreateScrapToCashModelExt
 
     public partial class Args : ModelArgs<Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel>
     {
-        public float cashPerScrap { get; set; } = 0;
+
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel(args.name, args.cashPerScrap);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Abilities.Behaviors.ScrapToCashModel(args.name);
 
             args.OnCreate(result);
             return result;
@@ -38627,11 +38630,12 @@ public static partial class CreateTargetSelectedPointModelExt
         public Il2CppAssets.Scripts.Models.Towers.Projectiles.ProjectileModel projectileToExpireOnTargetChangeModel { get; set; } = default;
         public bool useTerrainHeight { get; set; } = default;
         public bool hidePrevious { get; set; } = false;
+        public float animationTime { get; set; } = 0f;
         public bool isOnSubTower { get; set; } = default;
 
         public static implicit operator Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetSelectedPointModel(Args args)
         {
-            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetSelectedPointModel(args.name, args.isSelectable, args.isOnSubTower, args.display, args.scale, args.customName, args.lockToInsideTowerRange, args.startWithClosestTrackPoint, args.displayInvalid, args.alwaysShowTarget, args.projectileToExpireOnTargetChangeModel, args.useTerrainHeight, args.hidePrevious);
+            var result = new Il2CppAssets.Scripts.Models.Towers.Behaviors.Attack.Behaviors.TargetSelectedPointModel(args.name, args.isSelectable, args.isOnSubTower, args.display, args.scale, args.customName, args.lockToInsideTowerRange, args.startWithClosestTrackPoint, args.displayInvalid, args.alwaysShowTarget, args.projectileToExpireOnTargetChangeModel, args.useTerrainHeight, args.hidePrevious, args.animationTime);
 
             args.OnCreate(result);
             return result;
