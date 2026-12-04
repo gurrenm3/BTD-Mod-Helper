@@ -20,9 +20,9 @@ namespace BTD_Mod_Helper;
 /// </summary>
 public static class ModHelper
 {
-    internal const string WorksOnVersion = "58.3";
+    internal const string WorksOnVersion = "58.1";
     internal const string Name = "BloonsTD6 Mod Helper";
-    internal const string Version = "3.6.13";
+    internal const string Version = "3.6.14";
     internal const string RepoOwner = "gurrenm3";
     internal const string RepoName = "BTD-Mod-Helper";
     internal const string Description =
