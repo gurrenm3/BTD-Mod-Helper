@@ -6,6 +6,7 @@
 
     <UsingTask Condition="'$(Btd6ModHelperMSBuildTasksAssembly)' != ''"
                TaskName="ZipEmbeddedResourcesTask"
+               TaskFactory="TaskHostFactory"
                AssemblyFile="$(Btd6ModHelperMSBuildTasksAssembly)"/>
 
     <Target Name="ZipEmbeddedResources"

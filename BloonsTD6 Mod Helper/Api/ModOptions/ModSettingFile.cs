@@ -1,15 +1,11 @@
-﻿using System;
-using BTD_Mod_Helper.Api.Components;
-using BTD_Mod_Helper.Api.Enums;
-using BTD_Mod_Helper.Api.Helpers;
+﻿using System.IO;
 using NfdSharp;
-using UnityEngine;
 namespace BTD_Mod_Helper.Api.ModOptions;
 
 /// <summary>
 /// ModSetting for selecting a specific file on the host computer
 /// </summary>
-public class ModSettingFile : ModSetting<string>
+public class ModSettingFile : ModSettingPath
 {
     /// <summary>
     /// https://github.com/mlabbe/nativefiledialog/blob/master/README.md#file-filter-syntax
@@ -32,42 +28,8 @@ public class ModSettingFile : ModSetting<string>
     /// </summary>
     public static implicit operator string(ModSettingFile modSettingFile) => modSettingFile.value;
 
-    /// <inheritdoc />
-    public override void SetValue(object val)
-    {
-        base.SetValue(val);
-        if (currentOption != null)
-        {
-            currentOption.GetDescendent<NK_TextMeshProUGUI>("FileText").SetText((string) val);
-        }
-    }
+    internal override bool PathExists(string path) => File.Exists(path) || Directory.Exists(path);
 
-    /// <inheritdoc />
-    internal override ModHelperOption CreateComponent()
-    {
-        var option = CreateBaseOption();
-
-
-        var button = option.BottomRow.AddButton(
-            new Info("Input", 1500, 150), VanillaSprites.BlueInsertPanelRound,
-            new Action(() =>
-            {
-                FileDialogHelper.PrepareNativeDlls();
-
-                if (Nfd.OpenDialog(filter, value, out var path) == Nfd.NfdResult.NFD_OKAY)
-                {
-                    SetValue(path);
-                }
-            })
-        );
-        button.GetDescendent<Animator>().enabled = false;
-
-        var text = button.AddText(new Info("FileText", InfoPreset.FillParent), value);
-        text.Text.parseCtrlCharacters = false;
-
-        option.SetResetAction(new Action(() => text.SetText(defaultValue)));
-
-
-        return option;
-    }
+    internal override Nfd.NfdResult Pick(string defaultPath, out string path) =>
+        Nfd.OpenDialog(filter, defaultPath, out path);
 }

@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using MelonLoader.Utils;
 namespace BTD_Mod_Helper.Api.Helpers;
@@ -16,13 +17,21 @@ public static class FileDialogHelper
     {
         foreach (var dll in Dlls)
         {
-            var nfd = Path.Combine(MelonEnvironment.UserLibsDirectory, dll);
-            if (!File.Exists(nfd) && ModHelper.MainAssembly.TryGetEmbeddedResource(dll, out var stream))
+            try
             {
-                using (stream)
+                var nfd = Path.Combine(MelonEnvironment.UserLibsDirectory, dll);
+                if (!File.Exists(nfd) && ModHelper.MainAssembly.TryGetEmbeddedResource(dll, out var stream))
                 {
-                    File.WriteAllBytes(nfd, stream.GetByteArray()!);
+                    using (stream)
+                    {
+                        File.WriteAllBytes(nfd, stream.GetByteArray()!);
+                    }
                 }
+            }
+            catch (Exception e)
+            {
+                ModHelper.Warning($"Failed to prepare {dll}");
+                ModHelper.Warning(e);
             }
         }
     }

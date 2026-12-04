@@ -26,6 +26,20 @@ public static readonly JsonSerializerSettings Settings;
 [Il2CppNewtonsoft.Json.JsonSerializerSettings](https://docs.microsoft.com/en-us/dotnet/api/Il2CppNewtonsoft.Json.JsonSerializerSettings 'Il2CppNewtonsoft.Json.JsonSerializerSettings')
 ### Properties
 
+<a name='BTD_Mod_Helper.Api.Helpers.FileIOHelper.ExportRoot'></a>
+
+## FileIOHelper.ExportRoot Property
+
+Folder that Mod Helper's export features save to, as chosen by the "Export Folder" Mod Helper setting.  
+Defaults to the same folder as [sandboxRoot](BTD_Mod_Helper.Api.Helpers.FileIOHelper.md#BTD_Mod_Helper.Api.Helpers.FileIOHelper.sandboxRoot 'BTD_Mod_Helper.Api.Helpers.FileIOHelper.sandboxRoot'). Does NOT include a slash at the end
+
+```csharp
+public static string ExportRoot { get; }
+```
+
+#### Property Value
+[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
+
 <a name='BTD_Mod_Helper.Api.Helpers.FileIOHelper.sandboxRoot'></a>
 
 ## FileIOHelper.sandboxRoot Property

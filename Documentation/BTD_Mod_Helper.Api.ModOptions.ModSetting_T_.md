@@ -21,10 +21,9 @@ Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.O
 Derived  
 &#8627; [ModSettingBool](BTD_Mod_Helper.Api.ModOptions.ModSettingBool.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingBool')  
 &#8627; [ModSettingEnum&lt;T&gt;](BTD_Mod_Helper.Api.ModOptions.ModSettingEnum_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingEnum<T>')  
-&#8627; [ModSettingFile](BTD_Mod_Helper.Api.ModOptions.ModSettingFile.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingFile')  
-&#8627; [ModSettingFolder](BTD_Mod_Helper.Api.ModOptions.ModSettingFolder.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingFolder')  
 &#8627; [ModSettingHotkey](BTD_Mod_Helper.Api.ModOptions.ModSettingHotkey.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingHotkey')  
 &#8627; [ModSettingNumber&lt;T&gt;](BTD_Mod_Helper.Api.ModOptions.ModSettingNumber_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingNumber<T>')  
+&#8627; [ModSettingPath](BTD_Mod_Helper.Api.ModOptions.ModSettingPath.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingPath')  
 &#8627; [ModSettingString](BTD_Mod_Helper.Api.ModOptions.ModSettingString.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingString')
 ### Constructors
 

@@ -6,28 +6,10 @@
 ModSetting for selecting a specific folder on the host computer
 
 ```csharp
-public class ModSettingFolder : BTD_Mod_Helper.Api.ModOptions.ModSetting<string>
+public class ModSettingFolder : BTD_Mod_Helper.Api.ModOptions.ModSettingPath
 ```
 
-Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModSetting](BTD_Mod_Helper.Api.ModOptions.ModSetting.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting') &#129106; [BTD_Mod_Helper.Api.ModOptions.ModSetting&lt;](BTD_Mod_Helper.Api.ModOptions.ModSetting_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting<T>')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[&gt;](BTD_Mod_Helper.Api.ModOptions.ModSetting_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting<T>') &#129106; ModSettingFolder
-### Methods
-
-<a name='BTD_Mod_Helper.Api.ModOptions.ModSettingFolder.SetValue(object)'></a>
-
-## ModSettingFolder.SetValue(object) Method
-
-Sets the current value of this ModSetting
-
-```csharp
-public override void SetValue(object val);
-```
-#### Parameters
-
-<a name='BTD_Mod_Helper.Api.ModOptions.ModSettingFolder.SetValue(object).val'></a>
-
-`val` [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object')
-
-The new value
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModSetting](BTD_Mod_Helper.Api.ModOptions.ModSetting.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting') &#129106; [BTD_Mod_Helper.Api.ModOptions.ModSetting&lt;](BTD_Mod_Helper.Api.ModOptions.ModSetting_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting<T>')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[&gt;](BTD_Mod_Helper.Api.ModOptions.ModSetting_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting<T>') &#129106; [ModSettingPath](BTD_Mod_Helper.Api.ModOptions.ModSettingPath.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingPath') &#129106; ModSettingFolder
 ### Operators
 
 <a name='BTD_Mod_Helper.Api.ModOptions.ModSettingFolder.op_ImplicitBTD_Mod_Helper.Api.ModOptions.ModSettingFolder(string)'></a>

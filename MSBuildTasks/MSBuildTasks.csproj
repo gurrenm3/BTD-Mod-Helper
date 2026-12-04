@@ -5,6 +5,7 @@
         <Nullable>enable</Nullable>
         <RootNamespace>BTD_Mod_Helper.MSBuildTasks</RootNamespace>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 
         <!--NuGet package metadata-->
         <PackageId>Btd6ModHelper.MSBuildTasks</PackageId>

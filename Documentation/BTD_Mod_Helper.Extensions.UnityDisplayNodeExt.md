@@ -461,7 +461,8 @@ public static void RemoveBone(this UnityDisplayNode unityDisplayNode, string bon
 
 Saves the texture used for this node's mesh renderer  
 <br/>  
-By default, this saves to local files, aka "C:\Users\...\AppData\LocalLow\Ninja Kiwi\BloonsTD6"
+By default, this saves to [ExportRoot](BTD_Mod_Helper.Api.Helpers.FileIOHelper.md#BTD_Mod_Helper.Api.Helpers.FileIOHelper.ExportRoot 'BTD_Mod_Helper.Api.Helpers.FileIOHelper.ExportRoot'), which unless changed in Mod Helper's settings is  
+the local files folder, aka "C:\Users\...\AppData\LocalLow\Ninja Kiwi\BloonsTD6"
 
 ```csharp
 public static void SaveMeshTexture(this UnityDisplayNode node, int index=0, string path=null);

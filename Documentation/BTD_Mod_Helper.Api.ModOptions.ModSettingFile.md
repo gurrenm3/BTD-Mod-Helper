@@ -6,10 +6,10 @@
 ModSetting for selecting a specific file on the host computer
 
 ```csharp
-public class ModSettingFile : BTD_Mod_Helper.Api.ModOptions.ModSetting<string>
+public class ModSettingFile : BTD_Mod_Helper.Api.ModOptions.ModSettingPath
 ```
 
-Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModSetting](BTD_Mod_Helper.Api.ModOptions.ModSetting.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting') &#129106; [BTD_Mod_Helper.Api.ModOptions.ModSetting&lt;](BTD_Mod_Helper.Api.ModOptions.ModSetting_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting<T>')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[&gt;](BTD_Mod_Helper.Api.ModOptions.ModSetting_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting<T>') &#129106; ModSettingFile
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModSetting](BTD_Mod_Helper.Api.ModOptions.ModSetting.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting') &#129106; [BTD_Mod_Helper.Api.ModOptions.ModSetting&lt;](BTD_Mod_Helper.Api.ModOptions.ModSetting_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting<T>')[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')[&gt;](BTD_Mod_Helper.Api.ModOptions.ModSetting_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSetting<T>') &#129106; [ModSettingPath](BTD_Mod_Helper.Api.ModOptions.ModSettingPath.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingPath') &#129106; ModSettingFile
 ### Fields
 
 <a name='BTD_Mod_Helper.Api.ModOptions.ModSettingFile.filter'></a>
@@ -24,24 +24,6 @@ public string filter;
 
 #### Field Value
 [System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')
-### Methods
-
-<a name='BTD_Mod_Helper.Api.ModOptions.ModSettingFile.SetValue(object)'></a>
-
-## ModSettingFile.SetValue(object) Method
-
-Sets the current value of this ModSetting
-
-```csharp
-public override void SetValue(object val);
-```
-#### Parameters
-
-<a name='BTD_Mod_Helper.Api.ModOptions.ModSettingFile.SetValue(object).val'></a>
-
-`val` [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object')
-
-The new value
 ### Operators
 
 <a name='BTD_Mod_Helper.Api.ModOptions.ModSettingFile.op_ImplicitBTD_Mod_Helper.Api.ModOptions.ModSettingFile(string)'></a>

@@ -21,21 +21,15 @@ public static class QuickEdit
 
         var path = Path.Combine(FileIOHelper.sandboxRoot, fileName);
 
-        var linux = MelonUtils.IsUnderWineOrSteamProton();
+        string program = MelonMain.QuickEditProgram;
+        var command = string.IsNullOrWhiteSpace(program) ? "notepad" : program;
 
-        var command = linux ? "nano" : "notepad";
-
-        if (!string.IsNullOrWhiteSpace(MelonMain.QuickEditProgram))
-        {
-            command = MelonMain.QuickEditProgram;
-        }
-
+        // Under Proton this is Wine's own cmd.exe and notepad, which take the Windows path as-is
         var process = Process.Start(new ProcessStartInfo
         {
-            FileName = linux ? "sh" : "cmd.exe",
-            Arguments = $"{(linux ? "-c" : "/C")} {command} \"{path}\"",
-            CreateNoWindow = command == "nano",
-            WindowStyle = command == "nano" ? ProcessWindowStyle.Normal : ProcessWindowStyle.Hidden,
+            FileName = "cmd.exe",
+            Arguments = $"/C {command} \"{path}\"",
+            WindowStyle = ProcessWindowStyle.Hidden,
             UseShellExecute = true,
         });
 

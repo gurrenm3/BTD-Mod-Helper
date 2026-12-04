@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using Il2CppAssets.Scripts.Unity.UI_New.Popups;
 using MelonLoader.Utils;
 using Btd6Main = Il2CppAssets.Scripts.Main;
@@ -31,16 +30,15 @@ public static class ProcessHelper
             return;
         }
 
-        var linux = MelonUtils.IsUnderWineOrSteamProton();
+        var separator = MelonUtils.IsUnderWineOrSteamProton() ? "&" : "&&";
         Process.Start(new ProcessStartInfo
         {
-            Arguments = (linux ? "-c" : "/C") +
-                        $" ping 127.0.0.1 -n {WaitSeconds} && " +
+            Arguments = $"/C ping 127.0.0.1 -n {WaitSeconds} {separator} " +
                         $"\"{MelonEnvironment.GameExecutablePath}\" " +
                         Environment.GetCommandLineArgs().Skip(1).Join(delimiter: " "),
             WindowStyle = ProcessWindowStyle.Hidden,
             CreateNoWindow = true,
-            FileName = linux ? "sh" : "cmd.exe",
+            FileName = "cmd.exe",
             UseShellExecute = true
         });
 
@@ -51,27 +49,13 @@ public static class ProcessHelper
     /// Opens a url in the default browser
     /// </summary>
     /// <param name="url">URL to open</param>
-    public static void OpenURL(string url)
-    {
-        Process.Start(new ProcessStartInfo(url)
-        {
-            UseShellExecute = true
-        });
-    }
+    public static void OpenURL(string url) => Open(url);
 
     /// <summary>
     /// Opens a file in the default app for it
     /// </summary>
     /// <param name="filePath">File path</param>
-    public static void OpenFile(string filePath)
-    {
-        filePath = filePath.Replace('/', Path.DirectorySeparatorChar);
-        Process.Start(new ProcessStartInfo(filePath)
-        {
-            UseShellExecute = true
-        });
-    }
-
+    public static void OpenFile(string filePath) => Open(filePath.Replace('/', Path.DirectorySeparatorChar));
 
     /// <summary>
     /// Opens a folder in the file explorer
@@ -80,21 +64,40 @@ public static class ProcessHelper
     public static void OpenFolder(string folderPath)
     {
         folderPath = folderPath.Replace('/', Path.DirectorySeparatorChar);
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        if (!Directory.Exists(folderPath))
         {
-            Process.Start("explorer.exe", folderPath);
+            ModHelper.Warning($"Can't open folder {folderPath} because it doesn't exist");
+            return;
         }
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+
+        Open(folderPath);
+    }
+
+    private static void Open(string target)
+    {
+        if (!MelonUtils.IsUnderWineOrSteamProton())
         {
-            Process.Start("open", folderPath);
-        }
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-        {
-            Process.Start("xdg-open", folderPath);
+            Process.Start(new ProcessStartInfo(target)
+            {
+                UseShellExecute = true
+            });
         }
         else
         {
-            throw new NotSupportedException("Operating system not supported");
+            try
+            {
+                var startInfo = new ProcessStartInfo("winebrowser.exe")
+                {
+                    UseShellExecute = false
+                };
+                startInfo.ArgumentList.Add(target);
+                Process.Start(startInfo);
+            }
+            catch (Exception e)
+            {
+                ModHelper.Warning($"Failed to open {target} with winebrowser");
+                ModHelper.Warning(e);
+            }
         }
     }
 }

@@ -319,6 +319,7 @@
 | [ModSettingHotkey](BTD_Mod_Helper.Api.ModOptions.ModSettingHotkey.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingHotkey') | ModSetting for a customizable Hotkey |
 | [ModSettingInt](BTD_Mod_Helper.Api.ModOptions.ModSettingInt.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingInt') | ModSetting for int values |
 | [ModSettingNumber&lt;T&gt;](BTD_Mod_Helper.Api.ModOptions.ModSettingNumber_T_.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingNumber<T>') | ModSetting class for a number, implying it can have a min/max value, and be an input or a slider |
+| [ModSettingPath](BTD_Mod_Helper.Api.ModOptions.ModSettingPath.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingPath') | Shared base for ModSettings that pick a path on the host computer through a native file dialog |
 | [ModSettingString](BTD_Mod_Helper.Api.ModOptions.ModSettingString.md 'BTD_Mod_Helper.Api.ModOptions.ModSettingString') | ModSetting for a string value |
 
 <a name='BTD_Mod_Helper.Api.Scenarios'></a>

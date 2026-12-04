@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.IO;
 using BTD_Mod_Helper.Api.Components;
 using BTD_Mod_Helper.Api.Enums;
@@ -298,12 +297,7 @@ internal partial class MelonMain
     private static readonly ModSettingButton OpenLocalDirectory = new()
     {
         displayName = "Open Export Folder",
-        action = () => Process.Start(new ProcessStartInfo
-        {
-            FileName = FileIOHelper.ExportRoot,
-            UseShellExecute = true,
-            Verb = "open"
-        }),
+        action = () => ProcessHelper.OpenFolder(FileIOHelper.ExportRoot),
         buttonText = "Open",
         description =
             "Opens the Export Folder chosen above. The game's own Local Files Directory can still be opened with " +

@@ -17,7 +17,7 @@ Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.O
 ## DumpNodeExt.Dump(this UnityDisplayNode) Method
 
 Only runs when tower placed.  
-Dumps any textures inside of a display node into Ninja Kiwi directory
+Dumps any textures inside of a display node into the DumpedTextures folder within [ExportRoot](BTD_Mod_Helper.Api.Helpers.FileIOHelper.md#BTD_Mod_Helper.Api.Helpers.FileIOHelper.ExportRoot 'BTD_Mod_Helper.Api.Helpers.FileIOHelper.ExportRoot')
 
 ```csharp
 public static void Dump(this UnityDisplayNode node);
