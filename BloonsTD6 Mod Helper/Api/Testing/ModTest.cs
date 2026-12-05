@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using BTD_Mod_Helper.Api.Commands;
 using BTD_Mod_Helper.Api.Commands.Test;
@@ -70,19 +71,33 @@ public abstract class ModTest : ModContent
     {
         Exception = null;
         Completed = false;
-        var test = Test();
-        while (true)
+
+        var coroutines = new Stack<IEnumerator>();
+        coroutines.Push(Test());
+        while (coroutines.Count > 0)
         {
+            var coroutine = coroutines.Peek();
             try
             {
-                if (!test.MoveNext()) break;
+                if (!coroutine.MoveNext())
+                {
+                    coroutines.Pop();
+                    continue;
+                }
             }
             catch (Exception e)
             {
                 Exception ??= e;
                 break;
             }
-            yield return test.Current;
+
+            if (coroutine.Current is IEnumerator nested)
+            {
+                coroutines.Push(nested);
+                continue;
+            }
+
+            yield return coroutine.Current;
         }
 
         Completed = true;
@@ -302,6 +317,26 @@ public abstract class ModTest : ModContent
         }
     }
 
+    private const string MainMenuScene = "MainMenuUi";
+
+    private static bool IsMainMenuReady =>
+        InGame.instance == null &&
+        MenuManager.instance != null &&
+        !MenuManager.instance.IsTransitioning &&
+        MenuManager.instance.IsCurrentMenu(MainMenuScene) &&
+        MenuManager.instance.GetCurrentMenu().Is<MainMenu>();
+
+    private IEnumerator WaitForMainMenu(string message, float seconds = 30f)
+    {
+        var waitStart = Time.realtimeSinceStartup;
+        while (!IsMainMenuReady)
+        {
+            yield return null;
+            Assert(Time.realtimeSinceStartup - waitStart < seconds,
+                $"{message} (scene: {MenuManager.instance?.CurrentScene})");
+        }
+    }
+
     /// <summary>
     /// Ensures that the game is on the main menu screen with no popups before continuing
     /// </summary>
@@ -310,30 +345,25 @@ public abstract class ModTest : ModContent
         if (InGame.instance != null)
         {
             InGame.instance.ReturnToMainMenu().StartCoroutine();
-            var waitStart = Time.realtimeSinceStartup;
-            while (InGame.instance != null)
-            {
-                yield return null;
-                Assert(Time.realtimeSinceStartup - waitStart < 30f,
-                    "Timed out waiting to return from the game to the main menu");
-            }
+            yield return WaitForMainMenu("Timed out waiting to return from the game to the main menu", 60f);
         }
 
         if (MenuManager.instance != null && !string.IsNullOrEmpty(MenuManager.instance.CurrentScene))
         {
-            if (!MenuManager.instance.GetCurrentMenu().Is<MainMenu>())
-            {
-                yield return new WaitForSecondsRealtime(1f);
-            }
-
-            MenuManager.instance.GoToMainMenu();
             var waitStart = Time.realtimeSinceStartup;
-            while (MenuManager.instance == null || !MenuManager.instance.GetCurrentMenu().Is<MainMenu>())
+            while (MenuManager.instance.IsTransitioning)
             {
                 yield return null;
                 Assert(Time.realtimeSinceStartup - waitStart < 30f,
-                    $"Timed out waiting for the main menu after GoToMainMenu (scene: {MenuManager.instance?.CurrentScene})");
+                    $"Timed out waiting for menu {MenuManager.instance.CurrentScene} to finish transitioning");
             }
+
+            if (!MenuManager.instance.IsCurrentMenu(MainMenuScene))
+            {
+                MenuManager.instance.GoToMainMenu();
+            }
+
+            yield return WaitForMainMenu("Timed out waiting for the main menu after GoToMainMenu");
         }
         else
         {
@@ -365,6 +395,8 @@ public abstract class ModTest : ModContent
                     }
                 }
             }
+
+            yield return WaitForMainMenu("Timed out waiting for the main menu");
         }
 
         if (PopupScreen.instance != null)
