@@ -157,8 +157,8 @@ export const modDisplayName = (data?: ModHelperData) =>
 
 export const modDisplayAuthor = (data?: ModHelperData) => {
   let author = data?.Author || data?.RepoOwner || "";
-  if (author.length > 20) {
-    author = author.slice(0, 20) + "...";
+  if (author.length > 30) {
+    author = author.slice(0, 30) + "...";
   }
   return author;
 };

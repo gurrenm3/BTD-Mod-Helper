@@ -224,7 +224,7 @@ internal static class ModBrowserMenuModExt
         mod.Author.Text.AutoLocalize = false;
 
         var author = modHelperData.DisplayAuthor;
-        if (author.Length > 20) author = author[..20] + "...";
+        if (author.Length > 30) author = author[..30] + "...";
         mod.Author.SetText(author);
         mod.Author.Text.color = BlatantFavoritism.GetColor(modHelperData.RepoOwner);
 

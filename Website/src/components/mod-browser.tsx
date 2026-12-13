@@ -55,6 +55,9 @@ export const ModEntry: FunctionComponent<ModEntryProps> = ({
   const iconSize = mod.SquareIcon ? 50 : 60;
   const iconLeftPad = mod.SquareIcon ? "-.75rem" : "-1rem";
 
+  const author = modDisplayAuthor(mod);
+  const authorSplit = author.lastIndexOf(" ") + 1;
+
   const [description, showDescription] = useState(false);
 
   // noinspection JSVoidFunctionReturnValueUsed
@@ -124,7 +127,7 @@ export const ModEntry: FunctionComponent<ModEntryProps> = ({
             xs={8}
             sm={"auto"}
             md={4}
-            className={"text-center"}
+            className={cx("text-center", author.length > 20 && "fs-6")}
           >
             <a
               className={"text-outline-black text-decoration-none"}
@@ -132,17 +135,20 @@ export const ModEntry: FunctionComponent<ModEntryProps> = ({
               style={{ color: getColor(mod.RepoOwner) }}
               target={"_blank"}
             >
-              {modDisplayAuthor(mod)}
-              {data.verified.includes(mod.RepoOwner) && (
-                <Image
-                  src={VerifiedIcon}
-                  height={20}
-                  width={20}
-                  alt={"VerifiedIcon"}
-                  className={"ms-1 user-select-none"}
-                  draggable={false}
-                />
-              )}
+              {author.slice(0, authorSplit)}
+              <span className={"text-nowrap"}>
+                {author.slice(authorSplit)}
+                {data.verified.includes(mod.RepoOwner) && (
+                  <Image
+                    src={VerifiedIcon}
+                    height={20}
+                    width={20}
+                    alt={"VerifiedIcon"}
+                    className={"ms-1 user-select-none"}
+                    draggable={false}
+                  />
+                )}
+              </span>
             </a>
           </Col>
           {!mini && (
