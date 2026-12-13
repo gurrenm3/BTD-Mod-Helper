@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.NetworkInformation;
 using System.Threading;
@@ -226,12 +227,16 @@ public class UpdaterPlugin : MelonPlugin
 
         remoteData.ReadValues(remoteValues);
 
+        if (remoteData.ManualDownload) return;
+
         if (!ModHelperData.IsUpdate(data.Version, remoteData.Version, remoteData.WorksOnVersion)) return;
 
         var repoDllName = !string.IsNullOrEmpty(remoteData.DllName) ? remoteData.DllName : data.DllName;
+        var zipName = remoteData.ZipName ?? data.ZipName;
+        var assetName = !string.IsNullOrEmpty(zipName) ? zipName : repoDllName;
         var url = string.IsNullOrEmpty(data.SubPath)
-            ? $"https://github.com/{data.RepoOwner}/{data.RepoName}/releases/latest/download/{repoDllName}"
-            : data.GetContentURL(repoDllName);
+            ? $"https://github.com/{data.RepoOwner}/{data.RepoName}/releases/latest/download/{assetName}"
+            : data.GetContentURL(assetName);
 
         var downloadUrl = remoteData.DownloadUrl ?? data.DownloadUrl ?? url;
         var auth = remoteData.Authorization ?? data.Authorization;
@@ -243,7 +248,7 @@ public class UpdaterPlugin : MelonPlugin
         try
         {
             InProgress[data.Name] = true;
-            var bytes = await ModHelperHttp.Client.GetBytesWithAuthAsync(downloadUrl, auth, ct);
+            var bytes = ExtractDll(await ModHelperHttp.Client.GetBytesWithAuthAsync(downloadUrl, auth, ct), repoDllName);
 
             if (File.Exists(existingDllPath))
             {
@@ -271,6 +276,28 @@ public class UpdaterPlugin : MelonPlugin
             InProgress.Remove(data.Name, out _);
         }
     }
+
+    private static byte[] ExtractDll(byte[] bytes, string dllName)
+    {
+        if (IsZip(bytes))
+        {
+            using var zip = new ZipArchive(new MemoryStream(bytes), ZipArchiveMode.Read);
+            var entry = zip.Entries.FirstOrDefault(e => e.Name.Equals(dllName, StringComparison.OrdinalIgnoreCase)) ??
+                        throw new InvalidDataException($"Downloaded zip does not contain {dllName}");
+            using var stream = entry.Open();
+            using var memory = new MemoryStream();
+            stream.CopyTo(memory);
+            bytes = memory.ToArray();
+        }
+
+        return IsDll(bytes)
+                   ? bytes
+                   : throw new InvalidDataException($"Downloaded file for {dllName} is not a dll");
+    }
+
+    private static bool IsZip(byte[] bytes) => bytes.AsSpan().StartsWith("PK\x03\x04"u8);
+
+    private static bool IsDll(byte[] bytes) => bytes.AsSpan().StartsWith("MZ"u8);
 
     private static async Task RunRepeatingAsync(
         TimeSpan interval,

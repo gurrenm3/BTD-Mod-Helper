@@ -169,12 +169,12 @@ internal partial class ModHelperData
     public bool ModInstalledLocally(out ModHelperData modHelperData)
     {
         var result = All.FirstOrDefault(data =>
-            (data.RepoName?.Equals(RepoName) == true ||
-             data.RepoName?.Equals(PrevRepoName) == true ||
-             data.PrevRepoName?.Equals(RepoName) == true) &&
-            (data.RepoOwner?.Equals(RepoOwner) == true ||
-             data.RepoOwner?.Equals(PrevRepoOwner) == true ||
-             data.PrevRepoOwner?.Equals(RepoOwner) == true) &&
+            (data.RepoName?.Equals(RepoName, StringComparison.OrdinalIgnoreCase) == true ||
+             data.RepoName?.Equals(PrevRepoName, StringComparison.OrdinalIgnoreCase) == true ||
+             data.PrevRepoName?.Equals(RepoName, StringComparison.OrdinalIgnoreCase) == true) &&
+            (data.RepoOwner?.Equals(RepoOwner, StringComparison.OrdinalIgnoreCase) == true ||
+             data.RepoOwner?.Equals(PrevRepoOwner, StringComparison.OrdinalIgnoreCase) == true ||
+             data.PrevRepoOwner?.Equals(RepoOwner, StringComparison.OrdinalIgnoreCase) == true) &&
             data.SubPath == SubPath ||
             data.DllName?.Equals(DllName) == true && RepoName == null && RepoOwner == null
         );

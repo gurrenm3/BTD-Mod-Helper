@@ -81,6 +81,62 @@ public sealed class RepositoryIntegrationTests : IDisposable
     }
 
     [Fact]
+    public void MultipleChangedDataFilesUseVersionIncreaseWithChangelog()
+    {
+        Directory.CreateDirectory(directory);
+        Git("init");
+        Git("config", "user.name", "Test User");
+        Git("config", "user.email", "test@example.com");
+        Write("Main/ModHelper.cs", Data("1.0.0"));
+        Write("Main/CHANGELOG.md", Changelog("Initial release"));
+        Write("Main/Api/ModHelperData.cs", "internal class ModHelperData { }");
+        Write("Updater/ModHelper.cs", Data("2.0.0"));
+        Git("add", ".");
+        Git("commit", "-m", "Initial");
+
+        Write("Main/ModHelper.cs", Data("1.1.0"));
+        Write("Main/CHANGELOG.md", Changelog("New behavior"));
+        Write("Main/Api/ModHelperData.cs", "internal class ModHelperData { int x; }");
+        Write("Updater/ModHelper.cs", Data("2.0.1"));
+        Git("add", ".");
+
+        var result = new ChangelogRotator(new RepositoryContext(directory)).RotateStaged(new DateOnly(2026, 8, 6));
+
+        Assert.True(result.Modified, result.Message);
+        Assert.Contains("## [1.1.0] - 2026-08-06", Git("show", ":Main/CHANGELOG.md"));
+
+        Git("commit", "-m", "Release 1.1.0");
+        var tagResult = new VersionTagger(new RepositoryContext(directory)).TagCommit();
+
+        Assert.Contains("Created annotated tag 1.1.0", tagResult);
+        Assert.Equal(Git("rev-parse", "HEAD").Trim(), Git("rev-parse", "1.1.0^{commit}").Trim());
+    }
+
+    [Fact]
+    public void AmbiguousDataFileVersionIncreasesThrow()
+    {
+        Directory.CreateDirectory(directory);
+        Git("init");
+        Git("config", "user.name", "Test User");
+        Git("config", "user.email", "test@example.com");
+        Write("A/ModHelper.cs", Data("1.0.0"));
+        Write("A/CHANGELOG.md", Changelog("Initial release"));
+        Write("B/ModHelper.cs", Data("1.0.0"));
+        Write("B/CHANGELOG.md", Changelog("Initial release"));
+        Git("add", ".");
+        Git("commit", "-m", "Initial");
+
+        Write("A/ModHelper.cs", Data("1.1.0"));
+        Write("B/ModHelper.cs", Data("1.1.0"));
+        Git("add", ".");
+
+        var error = Assert.Throws<InvalidOperationException>(() =>
+            new ChangelogRotator(new RepositoryContext(directory)).RotateStaged(new DateOnly(2026, 8, 6)));
+        Assert.Contains("A/ModHelper.cs", error.Message);
+        Assert.Contains("B/ModHelper.cs", error.Message);
+    }
+
+    [Fact]
     public void VersionTagNeverMovesExistingTag()
     {
         InitializeRepository("1.0.0");
@@ -105,6 +161,13 @@ public sealed class RepositoryIntegrationTests : IDisposable
     }
 
     private string Git(params string[] arguments) => RunGit(directory, arguments);
+
+    private void Write(string relativePath, string content)
+    {
+        var path = Path.Combine(directory, relativePath);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, content);
+    }
 
     private void InitializeRepository(string version, string dataFileName = "ModHelperData.cs")
     {

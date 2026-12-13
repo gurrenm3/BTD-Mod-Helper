@@ -109,9 +109,12 @@ internal static class ModHelperGithub
                 // Start initial GitHub searches
                 var repoSearchTask = Client.Search.SearchRepo(new SearchRepositoriesRequest($"topic:{RepoTopic}")
                 {
-                    PerPage = 100, Page = page++, SortField = RepoSearchSort.Updated
+                    PerPage = 100, Page = page++, SortField = RepoSearchSort.Updated, Fork = ForkQualifier.IncludeForks
                 });
-                var monoRepoSearchTask = Client.Search.SearchRepo(new SearchRepositoriesRequest($"topic:{MonoRepoTopic}"));
+                var monoRepoSearchTask = Client.Search.SearchRepo(new SearchRepositoriesRequest($"topic:{MonoRepoTopic}")
+                {
+                    Fork = ForkQualifier.IncludeForks
+                });
                 var modHelperRepoSearchTask = Client.Repository.Get(ModHelper.RepoOwner, ModHelper.RepoName);
 
                 // First, wait for the monorepo search and then kick off the loading tasks
@@ -128,7 +131,7 @@ internal static class ModHelperGithub
 
                     searchResult = await Client.Search.SearchRepo(new SearchRepositoriesRequest($"topic:{RepoTopic}")
                     {
-                        PerPage = 100, Page = page++, SortField = RepoSearchSort.Updated
+                        PerPage = 100, Page = page++, SortField = RepoSearchSort.Updated, Fork = ForkQualifier.IncludeForks
                     });
                 }
 
@@ -406,7 +409,8 @@ internal static class ModHelperGithub
                   latestRelease?.Assets.FirstOrDefault() ??
                   fallbackAsset ??
                   await GetLatestReleaseDownloadAsset(mod)
-                : new ReleaseAsset("", 0, "", mod.Name, "", "", DllContentType, 0, 0, DateTimeOffset.Now,
+                : new ReleaseAsset("", 0, "", mod.Name, "", "", mod.ZipName != null ? ZipContentType : DllContentType,
+                    0, 0, DateTimeOffset.Now,
                     DateTimeOffset.Now, mod.GetContentURL(mod.ZipName ?? mod.DllName), null);
             if (asset == null)
             {

@@ -38,6 +38,13 @@ internal sealed class VersionTagger(RepositoryContext repository)
     private string? ResolveDataPath(string parent, string commit)
     {
         var paths = repository.Git.Require("diff", "--name-only", "--diff-filter=ACMR", "-z", parent, commit, "--");
-        return ModData.FindChangedPath(paths, "committed");
+        return ModData.FindChangedPath(paths, "committed", path => Show(parent, path), path => Show(commit, path),
+            path => Show(commit, path) is not null);
+    }
+
+    private string? Show(string revision, string path)
+    {
+        var result = repository.Git.Run("show", $"{revision}:{path}");
+        return result.Success ? result.Output : null;
     }
 }

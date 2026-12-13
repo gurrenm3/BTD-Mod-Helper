@@ -23,7 +23,8 @@ btd6mh post-commit
 
 `pre-commit` compares the staged `ModHelperData.cs`, `.json`, or `.txt` with `HEAD`. If its semantic version increased,
 it rotates `## [Unreleased]` to a dated section, updates Keep a Changelog comparison links, stages the changelog, and
-allows the commit to continue. Repositories without a changelog are left unchanged.
+allows the commit to continue. Repositories without a changelog are left unchanged. If several data files change in one
+commit, only those whose version increased are considered, and the one with a sibling `CHANGELOG.md` is preferred.
 
 `post-commit` compares the completed commit with its parent and creates an annotated local version tag when
 `ModHelperData.Version` increased. Existing tags are never moved. Push a generated tag explicitly with

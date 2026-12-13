@@ -51,22 +51,24 @@ internal sealed class ChangelogRotator(RepositoryContext repository)
     private string? ResolveStagedDataPath()
     {
         var changed = repository.Git.Require("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z", "--");
-        return ModData.FindChangedPath(changed, "staged");
+        return ModData.FindChangedPath(changed, "staged", path => ShowRevision("HEAD", path), ShowIndex,
+            path => ShowIndex(path) is not null);
     }
 
     private string? FindChangelogPath(string dataPath)
     {
-        var directory = Path.GetDirectoryName(dataPath)?.Replace('\\', '/');
-        var local = string.IsNullOrEmpty(directory) ? "CHANGELOG.md" : $"{directory}/CHANGELOG.md";
+        var local = ModData.SiblingChangelogPath(dataPath);
         if (ShowIndex(local) is not null) return local;
         if (local != "CHANGELOG.md" && ShowIndex("CHANGELOG.md") is not null)
             return "CHANGELOG.md";
         return null;
     }
 
-    private string? ShowIndex(string path)
+    private string? ShowIndex(string path) => ShowRevision("", path);
+
+    private string? ShowRevision(string revision, string path)
     {
-        var result = repository.Git.Run("show", $":{path}");
+        var result = repository.Git.Run("show", $"{revision}:{path}");
         return result.Success ? result.Output : null;
     }
 }

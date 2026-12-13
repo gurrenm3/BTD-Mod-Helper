@@ -51,13 +51,16 @@ internal class ModsMenuMod(IntPtr ptr) : ModHelperComponent(ptr)
             new Vector2(0, 0.5f)), VanillaSprites.RestartIcon);
 #endif
 
-        panel.AddText(new Info("Name", ModsMenu.ModNameWidth, ModsMenu.ModNameHeight), "Name",
+        var name = panel.AddText(new Info("Name", ModsMenu.ModNameWidth, ModsMenu.ModNameHeight), "Name",
             ModsMenu.FontMedium);
+        name.Text.AutoLocalize = false;
 
         var version = panel.AddText(new Info("Version", ModsMenu.Padding * -3, 0, ModsMenu.ModNameWidth / 5f,
             ModsMenu.ModNameHeight,
             new Vector2(1, 0.5f)), "v0.0.0", ModsMenu.FontSmall);
         version.Text.fontStyle = FontStyles.SmallCaps;
+        version.Text.textWrappingMode = TextWrappingModes.NoWrap;
+        version.EnableAutoSizing(ModsMenu.FontSmall);
 
 #if !RELEASELITE
         panel.AddButton(new Info("Update", ModsMenu.Padding / -2f, ModsMenu.Padding / -2f, ModsMenu.ModPanelHeight / 2f,
@@ -70,10 +73,11 @@ internal class ModsMenuMod(IntPtr ptr) : ModHelperComponent(ptr)
         panel.AddButton(new Info("Warning", ModsMenu.Padding / 2f, ModsMenu.Padding / -2f, ModsMenu.ModPanelHeight / 2f,
             new Vector2(0, 1)), VanillaSprites.NoticeBtn, null);
 
-        panel.AddText(new Info("Hash", ModsMenu.ModNameWidth, 50)
+        var hash = panel.AddText(new Info("Hash", ModsMenu.ModNameWidth, 50)
         {
             Y = -75
         }, "Hash", 25);
+        hash.Text.AutoLocalize = false;
 
         mod.SetActive(false);
 

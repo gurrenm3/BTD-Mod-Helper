@@ -9,27 +9,27 @@ const SemVerRegex =
   `(?>\\-(?:[0-9A-Za-z\\-\\.]+))?` +
   `(?>\\+(?:[0-9A-Za-z\\-\\.]+))?`;
 
-const VersionRegex = '\\bVersion\\s*=\\s*"(' + ".*" + ')";?[\n\r]+';
-const NameRegex = '\\bName\\s*=\\s*"(.+)";?[\n\r]+';
+const VersionRegex = '\\bVersion\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)*)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const NameRegex = '\\bName\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
 const DescRegex =
-  '\\bDescription\\s*=(?:[\\s+]*"(.+)")(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?;?[\\n\\r]+';
+  '\\bDescription\\s*=(?:[\\s+]*"(.+)")(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?(?:[\\s+]*"(.+)")?;?[ \\t]*(?://[^"\\n\\r]*)?[\\n\\r]+';
 
 const DescRegex2 = `\\bDescription\\s*=\\s+"""[\\n\\r](?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?(?:^[^\\S\\r\\n]*(?!\\s*""")(.*$[\\r\\n]))?\\s*""";?`;
 
-const IconRegex = '\\bIcon\\s*=\\s*"(.+\\.png)";?[\n\r]+';
-const DllRegex = '\\bDllName\\s*=\\s*"(.+\\.dll)";?[\n\r]+';
-const RepoNameRegex = '\\bRepoName\\s*=\\s*"(.+)";?[\n\r]+';
-const RepoOwnerRegex = '\\bRepoOwner\\s*=\\s*"(.+)";?[\n\r]+';
-const ManualDownloadRegex = "\\bManualDownload\\s*=\\s*(false|true);?[\n\r]+";
-const ZipRegex = '\\bZipName\\s*=\\s*"(.+\\.zip)";?[\n\r]+';
-const AuthorRegex = '\\bAuthor\\s*=\\s*"(.+)";?[\n\r]+';
-const SubPathRegex = '\\bSubPath\\s*=\\s*"(.+)";?[\n\r]+';
-const SquareIconRegex = "\\SquareIcon\\s*=\\s*(false|true);?[\n\r]+";
-const ExtraTopicsRegex = '\\bExtraTopics\\s*=\\s*"(.+)";?[\n\r]+';
-const WorksOnVersionRegex = '\\bWorksOnVersion\\s*=\\s*"(.+)";?[\n\r]+';
-const DependenciesRegex = '\\bDependencies\\s*=\\s*"(.+)";?[\n\r]+';
-const PrevRepoNameRegex = '\\bPrevRepoName\\s*=\\s*"(.+)";?[\n\r]+';
-const PrevRepoOwnerRegex = '\\bPrevRepoOwner\\s*=\\s*"(.+)";?[\n\r]+';
+const IconRegex = '\\bIcon\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+\\.png)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const DllRegex = '\\bDllName\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+\\.dll)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const RepoNameRegex = '\\bRepoName\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const RepoOwnerRegex = '\\bRepoOwner\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const ManualDownloadRegex = "\\bManualDownload\\s*=\\s*(false|true);?[ \t]*(?://[^\r\n]*)?[\n\r]+";
+const ZipRegex = '\\bZipName\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+\\.zip)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const AuthorRegex = '\\bAuthor\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const SubPathRegex = '\\bSubPath\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const SquareIconRegex = "\\SquareIcon\\s*=\\s*(false|true);?[ \t]*(?://[^\r\n]*)?[\n\r]+";
+const ExtraTopicsRegex = '\\bExtraTopics\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const WorksOnVersionRegex = '\\bWorksOnVersion\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const DependenciesRegex = '\\bDependencies\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const PrevRepoNameRegex = '\\bPrevRepoName\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
+const PrevRepoOwnerRegex = '\\bPrevRepoOwner\\s*=\\s*"((?:[^"\\\\\r\n]|\\\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+';
 const NamespaceRegex =
   "^[\\s\\S]*?\\bnamespace\\s+([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*)\\s*[;{]";
 
@@ -146,7 +146,7 @@ const readValuesFromJson = (
 ) => {
   const json = JSON.parse(data) || {};
   for (let key in json) {
-    if (allowRepo || (key !== "RepoName" && key !== "RepoValue")) {
+    if (allowRepo || (key !== "RepoName" && key !== "RepoOwner")) {
       result[key] = json[key];
     }
   }
@@ -231,6 +231,16 @@ export const getContentUrl = (
 export const getIconUrl = (data: ModHelperData) =>
   getContentUrl(data, data.Icon || "Icon.png");
 
+const declaresOwnRepo = (repo: Repository, data: string, json: boolean) => {
+  const declared: Partial<ModHelperData> = {};
+  if (json) readValuesFromJson(declared, data, true);
+  else readValuesFromString(declared, data, true);
+  return (
+    declared.RepoOwner?.toLowerCase() === repo.owner.login.toLowerCase() &&
+    declared.RepoName?.toLowerCase() === repo.name.toLowerCase()
+  );
+};
+
 export const loadDataFromRepo = async (
   repo: Repository,
   subPath?: string
@@ -300,6 +310,13 @@ export const loadDataFromRepo = async (
 
   if (json) readValuesFromJson(modHelperData, data);
   else readValuesFromString(modHelperData, data);
+
+  if (repo.fork && !declaresOwnRepo(repo, data, json)) {
+    console.warn(
+      `${repo.full_name} is a fork whose ModHelperData RepoOwner/RepoName don't match it`
+    );
+    return undefined;
+  }
 
   const missingRepoData = hasMissingRepoData(modHelperData);
   if (missingRepoData) {

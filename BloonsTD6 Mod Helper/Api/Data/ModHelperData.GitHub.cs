@@ -15,7 +15,7 @@ internal partial class ModHelperData
 {
     private const string DescriptionBranchRegex = """Mod\s+Browser\s+Branch\s*:\s*"([a-zA-Z0-9\.\-_\/]+)""";
     private const string DescriptionDataPathRegex = """Mod\s*Helper\s*Data\s*:\s*"([a-zA-Z0-9\.\-_\/ ]+)""";
-    internal const string UpdaterVersionRegex = """\bUpdaterVersion\s*=\s*"(""" + SemVerRegex + """)";?[\n\r]+""";
+    internal const string UpdaterVersionRegex = """\bUpdaterVersion\s*=\s*"(""" + SemVerRegex + """)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
 
     private float splittingStarsAmongst = 1;
 
@@ -263,6 +263,16 @@ internal partial class ModHelperData
 
         ReadValues(data, false);
 
+        if (Repository is {Fork: true} && !DeclaresOwnRepo(data))
+        {
+            if (RepoOwner == MelonMain.GitHubUsername)
+            {
+                ModHelper.Warning(
+                    $"{RepoOwner}/{RepoName} {SubPath} is a fork whose ModHelperData RepoOwner/RepoName don't match it");
+            }
+            return;
+        }
+
         if (PrevRepoOwner != null || PrevRepoName != null)
         {
             await CheckPrev();
@@ -319,6 +329,14 @@ internal partial class ModHelperData
         {
             Topics.AddRange(ExtraTopics.Split(','));
         }
+    }
+
+    private bool DeclaresOwnRepo(string data)
+    {
+        var declared = new ModHelperData();
+        declared.ReadValues(data);
+        return string.Equals(declared.RepoOwner, RepoOwner, StringComparison.OrdinalIgnoreCase) &&
+               string.Equals(declared.RepoName, RepoName, StringComparison.OrdinalIgnoreCase);
     }
 
     private async Task CheckPrev()

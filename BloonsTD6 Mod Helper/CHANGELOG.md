@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.15] - 2026-12-13
+
+- Fixed some UI localization bugs involving adding extra spaces
+- Improved the Updater Plugin's handling of .zip file mod releases
+- The Mod Browser will now be able to display mods from repos that are Forks on GitHub, as long as the ModHelperData has been correctly changed
+- Improved the parsing of ModHelperData fields that had // comments after them
+- Improved the handling of `EnsureOnMainMenuWithNoPopUps` within `ModTest`
+
 ## [3.6.14] - 2026-12-04
 
 - Fixed a typo in the mod helper data WorksOnVersion
@@ -1165,7 +1173,8 @@ This release comes with a Task Scheduler! You can use it to schedule code to run
 
 Initial release of the new Mod Helper
 
-[unreleased]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.14...HEAD
+[unreleased]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.15...HEAD
+[3.6.15]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.14...3.6.15
 [3.6.14]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.13...3.6.14
 [3.6.13]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.12...3.6.13
 [3.6.12]: https://github.com/gurrenm3/BTD-Mod-Helper/compare/3.6.11...3.6.12

@@ -54,7 +54,7 @@ export const populateMods = async (
   let invalidMods = 0;
   let page = 1;
   const repoSearch = octokit.rest.search.repos({
-    q: `topic:${RepoTopic}`,
+    q: `topic:${RepoTopic} fork:true`,
     per_page: PerPage,
     page: page,
     sort: "updated",
@@ -78,7 +78,7 @@ export const populateMods = async (
     page++;
 
     const result = await octokit.rest.search.repos({
-      q: `topic:${RepoTopic}`,
+      q: `topic:${RepoTopic} fork:true`,
       per_page: PerPage,
       page,
       sort: "updated",
@@ -89,7 +89,7 @@ export const populateMods = async (
 
   const monoRepoSearchResult = (
     await octokit.rest.search.repos({
-      q: `topic:${MonoRepoTopic}`,
+      q: `topic:${MonoRepoTopic} fork:true`,
       per_page: PerPage,
     })
   ).data;

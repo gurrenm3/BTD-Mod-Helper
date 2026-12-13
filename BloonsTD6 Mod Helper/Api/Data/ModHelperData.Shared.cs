@@ -36,29 +36,29 @@ internal partial class ModHelperData
     private const string SemVerRegex =
         """(?:\d+)(?>\.(?:\d+))?(?>\.(?:\d+))?(?>\-(?:[0-9A-Za-z\-\.]+))?(?>\+(?:[0-9A-Za-z\-\.]+))?""";
 
-    private const string VersionRegex = """\bVersion\s*=\s*"(""" + SemVerRegex + """)";?[\n\r]+""";
-    private const string NameRegex = """\bName\s*=\s*"(.+)";?[\n\r]+""";
-    private const string DescRegex = """\bDescription\s*=(?:[\s+]*"(.+)")+;?[\n\r]+""";
-    private const string IconRegex = """\bIcon\s*=\s*"(.+\.png)";?[\n\r]+""";
-    private const string DllRegex = """\bDllName\s*=\s*"(.+\.dll)";?[\n\r]+""";
-    private const string RepoNameRegex = """\bRepoName\s*=\s*"(.+)";?[\n\r]+""";
-    private const string RepoOwnerRegex = """\bRepoOwner\s*=\s*"(.+)";?[\n\r]+""";
-    private const string ManualDownloadRegex = """\bManualDownload\s*=\s*(false|true);?[\n\r]+""";
-    private const string ZipRegex = """\bZipName\s*=\s*"(.+\.zip)";?[\n\r]+""";
-    private const string AuthorRegex = """\bAuthor\s*=\s*"(.+)";?[\n\r]+""";
-    private const string SubPathRegex = """\bSubPath\s*=\s*"(.+)";?[\n\r]+""";
-    private const string SquareIconRegex = """\bSquareIcon\s*=\s*(false|true);?[\n\r]+""";
-    private const string ExtraTopicsRegex = """\bExtraTopics\s*=\s*"(.+)";?[\n\r]+""";
-    private const string WorksOnVersionRegex = """\bWorksOnVersion\s*=\s*"(.+)";?[\n\r]+""";
-    private const string DependenciesRegex = """\bDependencies\s*=\s*"(.+)";?[\n\r]+""";
-    private const string PluginRegex = """\bPlugin\s*=\s*(false|true);?[\n\r]+""";
-    private const string DescRegex2 = """\bDescription\s*=\s+[\n\r]*\s+"{3}[\n\r]*(?:\s*(.*[\r\n]))+\s*"{3};?[\n\r]+""";
-    private const string BranchRegex = """\bBranch\s*=\s*"(.+)";?[\n\r]+""";
-    private const string ModHelperDataUrlRegex = """\bModHelperDataUrl\s*=\s*"(.+)";?[\n\r]+""";
-    private const string DownloadUrlRegex = """\bDownloadUrl\s*=\s*"(.+)";?[\n\r]+""";
-    private const string AuthorizationRegex = """\bAuthorization\s*=\s*"(.+)";?[\n\r]+""";
-    private const string PrevRepoNameRegex = """\bPrevRepoName\s*=\s*"(.+)";?[\n\r]+""";
-    private const string PrevRepoOwnerRegex = """\bPrevRepoOwner\s*=\s*"(.+)";?[\n\r]+""";
+    private const string VersionRegex = """\bVersion\s*=\s*"(""" + SemVerRegex + """)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string NameRegex = """\bName\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string DescRegex = """\bDescription\s*=(?:[\s+]*"(.+)")+;?[ \t]*(?://[^"\n\r]*)?[\n\r]+""";
+    private const string IconRegex = """\bIcon\s*=\s*"((?:[^"\\\r\n]|\\.)+\.png)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string DllRegex = """\bDllName\s*=\s*"((?:[^"\\\r\n]|\\.)+\.dll)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string RepoNameRegex = """\bRepoName\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string RepoOwnerRegex = """\bRepoOwner\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string ManualDownloadRegex = """\bManualDownload\s*=\s*(false|true);?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string ZipRegex = """\bZipName\s*=\s*"((?:[^"\\\r\n]|\\.)+\.zip)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string AuthorRegex = """\bAuthor\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string SubPathRegex = """\bSubPath\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string SquareIconRegex = """\bSquareIcon\s*=\s*(false|true);?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string ExtraTopicsRegex = """\bExtraTopics\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string WorksOnVersionRegex = """\bWorksOnVersion\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string DependenciesRegex = """\bDependencies\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string PluginRegex = """\bPlugin\s*=\s*(false|true);?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string DescRegex2 = """\bDescription\s*=\s+[\n\r]*\s+"{3}[\n\r]*(?:\s*(.*[\r\n]))+\s*"{3};?[ \t]*(?://[^"\n\r]*)?[\n\r]+""";
+    private const string BranchRegex = """\bBranch\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string ModHelperDataUrlRegex = """\bModHelperDataUrl\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string DownloadUrlRegex = """\bDownloadUrl\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string AuthorizationRegex = """\bAuthorization\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string PrevRepoNameRegex = """\bPrevRepoName\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
+    private const string PrevRepoOwnerRegex = """\bPrevRepoOwner\s*=\s*"((?:[^"\\\r\n]|\\.)+)";?[ \t]*(?://[^\r\n]*)?[\n\r]+""";
     private const string NamespaceRegex =
         """^[\s\S]*?\bnamespace\s+([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)\s*[;{]""";
 

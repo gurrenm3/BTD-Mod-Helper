@@ -355,9 +355,11 @@ internal class ModsMenu : ModGameMenu<ExtraSettingsScreen>
     {
         selectedMod = modSelected;
 
+        selectedModName.Text.AutoLocalize = modSelected.DisplayNameKey != null;
         selectedModName.SetText(modSelected.DisplayNameKey ?? modSelected.DisplayName);
         selectedModAuthor.SetText(modSelected.DisplayAuthor);
         selectedModVersion.SetText("v" + modSelected.Version);
+        selectedModDescription.Text.AutoLocalize = modSelected.DisplayDescriptionKey != null;
         selectedModDescription.SetText(modSelected.DisplayDescriptionKey ?? modSelected.DisplayDescription);
 
         selectedModAuthor.Text.SetFaceColor(BlatantFavoritism.GetColor(modSelected.RepoOwner));
@@ -650,6 +652,7 @@ internal class ModsMenu : ModGameMenu<ExtraSettingsScreen>
             Height = -Padding
         }, "Author", FontSmall, TextAlignmentOptions.Left);
         selectedModAuthor.Text.enableAutoSizing = true;
+        selectedModAuthor.Text.AutoLocalize = false;
 
         var modVersionPanel = secondRow.AddPanel(new Info("ModVersionPanel", InfoPreset.Flex),
             VanillaSprites.BlueInsertPanelRound);
@@ -660,6 +663,7 @@ internal class ModsMenu : ModGameMenu<ExtraSettingsScreen>
         }, Version);
         selectedModVersion.Text.fontStyle = FontStyles.SmallCaps;
         selectedModVersion.Text.enableAutoSizing = true;
+        selectedModVersion.Text.textWrappingMode = TextWrappingModes.NoWrap;
 
         selectedModLocalization = secondRow.AddButton(new Info("LocalizationButton", OtherHeight),
             VanillaSprites.BlueBtnSquareSmall, new Action(() => PopupScreen.instance.SafelyQueue(screen =>

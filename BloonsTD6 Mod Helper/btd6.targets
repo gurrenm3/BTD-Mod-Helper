@@ -2,7 +2,7 @@
     <PropertyGroup>
         <SourceGeneratorsVersion>1.1.1</SourceGeneratorsVersion>
         <MSBuildTasksVersion>1.0.0</MSBuildTasksVersion>
-        <ToolsVersion>1.0.0</ToolsVersion>
+        <ToolsVersion>1.0.1</ToolsVersion>
     </PropertyGroup>
 
     <PropertyGroup>

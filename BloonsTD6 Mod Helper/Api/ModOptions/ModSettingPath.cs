@@ -91,6 +91,7 @@ public abstract class ModSettingPath : ModSetting<string>
 
         var text = button.AddText(new Info(GetType().Name, InfoPreset.FillParent), value);
         text.Text.parseCtrlCharacters = false;
+        text.Text.AutoLocalize = false;
 
         option.SetResetAction(new Action(() => text.SetText(defaultValue)));
 

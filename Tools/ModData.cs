@@ -37,17 +37,41 @@ internal sealed partial class ModData
 
     public bool VersionIncreasedFrom(ModData previous) => ParsedVersion.CompareTo(previous.ParsedVersion) > 0;
 
-    public static string? FindChangedPath(string paths, string changeState)
+    public static string SiblingChangelogPath(string dataPath)
+    {
+        var directory = Path.GetDirectoryName(dataPath)?.Replace('\\', '/');
+        return string.IsNullOrEmpty(directory) ? "CHANGELOG.md" : $"{directory}/CHANGELOG.md";
+    }
+
+    public static string? FindChangedPath(string paths, string changeState, Func<string, string?> readOld,
+        Func<string, string?> readNew, Func<string, bool> exists)
     {
         var matches = paths.Split('\0', StringSplitOptions.RemoveEmptyEntries)
             .Where(IsDataFile)
             .ToArray();
-        return matches.Length switch
+        if (matches.Length <= 1) return matches.FirstOrDefault();
+
+        var increased = matches.Where(path => VersionIncreased(path, readOld, readNew)).ToArray();
+        if (increased.Length <= 1) return increased.FirstOrDefault();
+
+        var withChangelog = increased.Where(path => exists(SiblingChangelogPath(path))).ToArray();
+        if (withChangelog.Length == 1) return withChangelog[0];
+
+        throw new InvalidOperationException(
+            $"Multiple {changeState} ModHelperData version increases found: {string.Join(", ", increased)}.");
+    }
+
+    private static bool VersionIncreased(string path, Func<string, string?> readOld, Func<string, string?> readNew)
+    {
+        if (readOld(path) is not { } oldContent || readNew(path) is not { } newContent) return false;
+        try
         {
-            0 => null,
-            1 => matches[0],
-            _ => throw new InvalidOperationException($"Multiple {changeState} ModHelperData files found.")
-        };
+            return Parse(newContent, path).VersionIncreasedFrom(Parse(oldContent, path));
+        }
+        catch (Exception e) when (e is InvalidDataException or JsonException)
+        {
+            return false;
+        }
     }
 
     public static ModData Parse(string content, string path)
