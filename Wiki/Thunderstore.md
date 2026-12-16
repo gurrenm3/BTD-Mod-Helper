@@ -5,6 +5,17 @@ BloonsTD6 is now supported by [Thunderstore](https://thunderstore.io/) and [its 
 When you download BTD6 Mod Helper from Thunderstore, it is a "Lite" build without the in game Mod Browser and functionality for enabling / disabling mods, as Thunderstore's Mod Manager takes care of that.
 Mod Settings management and all other features are still fully present.
 
+## KNOWN THUNDERSTORE ISSUE WITH BTD6 MOD HELPER
+
+There is a periodic issue with Thunderstore that makes a Mod Helper update get flagged as an invalid submission, 
+which makes the whole Mod Helper package disappear until one of their moderators fixes it. 
+
+**If you can't find BTD6 Mod Helper in Thunderstore, and the link https://thunderstore.io/c/bloons-td-6/p/doombubbles/Btd6ModHelper/ currently gives a 404 for you, that means the issue is in effect.**
+
+To resolve the issue, the moderators must be made aware of it via the [Thunderstore Discord Server](https://discord.thunderstore.io/). 
+There is a [specific post in #rejected-uploads channel for BTD6 Mod Helper](https://discord.com/channels/809128887366975518/1558972742433251428) that gets reused. 
+The rules of the channel are to not ping moderators and not repost, so if you see that I (@doombubbles) haven't already noticed the issue and left a message recently, feel free to leave a (polite) one on my behalf.
+
 ## Downloading Mods with Thunderstore
 
 BTD6 modding with Thunderstore is very straightforward.
