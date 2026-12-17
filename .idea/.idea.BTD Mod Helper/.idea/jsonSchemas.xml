@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JsonSchemaMappingsProjectConfiguration">
+    <state>
+      <map>
+        <entry key="Blocks Schema">
+          <value>
+            <SchemaInfo>
+              <option name="generatedName" value="New Schema" />
+              <option name="name" value="Blocks Schema" />
+              <option name="relativePathToSchema" value="Website/blocks-schema.json" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="Website/src/data/custom-blocks.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="Website/src/data/extra-blocks.json" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="GitHub Workflow JSON Schema">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="GitHub Workflow JSON Schema" />
+              <option name="relativePathToSchema" value="jar://$APPLICATION_HOME_DIR$/plugins/vcs-github/lib/modules/intellij.vcs.github.json.jar!/schemas/github-workflow.json" />
+              <option name="applicationDefined" value="true" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="SourceGenerators/Templates/build.yml" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="No JSON schema">
+          <value>
+            <SchemaInfo>
+              <option name="ignoredFile" value="true" />
+              <option name="name" value="No JSON schema" />
+              <option name="relativePathToSchema" value="" />
+              <option name="applicationDefined" value="true" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="file://$PROJECT_DIR$/messages.json" />
+                  </Item>
+                </list>
+              </option>
+              <option name="isIgnoredFile" value="true" />
+            </SchemaInfo>
+          </value>
+        </entry>
+      </map>
+    </state>
+  </component>
+</project>

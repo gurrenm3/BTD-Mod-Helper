@@ -292,7 +292,14 @@ paket-files/
 .fake/
 
 # JetBrains Rider
-.idea/
+*/**/.idea/
+.idea/*
+!.idea/.idea.BTD Mod Helper/
+.idea/.idea.BTD Mod Helper/*
+!.idea/.idea.BTD Mod Helper/.idea/
+.idea/.idea.BTD Mod Helper/.idea/*
+!.idea/.idea.BTD Mod Helper/.idea/indexLayout.xml
+!.idea/.idea.BTD Mod Helper/.idea/jsonSchemas.xml
 *.sln.iml
 
 # CodeRush personal settings

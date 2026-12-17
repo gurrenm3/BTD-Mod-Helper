@@ -172,3 +172,15 @@ resharper_web_config_wrong_module_highlighting = warning
 indent_style = space
 indent_size = 2
 tab_width = 2
+
+[*.md]
+indent_style = space
+indent_size = 2
+tab_width = 2
+ij_continuation_indent_size = 4
+
+[*.{ts,tsx}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+ij_continuation_indent_size = 2
