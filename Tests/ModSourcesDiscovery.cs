@@ -26,9 +26,9 @@ public static class ModSourcesDiscovery
             $"Could not find Tests.csproj above '{AppContext.BaseDirectory}'");
 
     public static string SolutionRoot { get; } =
-        FindAncestorDirectory("*.sln") ??
+        FindAncestorDirectory("*.slnx") ??
         throw new InvalidOperationException(
-            $"Could not find a .sln above '{AppContext.BaseDirectory}'");
+            $"Could not find a .slnx above '{AppContext.BaseDirectory}'");
 
     public static string ModSourcesPath { get; } =
         Directory.GetParent(SolutionRoot)?.FullName ??

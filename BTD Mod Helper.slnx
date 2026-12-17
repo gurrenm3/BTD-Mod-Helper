@@ -1,0 +1,29 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="ReleaseLite" />
+  </Configurations>
+  <Project Path="BloonsTD6 Mod Helper/BloonsTD6 Mod Helper.csproj" />
+  <Project Path="MSBuildTasks/MSBuildTasks.csproj">
+    <BuildType Solution="ReleaseLite|*" Project="Release" />
+    <Build Solution="ReleaseLite|*" Project="false" />
+  </Project>
+  <Project Path="SourceGenerators/SourceGenerators.csproj">
+    <BuildType Solution="ReleaseLite|*" Project="Release" />
+    <Build Solution="ReleaseLite|*" Project="false" />
+  </Project>
+  <Project Path="Tests/Tests.csproj">
+    <BuildType Solution="ReleaseLite|*" Project="Release" />
+    <Build Solution="ReleaseLite|*" Project="false" />
+  </Project>
+  <Project Path="Tools/Tools.csproj">
+    <BuildType Solution="ReleaseLite|*" Project="Release" />
+    <Build Solution="ReleaseLite|*" Project="false" />
+  </Project>
+  <Project Path="UpdaterPlugin/UpdaterPlugin.csproj">
+    <BuildType Solution="ReleaseLite|*" Project="?" />
+    <Platform Solution="ReleaseLite|*" Project="?" />
+    <Build Solution="ReleaseLite|*" Project="false" />
+  </Project>
+</Solution>

@@ -92,7 +92,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Build Solution
-        run: dotnet build "BTD Mod Helper.sln" -c Release -p:BloonsTD6="${{ github.workspace }}/BloonsTD6"
+        run: dotnet build "BTD Mod Helper.slnx" -c Release -p:BloonsTD6="${{ github.workspace }}/BloonsTD6"
 
       - name: Upload Mod DLL
         uses: actions/upload-artifact@v7
