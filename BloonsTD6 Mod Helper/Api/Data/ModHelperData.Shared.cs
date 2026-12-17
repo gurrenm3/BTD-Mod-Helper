@@ -134,7 +134,7 @@ internal partial class ModHelperData
     internal string CachedModHelperData { get; private set; }  = null!;
 
 #if MOD_BROWSER
-    internal string DefaultBranch => RepoName == ModHelper.RepoName && RepoOwner == ModHelper.RepoOwner ? "master" : "main";
+    internal const string DefaultBranch = "HEAD";
 #endif
 
     public void ReadValuesFromType(Type data)
