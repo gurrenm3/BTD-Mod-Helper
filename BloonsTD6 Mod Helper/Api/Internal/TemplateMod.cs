@@ -20,7 +20,10 @@ internal static class TemplateMod
 {
     private const string ZipArchiveName = "btd6-template-mod-main";
     private const string ZipArchivePrefix = ZipArchiveName + "/";
-    private static readonly string[] ValidExtensions = [".cs", ".csproj", ".sln", ".md", ".yml", ".yaml", ".toml"];
+    private static readonly string[] ValidExtensions =
+        [".cs", ".csproj", ".sln", ".slnx", ".md", ".yml", ".yaml", ".toml"];
+
+    private static readonly string[] SolutionExtensions = [".slnx", ".sln"];
 
     /// <summary>
     /// Creates an empty mod with the given name
@@ -141,14 +144,7 @@ internal static class TemplateMod
             await ReplaceFileText(csProjPath, name);
 
 
-            var slnPath = Path.Combine(path, $"{name}.sln");
-            if (File.Exists(slnPath))
-            {
-                File.Move(slnPath, Path.Combine(ModHelper.ReplacedFilesDirectory, $"{name}.sln"), true);
-                var sln = zipArchive.GetEntry(ZipArchivePrefix + nameof(TemplateMod) + ".sln");
-                sln?.ExtractToFile(slnPath);
-                await ReplaceFileText(slnPath, name);
-            }
+            await UpgradeSolution(zipArchive, path, name);
 
             var properties = Path.Combine(path, "Properties");
             if (Directory.Exists(properties))
@@ -193,6 +189,33 @@ internal static class TemplateMod
             ModHelper.Warning(e);
             FailPopup();
         }
+    }
+
+    private static async Task UpgradeSolution(ZipArchive zipArchive, string path, string name)
+    {
+        var templateSolution = SolutionExtensions
+            .Select(extension => zipArchive.GetEntry(ZipArchivePrefix + nameof(TemplateMod) + extension))
+            .FirstOrDefault(entry => entry != null);
+        if (templateSolution == null) return;
+
+        var existingSolutions = SolutionExtensions
+            .Select(extension => Path.Combine(path, name + extension))
+            .Where(File.Exists)
+            .ToArray();
+        if (!existingSolutions.Any()) return;
+
+        var templateExtension = Path.GetExtension(templateSolution.Name);
+        if (Array.IndexOf(SolutionExtensions, templateExtension) >
+            Array.IndexOf(SolutionExtensions, Path.GetExtension(existingSolutions[0]))) return;
+
+        foreach (var existing in existingSolutions)
+        {
+            File.Move(existing, Path.Combine(ModHelper.ReplacedFilesDirectory, Path.GetFileName(existing)), true);
+        }
+
+        var solutionPath = Path.Combine(path, name + templateExtension);
+        templateSolution.ExtractToFile(solutionPath);
+        await ReplaceFileText(solutionPath, name);
     }
 
     private static void SuccessPopup(string path, string name, string verb)
@@ -240,10 +263,12 @@ internal static class TemplateMod
 
     internal static void OpenProject(string path, string name)
     {
-        var slnPath = Path.Combine(path, $"{name}.sln");
-        if (File.Exists(slnPath))
+        var solutionPath = SolutionExtensions
+            .Select(extension => Path.Combine(path, name + extension))
+            .FirstOrDefault(File.Exists);
+        if (solutionPath != null)
         {
-            ProcessHelper.OpenFile(slnPath);
+            ProcessHelper.OpenFile(solutionPath);
         }
         else
         {

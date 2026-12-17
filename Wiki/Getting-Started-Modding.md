@@ -44,7 +44,7 @@ Within BTD6, go into Mod Helper's Mods Menu and press the Create Mod button that
 ![Create Mod](images/create-mod.png)
 
 When prompted, enter the name of your mod. After creation, you'll be prompted to open the newly created mod using your
-IDE (this depends on the .sln file being associated with your IDE). By default, it creates your mod folder within the "
+IDE (this depends on the solution file (.slnx or .sln) being associated with your IDE). By default, it creates your mod folder within the "
 BTD6 Mod Sources" folder in your Documents folder.
 
 ## Building your Mod
