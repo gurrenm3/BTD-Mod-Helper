@@ -14,6 +14,8 @@ using Il2CppAssets.Scripts.Models.Towers.Upgrades;
 using Il2CppAssets.Scripts.Models.TowerSets;
 using Il2CppAssets.Scripts.Simulation;
 using Il2CppAssets.Scripts.Simulation.Towers;
+using Il2CppAssets.Scripts.Simulation.Towers.Behaviors.Abilities;
+using Il2CppAssets.Scripts.Simulation.Towers.Weapons;
 using Il2CppAssets.Scripts.Unity;
 using Il2CppAssets.Scripts.Unity.Bridge;
 using Il2CppNinjaKiwi.Common.ResourceUtils;
@@ -24,7 +26,7 @@ namespace BTD_Mod_Helper.Api.Towers;
 /// Class for adding a custom Tower to the game. Use alongside <see cref="ModUpgrade" /> to define its upgrades,
 /// and optionally <see cref="ModTowerDisplay" /> to define custom displays for it.
 /// </summary>
-public abstract class ModTower : NamedModContent, IHasDefaultTest
+public abstract class ModTower : ModEntityContent<Tower>, IHasDefaultTest
 {
     /// <summary>
     /// The string to use for the Primary tower set
@@ -358,6 +360,55 @@ public abstract class ModTower : NamedModContent, IHasDefaultTest
     }
 
     /// <summary>
+    /// Called when this tower is sold, with the amount refunded.
+    /// </summary>
+    public virtual void OnSold(Tower tower, float amount)
+    {
+    }
+
+    /// <summary>
+    /// Called when the local player selects this tower.
+    /// </summary>
+    public virtual void OnSelected(Tower tower)
+    {
+    }
+
+    /// <summary>
+    /// Called when this tower is unhighlighted.
+    /// </summary>
+    public virtual void OnDeselected(Tower tower)
+    {
+    }
+
+    /// <summary>
+    /// Called after this tower's save data is collected. Use the metadata to persist custom state.
+    /// </summary>
+    public virtual void OnSaved(Tower tower, TowerSaveDataModel saveData)
+    {
+    }
+
+    /// <summary>
+    /// Called after save data is applied to this tower, including any <see cref="ModTowerSaveData"/>.
+    /// </summary>
+    public virtual void OnLoaded(Tower tower, TowerSaveDataModel saveData)
+    {
+    }
+
+    /// <summary>
+    /// Called when an ability belonging to this tower is cast.
+    /// </summary>
+    public virtual void OnAbilityCast(Tower tower, Ability ability)
+    {
+    }
+
+    /// <summary>
+    /// Called when a weapon belonging to this tower fires through <see cref="Weapon.SpawnDart"/>.
+    /// </summary>
+    public virtual void OnWeaponFire(Tower tower, Weapon weapon)
+    {
+    }
+
+    /// <summary>
     /// Gets the portrait reference this tower should use for the given tiers
     /// <br />
     /// Looks for the highest tier <see cref="ModUpgrade" /> this tower has that defined a
@@ -578,9 +629,12 @@ public abstract class ModTower : NamedModContent, IHasDefaultTest
     /// There is another Tick method for Mod Towers/Upgrades with a Tower parameter. Override this if you don't want that to run.
     protected override void Tick(int ticks, Simulation sim)
     {
-        foreach (var tower in sim.towerManager.GetTowers().ToList().Where(tower => tower.towerModel.GetModTower()?.Id == Id))
+        foreach (var tower in sim.towerManager.GetTowers().ToList())
         {
-            Tick(ticks, sim, tower);
+            if (tower.GetModTower() is { } modTower && modTower.Id == Id)
+            {
+                modTower.Tick(ticks, sim, tower);
+            }
         }
     }
 }

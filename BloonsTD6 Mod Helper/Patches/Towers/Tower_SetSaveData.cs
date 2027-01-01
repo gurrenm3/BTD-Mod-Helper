@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using BTD_Mod_Helper.Api;
+using BTD_Mod_Helper.Api.Internal;
 using BTD_Mod_Helper.Api.Towers;
 using Il2CppAssets.Scripts.Models.Profile;
 using Il2CppAssets.Scripts.Simulation.Towers;
@@ -17,5 +18,6 @@ internal class Tower_SetSaveData
         ModHelper.PerformHook(mod => mod.OnTowerLoaded(__instance, towerData));
 
         ModTowerSaveData.LoadAll(__instance, towerData);
+        ModHelperSimData.InvokeEntityHook(__instance, modTower => modTower.OnLoaded(__instance, towerData));
     }
 }

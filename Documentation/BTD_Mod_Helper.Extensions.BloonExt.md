@@ -103,6 +103,50 @@ public static ObjectId GetId(this Bloon bloon);
 #### Returns
 [Il2CppAssets.Scripts.ObjectId](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.ObjectId 'Il2CppAssets.Scripts.ObjectId')
 
+<a name='BTD_Mod_Helper.Extensions.BloonExt.GetModBloon(thisBloon)'></a>
+
+## BloonExt.GetModBloon(this Bloon) Method
+
+Gets the bloon's live [ModBloon](BTD_Mod_Helper.Api.Bloons.ModBloon.md 'BTD_Mod_Helper.Api.Bloons.ModBloon') instance, or its registered definition when it uses a shared instance.  
+Returns null for vanilla bloons and for bloons that opt into per-entity instances but have no live instance.
+
+```csharp
+public static BTD_Mod_Helper.Api.Bloons.ModBloon GetModBloon(this Bloon bloon);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Extensions.BloonExt.GetModBloon(thisBloon).bloon'></a>
+
+`bloon` [Il2CppAssets.Scripts.Simulation.Bloons.Bloon](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Bloons.Bloon 'Il2CppAssets.Scripts.Simulation.Bloons.Bloon')
+
+#### Returns
+[ModBloon](BTD_Mod_Helper.Api.Bloons.ModBloon.md 'BTD_Mod_Helper.Api.Bloons.ModBloon')
+
+<a name='BTD_Mod_Helper.Extensions.BloonExt.GetModBloon_T_(thisBloon)'></a>
+
+## BloonExt.GetModBloon<T>(this Bloon) Method
+
+Gets the bloon's live [ModBloon](BTD_Mod_Helper.Api.Bloons.ModBloon.md 'BTD_Mod_Helper.Api.Bloons.ModBloon') instance, or its registered definition when it uses a shared instance.  
+Returns null for vanilla bloons and for bloons that opt into per-entity instances but have no live instance.
+
+```csharp
+public static T GetModBloon<T>(this Bloon bloon)
+    where T : BTD_Mod_Helper.Api.Bloons.ModBloon;
+```
+#### Type parameters
+
+<a name='BTD_Mod_Helper.Extensions.BloonExt.GetModBloon_T_(thisBloon).T'></a>
+
+`T`
+#### Parameters
+
+<a name='BTD_Mod_Helper.Extensions.BloonExt.GetModBloon_T_(thisBloon).bloon'></a>
+
+`bloon` [Il2CppAssets.Scripts.Simulation.Bloons.Bloon](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Bloons.Bloon 'Il2CppAssets.Scripts.Simulation.Bloons.Bloon')
+
+#### Returns
+[T](BTD_Mod_Helper.Extensions.BloonExt.md#BTD_Mod_Helper.Extensions.BloonExt.GetModBloon_T_(thisBloon).T 'BTD_Mod_Helper.Extensions.BloonExt.GetModBloon<T>(this Bloon).T')
+
 <a name='BTD_Mod_Helper.Extensions.BloonExt.GetUnityDisplayNode(thisBloon)'></a>
 
 ## BloonExt.GetUnityDisplayNode(this Bloon) Method

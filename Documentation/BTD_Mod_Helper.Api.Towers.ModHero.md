@@ -9,7 +9,7 @@ Class for adding a custom Hero to the game. Use alongside [ModHeroLevel](BTD_Mod
 public abstract class ModHero : BTD_Mod_Helper.Api.Towers.ModTower
 ```
 
-Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModContent](BTD_Mod_Helper.Api.ModContent.md 'BTD_Mod_Helper.Api.ModContent') &#129106; [NamedModContent](BTD_Mod_Helper.Api.NamedModContent.md 'BTD_Mod_Helper.Api.NamedModContent') &#129106; [ModTower](BTD_Mod_Helper.Api.Towers.ModTower.md 'BTD_Mod_Helper.Api.Towers.ModTower') &#129106; ModHero
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModContent](BTD_Mod_Helper.Api.ModContent.md 'BTD_Mod_Helper.Api.ModContent') &#129106; [NamedModContent](BTD_Mod_Helper.Api.NamedModContent.md 'BTD_Mod_Helper.Api.NamedModContent') &#129106; [BTD_Mod_Helper.Api.ModEntityContent&lt;](BTD_Mod_Helper.Api.ModEntityContent_TEntity_.md 'BTD_Mod_Helper.Api.ModEntityContent<TEntity>')[Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')[&gt;](BTD_Mod_Helper.Api.ModEntityContent_TEntity_.md 'BTD_Mod_Helper.Api.ModEntityContent<TEntity>') &#129106; [ModTower](BTD_Mod_Helper.Api.Towers.ModTower.md 'BTD_Mod_Helper.Api.Towers.ModTower') &#129106; ModHero
 ### Properties
 
 <a name='BTD_Mod_Helper.Api.Towers.ModHero.Abilities'></a>

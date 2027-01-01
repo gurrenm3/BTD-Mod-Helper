@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Added versions of some `BloonsTD6Mod` tower/bloon related hooks directly to `ModTower` and `ModBloon` as well
+- Added an `InstancePerEntity` override for `ModTower`s and `ModBloon`s
+  - Set it to `true` to give each tower or bloon ingame its own instance of your class, so you can use instance fields to keep track of things
+  - `Tick` and the other ingame hooks run on that instance
+  - Use `tower.GetModTower<T>()` or `bloon.GetModBloon<T>()` to get the instance from other code
+
 ## [3.6.15] - 2026-12-13
 
 - Fixed some UI localization bugs involving adding extra spaces

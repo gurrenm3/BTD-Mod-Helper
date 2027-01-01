@@ -7,11 +7,11 @@ Class for adding a custom Tower to the game. Use alongside [ModUpgrade](BTD_Mod_
 and optionally [ModTowerDisplay](BTD_Mod_Helper.Api.Display.ModTowerDisplay.md 'BTD_Mod_Helper.Api.Display.ModTowerDisplay') to define custom displays for it.
 
 ```csharp
-public abstract class ModTower : BTD_Mod_Helper.Api.NamedModContent,
+public abstract class ModTower : BTD_Mod_Helper.Api.ModEntityContent<Tower>,
 BTD_Mod_Helper.Api.Testing.IHasDefaultTest
 ```
 
-Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModContent](BTD_Mod_Helper.Api.ModContent.md 'BTD_Mod_Helper.Api.ModContent') &#129106; [NamedModContent](BTD_Mod_Helper.Api.NamedModContent.md 'BTD_Mod_Helper.Api.NamedModContent') &#129106; ModTower
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModContent](BTD_Mod_Helper.Api.ModContent.md 'BTD_Mod_Helper.Api.ModContent') &#129106; [NamedModContent](BTD_Mod_Helper.Api.NamedModContent.md 'BTD_Mod_Helper.Api.NamedModContent') &#129106; [BTD_Mod_Helper.Api.ModEntityContent&lt;](BTD_Mod_Helper.Api.ModEntityContent_TEntity_.md 'BTD_Mod_Helper.Api.ModEntityContent<TEntity>')[Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')[&gt;](BTD_Mod_Helper.Api.ModEntityContent_TEntity_.md 'BTD_Mod_Helper.Api.ModEntityContent<TEntity>') &#129106; ModTower
 
 Derived  
 &#8627; [ModFakeTower](BTD_Mod_Helper.Api.Towers.ModFakeTower.md 'BTD_Mod_Helper.Api.Towers.ModFakeTower')  
@@ -675,6 +675,59 @@ public virtual void ModifyTowerModelForMatch(TowerModel towerModel, System.Colle
 
 `gameModes` [System.Collections.Generic.IReadOnlyList&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IReadOnlyList-1 'System.Collections.Generic.IReadOnlyList`1')[Il2CppAssets.Scripts.Models.ModModel](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Models.ModModel 'Il2CppAssets.Scripts.Models.ModModel')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IReadOnlyList-1 'System.Collections.Generic.IReadOnlyList`1')
 
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnAbilityCast(Tower,Ability)'></a>
+
+## ModTower.OnAbilityCast(Tower, Ability) Method
+
+Called when an ability belonging to this tower is cast.
+
+```csharp
+public virtual void OnAbilityCast(Tower tower, Ability ability);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnAbilityCast(Tower,Ability).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnAbilityCast(Tower,Ability).ability'></a>
+
+`ability` [Il2CppAssets.Scripts.Simulation.Towers.Behaviors.Abilities.Ability](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Behaviors.Abilities.Ability 'Il2CppAssets.Scripts.Simulation.Towers.Behaviors.Abilities.Ability')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnDeselected(Tower)'></a>
+
+## ModTower.OnDeselected(Tower) Method
+
+Called when this tower is unhighlighted.
+
+```csharp
+public virtual void OnDeselected(Tower tower);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnDeselected(Tower).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnLoaded(Tower,TowerSaveDataModel)'></a>
+
+## ModTower.OnLoaded(Tower, TowerSaveDataModel) Method
+
+Called after save data is applied to this tower, including any [ModTowerSaveData](BTD_Mod_Helper.Api.Towers.ModTowerSaveData.md 'BTD_Mod_Helper.Api.Towers.ModTowerSaveData').
+
+```csharp
+public virtual void OnLoaded(Tower tower, TowerSaveDataModel saveData);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnLoaded(Tower,TowerSaveDataModel).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnLoaded(Tower,TowerSaveDataModel).saveData'></a>
+
+`saveData` [Il2CppAssets.Scripts.Models.Profile.TowerSaveDataModel](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Models.Profile.TowerSaveDataModel 'Il2CppAssets.Scripts.Models.Profile.TowerSaveDataModel')
+
 <a name='BTD_Mod_Helper.Api.Towers.ModTower.OnPlaced(Tower)'></a>
 
 ## ModTower.OnPlaced(Tower) Method
@@ -689,6 +742,59 @@ public virtual void OnPlaced(Tower tower);
 <a name='BTD_Mod_Helper.Api.Towers.ModTower.OnPlaced(Tower).tower'></a>
 
 `tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnSaved(Tower,TowerSaveDataModel)'></a>
+
+## ModTower.OnSaved(Tower, TowerSaveDataModel) Method
+
+Called after this tower's save data is collected. Use the metadata to persist custom state.
+
+```csharp
+public virtual void OnSaved(Tower tower, TowerSaveDataModel saveData);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnSaved(Tower,TowerSaveDataModel).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnSaved(Tower,TowerSaveDataModel).saveData'></a>
+
+`saveData` [Il2CppAssets.Scripts.Models.Profile.TowerSaveDataModel](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Models.Profile.TowerSaveDataModel 'Il2CppAssets.Scripts.Models.Profile.TowerSaveDataModel')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnSelected(Tower)'></a>
+
+## ModTower.OnSelected(Tower) Method
+
+Called when the local player selects this tower.
+
+```csharp
+public virtual void OnSelected(Tower tower);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnSelected(Tower).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnSold(Tower,float)'></a>
+
+## ModTower.OnSold(Tower, float) Method
+
+Called when this tower is sold, with the amount refunded.
+
+```csharp
+public virtual void OnSold(Tower tower, float amount);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnSold(Tower,float).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnSold(Tower,float).amount'></a>
+
+`amount` [System.Single](https://docs.microsoft.com/en-us/dotnet/api/System.Single 'System.Single')
 
 <a name='BTD_Mod_Helper.Api.Towers.ModTower.OnUpgraded(Tower,BTD_Mod_Helper.Api.Towers.ModUpgrade)'></a>
 
@@ -708,6 +814,25 @@ public virtual void OnUpgraded(Tower tower, BTD_Mod_Helper.Api.Towers.ModUpgrade
 <a name='BTD_Mod_Helper.Api.Towers.ModTower.OnUpgraded(Tower,BTD_Mod_Helper.Api.Towers.ModUpgrade).upgrade'></a>
 
 `upgrade` [ModUpgrade](BTD_Mod_Helper.Api.Towers.ModUpgrade.md 'BTD_Mod_Helper.Api.Towers.ModUpgrade')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnWeaponFire(Tower,Weapon)'></a>
+
+## ModTower.OnWeaponFire(Tower, Weapon) Method
+
+Called when a weapon belonging to this tower fires through [Il2CppAssets.Scripts.Simulation.Towers.Weapons.Weapon.SpawnDart(System.Int32)](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Weapons.Weapon.SpawnDart#Il2CppAssets_Scripts_Simulation_Towers_Weapons_Weapon_SpawnDart_System_Int32_ 'Il2CppAssets.Scripts.Simulation.Towers.Weapons.Weapon.SpawnDart(System.Int32)').
+
+```csharp
+public virtual void OnWeaponFire(Tower tower, Weapon weapon);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnWeaponFire(Tower,Weapon).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+<a name='BTD_Mod_Helper.Api.Towers.ModTower.OnWeaponFire(Tower,Weapon).weapon'></a>
+
+`weapon` [Il2CppAssets.Scripts.Simulation.Towers.Weapons.Weapon](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Weapons.Weapon 'Il2CppAssets.Scripts.Simulation.Towers.Weapons.Weapon')
 
 <a name='BTD_Mod_Helper.Api.Towers.ModTower.ShouldUnlockTower(ProfileModel)'></a>
 

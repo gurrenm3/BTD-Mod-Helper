@@ -10,15 +10,27 @@ using Il2CppAssets.Scripts.Models.GenericBehaviors;
 using Il2CppAssets.Scripts.Simulation;
 using Il2CppAssets.Scripts.Simulation.Bloons;
 using Il2CppAssets.Scripts.Unity;
-using Il2CppAssets.Scripts.Unity.UI_New.InGame;
 using Il2CppNinjaKiwi.Common.ResourceUtils;
 namespace BTD_Mod_Helper.Api.Bloons;
 
 /// <summary>
 /// Class for adding in a new Bloon to the game
 /// </summary>
-public abstract class ModBloon : NamedModContent, IHasDefaultTest
+public abstract class ModBloon : ModEntityContent<Bloon>, IHasDefaultTest
 {
+    /// <summary>
+    /// Called before this bloon leaks. Return false to prevent the leak.
+    /// </summary>
+    public virtual bool PreLeak(Bloon bloon) => true;
+
+    /// <summary>
+    /// Called after this bloon leaks. The callback uses the instance captured before the leak,
+    /// even if the bloon was destroyed during it.
+    /// </summary>
+    public virtual void OnLeaked(Bloon bloon)
+    {
+    }
+
     internal static readonly Dictionary<string, ModBloon> Cache = [];
 
     internal static readonly Dictionary<string, BloonModel> BloonModelCache = [];
@@ -50,7 +62,6 @@ public abstract class ModBloon : NamedModContent, IHasDefaultTest
     /// The Bloon in the game that this should copy from as a base. Use BloonType.[Name]
     /// </summary>
     public abstract string BaseBloon { get; }
-
 
     /// <summary>
     /// Set this to true if you're making another version of the BaseBloon, like a Fortified Red Bloon
@@ -249,12 +260,14 @@ public abstract class ModBloon : NamedModContent, IHasDefaultTest
     }
 
     /// <inheritdoc/>
-    /// There is another Tick method for Mod Upgrades with a Bloon parameter. Override this if you don't want that to run.
     protected sealed override void Tick(int ticks, Simulation sim)
     {
-        foreach (var bloon in InGame.instance.GetBloons().Where(bloon => bloon.bloonModel.GetModBloon()?.Id == Id))
+        foreach (var bloon in sim.factory.GetFactory<Bloon>().up.ToList())
         {
-            Tick(ticks, sim, bloon);
+            if (bloon.GetModBloon() is { } modBloon && modBloon.Id == Id)
+            {
+                modBloon.Tick(ticks, sim, bloon);
+            }
         }
     }
 }

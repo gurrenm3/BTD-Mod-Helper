@@ -1,4 +1,6 @@
 ﻿using System.Runtime.InteropServices;
+using BTD_Mod_Helper.Api.Bloons;
+using BTD_Mod_Helper.Api.Internal;
 using Il2CppAssets.Scripts;
 using Il2CppAssets.Scripts.Simulation.Bloons;
 using Il2CppAssets.Scripts.Simulation.Display;
@@ -16,6 +18,16 @@ namespace BTD_Mod_Helper.Extensions;
 /// </summary>
 public static class BloonExt
 {
+    /// <summary>
+    /// Gets the bloon's live <see cref="ModBloon"/> instance, or its registered definition when it uses a shared instance.
+    /// Returns null for vanilla bloons and for bloons that opt into per-entity instances but have no live instance.
+    /// </summary>
+    public static ModBloon GetModBloon(this Bloon bloon) =>
+        ModHelperSimData.GetEntityContent(bloon, static entity => entity.bloonModel?.GetModBloon());
+
+    /// <inheritdoc cref="GetModBloon(Bloon)"/>
+    public static T GetModBloon<T>(this Bloon bloon) where T : ModBloon => (T) bloon.GetModBloon();
+
     /// <summary>
     /// Return the DisplayNode for this bloon
     /// </summary>

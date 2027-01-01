@@ -6,11 +6,11 @@
 Class for adding in a new Bloon to the game
 
 ```csharp
-public abstract class ModBloon : BTD_Mod_Helper.Api.NamedModContent,
+public abstract class ModBloon : BTD_Mod_Helper.Api.ModEntityContent<Bloon>,
 BTD_Mod_Helper.Api.Testing.IHasDefaultTest
 ```
 
-Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModContent](BTD_Mod_Helper.Api.ModContent.md 'BTD_Mod_Helper.Api.ModContent') &#129106; [NamedModContent](BTD_Mod_Helper.Api.NamedModContent.md 'BTD_Mod_Helper.Api.NamedModContent') &#129106; ModBloon
+Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; [ModContent](BTD_Mod_Helper.Api.ModContent.md 'BTD_Mod_Helper.Api.ModContent') &#129106; [NamedModContent](BTD_Mod_Helper.Api.NamedModContent.md 'BTD_Mod_Helper.Api.NamedModContent') &#129106; [BTD_Mod_Helper.Api.ModEntityContent&lt;](BTD_Mod_Helper.Api.ModEntityContent_TEntity_.md 'BTD_Mod_Helper.Api.ModEntityContent<TEntity>')[Il2CppAssets.Scripts.Simulation.Bloons.Bloon](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Bloons.Bloon 'Il2CppAssets.Scripts.Simulation.Bloons.Bloon')[&gt;](BTD_Mod_Helper.Api.ModEntityContent_TEntity_.md 'BTD_Mod_Helper.Api.ModEntityContent<TEntity>') &#129106; ModBloon
 
 Derived  
 &#8627; [ModBloon&lt;T&gt;](BTD_Mod_Helper.Api.Bloons.ModBloon_T_.md 'BTD_Mod_Helper.Api.Bloons.ModBloon<T>')
@@ -254,6 +254,40 @@ The Base bloon model
 `gameModes` [System.Collections.Generic.IReadOnlyList&lt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IReadOnlyList-1 'System.Collections.Generic.IReadOnlyList`1')[Il2CppAssets.Scripts.Models.ModModel](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Models.ModModel 'Il2CppAssets.Scripts.Models.ModModel')[&gt;](https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.IReadOnlyList-1 'System.Collections.Generic.IReadOnlyList`1')
 
 What GameModes are active for the match
+
+<a name='BTD_Mod_Helper.Api.Bloons.ModBloon.OnLeaked(Bloon)'></a>
+
+## ModBloon.OnLeaked(Bloon) Method
+
+Called after this bloon leaks. The callback uses the instance captured before the leak,  
+even if the bloon was destroyed during it.
+
+```csharp
+public virtual void OnLeaked(Bloon bloon);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Bloons.ModBloon.OnLeaked(Bloon).bloon'></a>
+
+`bloon` [Il2CppAssets.Scripts.Simulation.Bloons.Bloon](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Bloons.Bloon 'Il2CppAssets.Scripts.Simulation.Bloons.Bloon')
+
+<a name='BTD_Mod_Helper.Api.Bloons.ModBloon.PreLeak(Bloon)'></a>
+
+## ModBloon.PreLeak(Bloon) Method
+
+Called before this bloon leaks. Return false to prevent the leak.
+
+```csharp
+public virtual bool PreLeak(Bloon bloon);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Api.Bloons.ModBloon.PreLeak(Bloon).bloon'></a>
+
+`bloon` [Il2CppAssets.Scripts.Simulation.Bloons.Bloon](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Bloons.Bloon 'Il2CppAssets.Scripts.Simulation.Bloons.Bloon')
+
+#### Returns
+[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')
 
 <a name='BTD_Mod_Helper.Api.Bloons.ModBloon.Tick(int,Simulation,Bloon)'></a>
 

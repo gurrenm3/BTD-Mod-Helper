@@ -1,4 +1,5 @@
-﻿using BTD_Mod_Helper.Api.Towers;
+﻿using BTD_Mod_Helper.Api.Internal;
+using BTD_Mod_Helper.Api.Towers;
 using Il2CppAssets.Scripts.Models.Towers;
 using Il2CppAssets.Scripts.Simulation.Towers;
 namespace BTD_Mod_Helper.Patches.Towers;
@@ -33,7 +34,8 @@ internal class TowerManager_UpgradeTower
             if (ModUpgrade.Cache.TryGetValue(__state, out var modUpgrade))
             {
                 modUpgrade.OnUpgraded(tower);
-                modUpgrade.Tower?.OnUpgraded(tower, modUpgrade);
+                var modTower = ModHelperSimData.GetEntityContent(tower, _ => modUpgrade.Tower);
+                modTower?.OnUpgraded(tower, modUpgrade);
             }
         }
     }

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using BTD_Mod_Helper.Api;
+using BTD_Mod_Helper.Api.Internal;
 using BTD_Mod_Helper.Api.Towers;
 using Il2CppAssets.Scripts.Models.Towers;
 using Il2CppAssets.Scripts.Simulation.Display;
@@ -18,6 +19,16 @@ namespace BTD_Mod_Helper.Extensions;
 /// </summary>
 public static class TowerExt
 {
+    /// <summary>
+    /// Gets the tower's live <see cref="ModTower"/> instance, or its registered definition when it uses a shared instance.
+    /// Returns null for vanilla towers and for towers that opt into per-entity instances but have no live instance.
+    /// </summary>
+    public static ModTower GetModTower(this Tower tower) =>
+        ModHelperSimData.GetEntityContent(tower, static entity => entity.towerModel?.GetModTower());
+
+    /// <inheritdoc cref="GetModTower(Tower)"/>
+    public static T GetModTower<T>(this Tower tower) where T : ModTower => (T) tower.GetModTower();
+
     /// <summary>
     /// Change TowerModel to a different one. Will update display
     /// </summary>

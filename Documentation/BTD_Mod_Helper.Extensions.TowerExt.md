@@ -146,6 +146,50 @@ public static Factory<Tower> GetFactory(this Tower tower);
 #### Returns
 [Il2CppAssets.Scripts.Simulation.Factory.Factory](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Factory.Factory 'Il2CppAssets.Scripts.Simulation.Factory.Factory')
 
+<a name='BTD_Mod_Helper.Extensions.TowerExt.GetModTower(thisTower)'></a>
+
+## TowerExt.GetModTower(this Tower) Method
+
+Gets the tower's live [ModTower](BTD_Mod_Helper.Api.Towers.ModTower.md 'BTD_Mod_Helper.Api.Towers.ModTower') instance, or its registered definition when it uses a shared instance.  
+Returns null for vanilla towers and for towers that opt into per-entity instances but have no live instance.
+
+```csharp
+public static BTD_Mod_Helper.Api.Towers.ModTower GetModTower(this Tower tower);
+```
+#### Parameters
+
+<a name='BTD_Mod_Helper.Extensions.TowerExt.GetModTower(thisTower).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+#### Returns
+[ModTower](BTD_Mod_Helper.Api.Towers.ModTower.md 'BTD_Mod_Helper.Api.Towers.ModTower')
+
+<a name='BTD_Mod_Helper.Extensions.TowerExt.GetModTower_T_(thisTower)'></a>
+
+## TowerExt.GetModTower<T>(this Tower) Method
+
+Gets the tower's live [ModTower](BTD_Mod_Helper.Api.Towers.ModTower.md 'BTD_Mod_Helper.Api.Towers.ModTower') instance, or its registered definition when it uses a shared instance.  
+Returns null for vanilla towers and for towers that opt into per-entity instances but have no live instance.
+
+```csharp
+public static T GetModTower<T>(this Tower tower)
+    where T : BTD_Mod_Helper.Api.Towers.ModTower;
+```
+#### Type parameters
+
+<a name='BTD_Mod_Helper.Extensions.TowerExt.GetModTower_T_(thisTower).T'></a>
+
+`T`
+#### Parameters
+
+<a name='BTD_Mod_Helper.Extensions.TowerExt.GetModTower_T_(thisTower).tower'></a>
+
+`tower` [Il2CppAssets.Scripts.Simulation.Towers.Tower](https://docs.microsoft.com/en-us/dotnet/api/Il2CppAssets.Scripts.Simulation.Towers.Tower 'Il2CppAssets.Scripts.Simulation.Towers.Tower')
+
+#### Returns
+[T](BTD_Mod_Helper.Extensions.TowerExt.md#BTD_Mod_Helper.Extensions.TowerExt.GetModTower_T_(thisTower).T 'BTD_Mod_Helper.Extensions.TowerExt.GetModTower<T>(this Tower).T')
+
 <a name='BTD_Mod_Helper.Extensions.TowerExt.GetMonkeyAnimController(thisTower)'></a>
 
 ## TowerExt.GetMonkeyAnimController(this Tower) Method

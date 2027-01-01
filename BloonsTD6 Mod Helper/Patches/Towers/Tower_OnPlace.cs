@@ -10,9 +10,6 @@ internal static class Tower_OnPlace
     {
         if (!playPlacementEffects) return;
         ModHelper.PerformHook(mod => mod.OnTowerPlaced(__instance));
-        if (__instance.towerModel.GetModTower() is { } modTower)
-        {
-            modTower.OnPlaced(__instance);
-        }
+        __instance.GetModTower()?.OnPlaced(__instance);
     }
 }

@@ -1,4 +1,5 @@
-﻿using Il2CppAssets.Scripts.Models;
+﻿using BTD_Mod_Helper.Api.Internal;
+using Il2CppAssets.Scripts.Models;
 using Il2CppAssets.Scripts.Simulation.Behaviors;
 using Il2CppAssets.Scripts.Simulation.Objects;
 using Il2CppAssets.Scripts.Simulation.Towers;
@@ -22,6 +23,7 @@ internal class Tower_Initialise
         // end of bugfix
 
 
+        ModHelperSimData.CreateEntityInstance(__instance, __instance.towerModel?.GetModTower());
         ModHelper.PerformHook(mod => mod.OnTowerCreated(__instance, target, modelToUse));
         ModHelper.PerformHook(mod => mod.OnTowerModelChanged(__instance, modelToUse));
     }
